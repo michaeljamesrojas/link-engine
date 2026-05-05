@@ -13,3 +13,7 @@
 - Performed initial commit: project structure, rules, and minimal `main.cpp`
 - Installed Visual Studio 2022 with "Desktop development with C++" workload
 - Verified MSVC build tools and Windows SDK installation
+- Decision: User will manually create the Visual Studio project to ensure full understanding of the configuration.
+- Removed automated `GE.sln` and `GE.vcxproj` files.
+- Updated `rule.md` to include mandatory decision logging.
+- Verified: Minimal `main.cpp` successfully compiles and runs in Visual Studio (Exited with code 0).

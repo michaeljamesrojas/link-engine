@@ -5,6 +5,7 @@
 - **Verify Every Step:** Every change must be verified (compiled and run) before moving to the next.
 - **Game-Driven:** Only add features to the engine when the game specifically requires them.
 - **No Overengineering:** Do not add abstractions until they are actually needed to simplify existing, working code.
+- **Document Decisions:** Significant technical decisions or changes in direction must be recorded in `progress.md`.
 
 ## 📝 Progress Tracking
 - **Maintain `progress.md`:** Update `progress.md` after every successful step. 
