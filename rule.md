@@ -19,3 +19,4 @@
 ## 🤝 Collaboration
 - **User Verification:** The user must confirm that each small milestone works before the next is attempted.
 - **No Large Scopes:** If a task feels too big, break it down further.
+- **Explain the Code:** After making code changes or proposing minor steps, the A.I. must always explain *why* those changes are needed. It must detail what the new code does, why it is there, and why specific parameters or functions were used, so the user can fully understand the implementation.

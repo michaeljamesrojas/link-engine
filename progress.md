@@ -33,3 +33,5 @@
 - Verified: `SDL_Delay(3000)` added to `main.cpp`. The window stays open for 3 seconds before closing.
 - Decision: Implementing Step 1.3 - Basic Event Loop (Wait for `SDL_QUIT`).
 - Verified: Basic `while(running)` loop with `SDL_PollEvent` implemented. The window stays open until closed by the user.
+- Decision: Implementing Step 1.4 - Initialize `SDL_Renderer` and clear screen with color.
+- Verified: `SDL_Renderer` successfully initialized. Screen clears to blue and presents every frame. Milestone 1 complete.
