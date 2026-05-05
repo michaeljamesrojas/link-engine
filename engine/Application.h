@@ -3,13 +3,11 @@
 class Application {
 public:
     Application(const char* title, int width, int height);
-    virtual ~Application();
+    ~Application();
 
     void Run();
 
-protected:
-    virtual void OnUpdate(float deltaTime) = 0;
-    virtual void OnRender() = 0;
+
 
 private:
     bool m_Running;

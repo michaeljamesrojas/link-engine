@@ -1,4 +1,4 @@
-#include "Pong.h"
+#include "PongScene.h"
 #include "../engine/Renderer.h"
 #include "../engine/Math.h"
 #include "../engine/Audio.h"
@@ -16,19 +16,25 @@ const int BALL_SIZE = 15;
 const float BALL_START_X = WINDOW_WIDTH / 2.0f - BALL_SIZE / 2.0f;
 const float BALL_START_Y = WINDOW_HEIGHT / 2.0f - BALL_SIZE / 2.0f;
 
-PongApp::PongApp() : Application("Pong", WINDOW_WIDTH, WINDOW_HEIGHT) {
+PongScene::PongScene() {
     paddle1 = Paddle(PADDLE1_X, PADDLE_START_Y, SDL_SCANCODE_W, SDL_SCANCODE_S, WINDOW_HEIGHT);
     paddle2 = Paddle(PADDLE2_X, PADDLE_START_Y, SDL_SCANCODE_UP, SDL_SCANCODE_DOWN, WINDOW_HEIGHT);
     ball = Ball(BALL_START_X, BALL_START_Y, WINDOW_WIDTH, WINDOW_HEIGHT);
     score1 = 0;
     score2 = 0;
-    
+}
+
+void PongScene::OnEnter() {
     Renderer::LoadFont("../assets/font.ttf", 48);
     Audio::LoadSound("bounce", "../assets/bounce.wav");
     Audio::LoadSound("score", "../assets/score.wav");
 }
 
-void PongApp::OnUpdate(float deltaTime) {
+void PongScene::OnExit() {
+    // Cleanup if supported
+}
+
+void PongScene::Update(float deltaTime) {
     paddle1.Update(deltaTime);
     paddle2.Update(deltaTime);
     ball.Update(deltaTime);
@@ -61,7 +67,7 @@ void PongApp::OnUpdate(float deltaTime) {
     }
 }
 
-void PongApp::OnRender() {
+void PongScene::Render() {
     Renderer::SetDrawColor(255, 255, 255, 255);
     
     // Draw scores

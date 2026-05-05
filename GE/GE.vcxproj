@@ -155,7 +155,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClCompile Include="..\engine\Time.cpp" />
     <ClCompile Include="..\game\Ball.cpp" />
     <ClCompile Include="..\game\Paddle.cpp" />
-    <ClCompile Include="..\game\Pong.cpp" />
+    <ClCompile Include="..\game\PongScene.cpp" />
     <ClCompile Include="..\main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -169,7 +169,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\engine\Time.h" />
     <ClInclude Include="..\game\Ball.h" />
     <ClInclude Include="..\game\Paddle.h" />
-    <ClInclude Include="..\game\Pong.h" />
+    <ClInclude Include="..\game\PongScene.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

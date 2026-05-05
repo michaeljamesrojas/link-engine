@@ -86,3 +86,5 @@
 - Verified: Created `engine/Scene.h` with `OnEnter`, `OnExit`, `Update`, and `Render` pure virtual methods. Step 5.1 complete.
 - Decision: Implementing Step 5.2 — Create `engine/SceneManager` to hold and swap scenes.
 - Verified: Created `engine/SceneManager.h` and `.cpp` with logic to swap scenes and handle lifecycles. Included files in `GE.vcxproj`. Step 5.2 complete.
+- Decision: Implementing Steps 5.3 and 5.4 together to avoid breaking the build. Checked actual code to avoid assuming architecture. Made `Application` concrete and deleted pure virtuals. Refactored `PongApp` into `PongScene` implementing `Scene` interface. Updated `main.cpp` to initialize `Application` directly and instantiate `PongScene` via `SceneManager`.
+- Verified: All logic shifted nicely. `GE.vcxproj` updated to reflect `PongScene.cpp` and `PongScene.h`. Steps 5.3 and 5.4 complete.

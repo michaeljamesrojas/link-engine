@@ -5,6 +5,7 @@
 #include "Audio.h"
 #include <iostream>
 #include <SDL.h>
+#include "SceneManager.h"
 
 Application::Application(const char* title, int width, int height)
     : m_Title(title), m_Width(width), m_Height(height), m_Running(true) {
@@ -30,6 +31,7 @@ Application::Application(const char* title, int width, int height)
 }
 
 Application::~Application() {
+    SceneManager::CleanUp();
     Audio::Shutdown();
     Renderer::Shutdown();
     SDL_Quit();
@@ -45,12 +47,12 @@ void Application::Run() {
         Time::Update();
         float deltaTime = Time::GetDeltaTime();
 
-        OnUpdate(deltaTime);
+        SceneManager::Update(deltaTime);
 
         Renderer::SetDrawColor(0, 0, 0, 255);
         Renderer::Clear();
 
-        OnRender();
+        SceneManager::Render();
 
         Renderer::Present();
     }
