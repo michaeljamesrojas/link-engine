@@ -17,6 +17,8 @@ int main(int argc, char* argv[]) {
 
     std::cout << "SDL Initialized Successfully!" << std::endl;
     std::cout << "Window Created Successfully!" << std::endl;
+
+    SDL_Delay(3000);
     
     SDL_DestroyWindow(window);
     SDL_Quit();

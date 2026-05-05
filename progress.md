@@ -29,3 +29,5 @@
 - Rule: Added mandatory requirement to ask for user confirmation of staged changes before every commit.
 - Decision: Implementing Step 1.1 - Create an `SDL_Window` and verify its success.
 - Verified: `SDL_CreateWindow` returns a valid pointer and prints success to console.
+- Decision: Implementing Step 1.2 - Add `SDL_Delay` to see the window briefly.
+- Verified: `SDL_Delay(3000)` added to `main.cpp`. The window stays open for 3 seconds before closing.
