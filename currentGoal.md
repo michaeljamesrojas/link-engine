@@ -257,12 +257,25 @@ main.cpp
 * [x] Step 3.4: Extract Game logic (Pong class) and clean up main.cpp
 * [x] Code separated cleanly into `engine/` and `game/`
 
-## 🟢 Milestone 4 — Refactor Success
+## 🟢 Milestone 4 — Refactor Success (Engine Polish)
 
-* [ ] Pong can be rebuilt faster using engine
+* [x] Step 4.1: Math & Collision Utilities
+  * [x] Create `engine/Math.h` with `Vector2` struct.
+  * [x] Add basic AABB intersection helper.
+  * [x] Refactor `Pong` class to use `Vector2` for positions and velocities.
+* [ ] Step 4.2: GameObject & Scene Abstraction
+  * [ ] Create `GameObject` base class with `update()` and `render()`.
+  * [ ] Refactor Paddle and Ball into separate classes inheriting from `GameObject`.
+  * [ ] Manage objects in `PongApp` via a simple list or array.
+* [ ] Step 4.3: Game Polish (Audio & UI)
+  * [ ] Add basic text rendering for the score (SDL_ttf or simple bitmapped text).
+  * [ ] Add basic audio system for bounce and score sounds (SDL_mixer).
+* [ ] Milestone Complete: Pong is cleaner, and engine is robust enough for other games.
 
 ## 🟢 Milestone 5 — Second Game Ready
 
+* [ ] Step 5.1: Plan second game (e.g., Breakout).
+* [ ] Step 5.2: Ensure engine supports multiple scenes or easy switching.
 * [ ] Engine reusable for another game
 
 ---

@@ -1,5 +1,6 @@
 #pragma once
 #include "../engine/Application.h"
+#include "../engine/Math.h"
 
 class PongApp : public Application {
 public:
@@ -10,7 +11,9 @@ protected:
     void OnRender() override;
 
 private:
-    float paddle1Y, paddle2Y;
-    float ballX, ballY, ballVelX, ballVelY;
+    Vector2 paddle1Pos;
+    Vector2 paddle2Pos;
+    Vector2 ballPos;
+    Vector2 ballVel;
     int score1, score2;
 };

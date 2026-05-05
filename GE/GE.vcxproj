@@ -153,6 +153,7 @@
   <ItemGroup>
     <ClInclude Include="..\engine\Application.h" />
     <ClInclude Include="..\engine\Input.h" />
+    <ClInclude Include="..\engine\Math.h" />
     <ClInclude Include="..\engine\Renderer.h" />
     <ClInclude Include="..\engine\Time.h" />
     <ClInclude Include="..\game\Pong.h" />
