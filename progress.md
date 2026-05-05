@@ -59,3 +59,6 @@
 - Verified: Extracted Input system successfully compiles and player controls work flawlessly. Step 3.2 complete.
 - Decision: Implementing Step 3.3 — Extract Renderer and Application core. Created `engine/Renderer` to abstract SDL and `engine/Application` to manage the game loop.
 - Verified: Rewritten main.cpp compiles with the new engine architecture and runs flawlessly. Step 3.3 complete.
+- Decision: Implementing Step 3.4 — Extract Game Logic. Created `game/Pong` class and stripped `main.cpp` to just the entry point. Resolved relative path include issue.
+- Verified: Game compiles and runs perfectly. Clean separation achieved. Step 3.4 complete.
+- Milestone 3 (Basic Engine Formed) is now complete.

@@ -254,8 +254,8 @@ main.cpp
 * [x] Step 3.1: Extract Time system (delta time calculation)
 * [x] Step 3.2: Extract Input system (keyboard state wrapper)
 * [x] Step 3.3: Extract Renderer/Window setup and Application core
-* [ ] Step 3.4: Extract Game logic (Pong class) and clean up main.cpp
-* [ ] Code separated cleanly into `engine/` and `game/`
+* [x] Step 3.4: Extract Game logic (Pong class) and clean up main.cpp
+* [x] Code separated cleanly into `engine/` and `game/`
 
 ## 🟢 Milestone 4 — Refactor Success
 
