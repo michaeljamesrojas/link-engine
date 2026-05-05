@@ -53,3 +53,5 @@
 - Decision: Implementing Step 2.8 — Score system and ball reset on miss. Will output score to the console for now, and separated Player 2 controls to Up/Down arrows to make the game properly playable.
 - Verified: Score system correctly tracks points and prints to console. Ball resets to center and serves correctly. Independent player controls work. Step 2.8 complete.
 - Milestone 2 (Playable Pong) is now complete.
+- Decision: Implementing Step 3.1 — Extract Time System. Created `engine/Time` class to abstract delta time calculation.
+- Verified: Extracted Time system successfully compiles and runs. Step 3.1 complete.

@@ -1,5 +1,6 @@
 #include <SDL.h>
 #include <iostream>
+#include "engine/Time.h"
 
 // Window constants
 const int WINDOW_WIDTH = 800;
@@ -60,7 +61,7 @@ int main(int argc, char* argv[]) {
     int score2 = 0;
 
     // Delta time tracking
-    Uint32 lastTick = SDL_GetTicks();
+    Time::Init();
 
     bool running = true;
     SDL_Event event;
@@ -73,9 +74,8 @@ int main(int argc, char* argv[]) {
         }
 
         // Calculate delta time
-        Uint32 currentTick = SDL_GetTicks();
-        float deltaTime = (currentTick - lastTick) / 1000.0f; // convert ms to seconds
-        lastTick = currentTick;
+        Time::Update();
+        float deltaTime = Time::GetDeltaTime();
 
         // Read keyboard state
         const Uint8* keyState = SDL_GetKeyboardState(NULL);
