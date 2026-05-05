@@ -65,3 +65,6 @@
 - Decision: Entered Milestone 4 (Refactor Success). Broke it down into granular steps: Math Utilities, GameObject Abstraction, and Game Polish.
 - Decision: Implementing Step 4.1 — Math & Collision Utilities. Created `engine/Math.h` introducing a `Vector2` struct and an AABB overlap function `Math::CheckCollision`.
 - Verified: Refactored `game/Pong.cpp` and `game/Pong.h` to replace raw x/y floats with `Vector2`, and replaced the inline AABB logic with `Math::CheckCollision`. Step 4.1 complete.
+- Decision: Implementing Step 4.2 — GameObject & Scene Abstraction.
+- Verified: Created `engine/GameObject.h` interface. Created `game/Paddle` and `game/Ball` classes inheriting from it.
+- Verified: Refactored `game/Pong.cpp` and `game/Pong.h` to delegate logic to `Paddle` and `Ball` components, leaving `PongApp` as a simple scene manager orchestrating collisions. Step 4.2 complete.

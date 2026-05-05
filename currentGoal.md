@@ -263,10 +263,10 @@ main.cpp
   * [x] Create `engine/Math.h` with `Vector2` struct.
   * [x] Add basic AABB intersection helper.
   * [x] Refactor `Pong` class to use `Vector2` for positions and velocities.
-* [ ] Step 4.2: GameObject & Scene Abstraction
-  * [ ] Create `GameObject` base class with `update()` and `render()`.
-  * [ ] Refactor Paddle and Ball into separate classes inheriting from `GameObject`.
-  * [ ] Manage objects in `PongApp` via a simple list or array.
+* [x] Step 4.2: GameObject & Scene Abstraction
+  * [x] Create `GameObject` base class with `update()` and `render()`.
+  * [x] Refactor Paddle and Ball into separate classes inheriting from `GameObject`.
+  * [x] Manage objects in `PongApp` via a simple list or array.
 * [ ] Step 4.3: Game Polish (Audio & UI)
   * [ ] Add basic text rendering for the score (SDL_ttf or simple bitmapped text).
   * [ ] Add basic audio system for bounce and score sounds (SDL_mixer).
