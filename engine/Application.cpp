@@ -2,13 +2,14 @@
 #include "Renderer.h"
 #include "Time.h"
 #include "Input.h"
+#include "Audio.h"
 #include <iostream>
 #include <SDL.h>
 
 Application::Application(const char* title, int width, int height)
     : m_Title(title), m_Width(width), m_Height(height), m_Running(true) {
     
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
         std::cout << "SDL could not initialize! SDL_Error: " << SDL_GetError() << std::endl;
         m_Running = false;
         return;
@@ -21,9 +22,15 @@ Application::Application(const char* title, int width, int height)
 
     Time::Init();
     Input::Init();
+    
+    if (!Audio::Initialize()) {
+        m_Running = false;
+        return;
+    }
 }
 
 Application::~Application() {
+    Audio::Shutdown();
     Renderer::Shutdown();
     SDL_Quit();
 }

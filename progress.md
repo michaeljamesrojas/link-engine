@@ -77,3 +77,7 @@
 - Verified: Refactored `game/Pong.cpp` to render the scores on-screen using the retro pixel font instead of console output. Adjusted asset path to `../assets/font.ttf` for Visual Studio compatibility.
 - Action: Automated the download and extraction of SDL2_mixer-2.8.0 into third_party/.
 - Action: Automated the configuration of GE.vcxproj to include SDL2_mixer headers, link the libraries, and copy the .dll as a post-build event.
+- Decision: Created engine/Audio wrapper for SDL_mixer. Integrated initialization into engine/Application.
+- Action: Copied simple Windows system sounds as placeholders to `assets/bounce.wav` and `assets/score.wav`.
+- Verified: Refactored `game/Pong.cpp` and `game/Ball.cpp` to load and play audio chunks on paddle hits, wall bounces, and scoring.
+- Milestone 4 (Refactor Success - Engine Polish) is now complete.

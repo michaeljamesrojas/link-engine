@@ -1,5 +1,6 @@
 #include "Ball.h"
 #include "../engine/Renderer.h"
+#include "../engine/Audio.h"
 
 Ball::Ball(float startX, float startY, int windowWidth, int windowHeight)
     : startPos(startX, startY), pos(startX, startY), winWidth(windowWidth), winHeight(windowHeight) {
@@ -13,10 +14,12 @@ void Ball::Update(float deltaTime) {
     if (pos.y < 0.0f) { 
         pos.y = 0.0f; 
         vel.y = -vel.y; 
+        Audio::PlaySound("bounce");
     }
     if (pos.y + SIZE > winHeight) { 
         pos.y = static_cast<float>(winHeight - SIZE); 
         vel.y = -vel.y; 
+        Audio::PlaySound("bounce");
     }
 }
 

@@ -1,6 +1,7 @@
 #include "Pong.h"
 #include "../engine/Renderer.h"
 #include "../engine/Math.h"
+#include "../engine/Audio.h"
 #include <iostream>
 #include <string>
 
@@ -23,6 +24,8 @@ PongApp::PongApp() : Application("Pong", WINDOW_WIDTH, WINDOW_HEIGHT) {
     score2 = 0;
     
     Renderer::LoadFont("../assets/font.ttf", 48);
+    Audio::LoadSound("bounce", "../assets/bounce.wav");
+    Audio::LoadSound("score", "../assets/score.wav");
 }
 
 void PongApp::OnUpdate(float deltaTime) {
@@ -37,19 +40,23 @@ void PongApp::OnUpdate(float deltaTime) {
     // Ball collision left paddle
     if (Math::CheckCollision(ballRect, p1Rect)) {
         ball.BounceOffPaddle(p1Rect.x + p1Rect.w);
+        Audio::PlaySound("bounce");
     }
     
     // Ball collision right paddle
     if (Math::CheckCollision(ballRect, p2Rect)) {
         ball.BounceOffPaddle(p2Rect.x - ballRect.w);
+        Audio::PlaySound("bounce");
     }
 
     // Scoring
     if (ball.IsOffScreenLeft()) {
         score2++;
+        Audio::PlaySound("score");
         ball.Serve(true);
     } else if (ball.IsOffScreenRight()) {
         score1++;
+        Audio::PlaySound("score");
         ball.Serve(false);
     }
 }
