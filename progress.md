@@ -81,3 +81,4 @@
 - Action: Copied simple Windows system sounds as placeholders to `assets/bounce.wav` and `assets/score.wav`.
 - Verified: Refactored `game/Pong.cpp` and `game/Ball.cpp` to load and play audio chunks on paddle hits, wall bounces, and scoring.
 - Milestone 4 (Refactor Success - Engine Polish) is now complete.
+- Decision: Confirmed architectural direction for Milestone 5. Engine will transition from a single-application framework to a Scene-Managed architecture, paving the way for data-driven projects in the future. Updated `currentGoal.md` with granular steps.

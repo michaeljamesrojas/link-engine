@@ -272,11 +272,14 @@ main.cpp
   * [x] Add basic audio system for bounce and score sounds (SDL_mixer).
 * [x] Milestone Complete: Pong is cleaner, and engine is robust enough for other games.
 
-## 🟢 Milestone 5 — Second Game Ready
+## 🟢 Milestone 5 — Scene Management & Second Game
 
-* [ ] Step 5.1: Plan second game (e.g., Breakout).
-* [ ] Step 5.2: Ensure engine supports multiple scenes or easy switching.
-* [ ] Engine reusable for another game
+* [ ] Step 5.1: Create `engine/Scene` interface (`Update`, `Render`, `OnEnter`, `OnExit`).
+* [ ] Step 5.2: Create `engine/SceneManager` to hold and swap the active scene.
+* [ ] Step 5.3: Refactor `Application` to run via `SceneManager` instead of a hardcoded game.
+* [ ] Step 5.4: Refactor `PongApp` into `PongScene`.
+* [ ] Step 5.5: Create a basic `MenuScene` to prove the engine can hot-swap games dynamically.
+* [ ] Milestone Complete: Engine is now a generic application that can manage multiple projects/scenes.
 
 ---
 
