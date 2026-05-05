@@ -55,6 +55,10 @@ int main(int argc, char* argv[]) {
     float ballVelX = BALL_SPEED;  // moving right
     float ballVelY = BALL_SPEED;  // moving down
 
+    // Score state
+    int score1 = 0;
+    int score2 = 0;
+
     // Delta time tracking
     Uint32 lastTick = SDL_GetTicks();
 
@@ -73,14 +77,22 @@ int main(int argc, char* argv[]) {
         float deltaTime = (currentTick - lastTick) / 1000.0f; // convert ms to seconds
         lastTick = currentTick;
 
-        // Read keyboard state (both paddles use W/S for now)
+        // Read keyboard state
         const Uint8* keyState = SDL_GetKeyboardState(NULL);
+        
+        // Player 1 controls (W/S)
         if (keyState[SDL_SCANCODE_W]) {
             paddle1Y -= PADDLE_SPEED * deltaTime;
-            paddle2Y -= PADDLE_SPEED * deltaTime;
         }
         if (keyState[SDL_SCANCODE_S]) {
             paddle1Y += PADDLE_SPEED * deltaTime;
+        }
+
+        // Player 2 controls (Up/Down Arrows)
+        if (keyState[SDL_SCANCODE_UP]) {
+            paddle2Y -= PADDLE_SPEED * deltaTime;
+        }
+        if (keyState[SDL_SCANCODE_DOWN]) {
             paddle2Y += PADDLE_SPEED * deltaTime;
         }
 
@@ -120,6 +132,25 @@ int main(int argc, char* argv[]) {
             ballY < paddle2Y + PADDLE_HEIGHT) {
             ballX = static_cast<float>(PADDLE2_X - BALL_SIZE); // snap to left of paddle
             ballVelX = -ballVelX;
+        }
+
+        // Ball out of bounds (Scoring)
+        if (ballX < 0.0f) {
+            score2++;
+            std::cout << "Player 2 Scores! Score: P1 " << score1 << " - " << score2 << " P2" << std::endl;
+            // Reset ball to center
+            ballX = BALL_START_X;
+            ballY = BALL_START_Y;
+            // Serve to the player who scored
+            ballVelX = BALL_SPEED; 
+        } else if (ballX > WINDOW_WIDTH) {
+            score1++;
+            std::cout << "Player 1 Scores! Score: P1 " << score1 << " - " << score2 << " P2" << std::endl;
+            // Reset ball to center
+            ballX = BALL_START_X;
+            ballY = BALL_START_Y;
+            // Serve to the player who scored
+            ballVelX = -BALL_SPEED; 
         }
 
         // Clear screen with dark background

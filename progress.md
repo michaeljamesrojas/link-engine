@@ -50,3 +50,6 @@
 - Verified: Ball bounces off top and bottom walls with velocity reversal and snap-back to prevent tunneling. Step 2.6 complete.
 - Decision: Implementing Steps 2.7 combined with adding a second paddle. Added right paddle (PADDLE2_X mirrored at WINDOW_WIDTH - PADDLE_WIDTH - 20). Both paddles move with W/S for now.
 - Verified: Ball bounces off both left and right paddles using AABB overlap detection with snap-back. Two paddles render correctly on both sides. Step 2.7 complete.
+- Decision: Implementing Step 2.8 — Score system and ball reset on miss. Will output score to the console for now, and separated Player 2 controls to Up/Down arrows to make the game properly playable.
+- Verified: Score system correctly tracks points and prints to console. Ball resets to center and serves correctly. Independent player controls work. Step 2.8 complete.
+- Milestone 2 (Playable Pong) is now complete.

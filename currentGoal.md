@@ -246,7 +246,8 @@ main.cpp
 * [x] Step 2.5: Draw and move the ball
 * [x] Step 2.6: Ball collision with top/bottom walls (bounce)
 * [x] Step 2.7: Ball collision with paddles (bounce)
-* [ ] Step 2.8: Score system + ball reset on miss
+* [x] Step 2.8: Score system + ball reset on miss
+* [x] Milestone Complete: Pong is fully playable in a single file
 
 ## 🟢 Milestone 3 — Basic Engine Formed
 
@@ -302,9 +303,9 @@ main.cpp
 * [x] First frame rendered
 * [x] First input handled
 * [x] Paddle moves
-* [ ] Ball moves
-* [ ] Collision works
-* [ ] Game playable
+* [x] Ball moves
+* [x] Collision works
+* [x] Game playable
 
 ---
 
