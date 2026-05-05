@@ -44,3 +44,9 @@
 - Refactor: Extracted all magic numbers (window size, paddle dimensions, speed) into named `UPPER_SNAKE_CASE` constants at top of `main.cpp` per `rule.md` naming conventions.
 - Decision: Implementing Step 2.4 — Clamp paddle within screen bounds.
 - Verified: Paddle stops at top edge (y=0) and bottom edge (y=WINDOW_HEIGHT - PADDLE_HEIGHT). Step 2.4 complete.
+- Decision: Implementing Step 2.5 — Draw and move the ball.
+- Verified: Ball (15x15 white square) starts centered, moves diagonally at 300px/sec using delta time. Step 2.5 complete.
+- Decision: Implementing Step 2.6 — Ball collision with top/bottom walls.
+- Verified: Ball bounces off top and bottom walls with velocity reversal and snap-back to prevent tunneling. Step 2.6 complete.
+- Decision: Implementing Steps 2.7 combined with adding a second paddle. Added right paddle (PADDLE2_X mirrored at WINDOW_WIDTH - PADDLE_WIDTH - 20). Both paddles move with W/S for now.
+- Verified: Ball bounces off both left and right paddles using AABB overlap detection with snap-back. Two paddles render correctly on both sides. Step 2.7 complete.

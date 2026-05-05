@@ -8,9 +8,16 @@ const int WINDOW_HEIGHT = 600;
 // Paddle constants
 const int PADDLE_WIDTH = 15;
 const int PADDLE_HEIGHT = 100;
-const int PADDLE_X = 20;
+const int PADDLE1_X = 20;
+const int PADDLE2_X = WINDOW_WIDTH - PADDLE_WIDTH - 20; // mirrored from right edge
 const float PADDLE_START_Y = 250.0f;
 const float PADDLE_SPEED = 300.0f; // pixels per second
+
+// Ball constants
+const int BALL_SIZE = 15;
+const float BALL_START_X = WINDOW_WIDTH / 2.0f - BALL_SIZE / 2.0f;
+const float BALL_START_Y = WINDOW_HEIGHT / 2.0f - BALL_SIZE / 2.0f;
+const float BALL_SPEED = 300.0f; // pixels per second
 
 int main(int argc, char* argv[]) {
     if (SDL_Init(SDL_INIT_VIDEO) < 0) {
@@ -38,8 +45,15 @@ int main(int argc, char* argv[]) {
     std::cout << "Window Created Successfully!" << std::endl;
     std::cout << "Renderer Created Successfully!" << std::endl;
 
-    // Paddle state
-    float paddleY = PADDLE_START_Y;
+    // Paddle state (both start centered vertically)
+    float paddle1Y = PADDLE_START_Y;
+    float paddle2Y = PADDLE_START_Y;
+
+    // Ball state
+    float ballX = BALL_START_X;
+    float ballY = BALL_START_Y;
+    float ballVelX = BALL_SPEED;  // moving right
+    float ballVelY = BALL_SPEED;  // moving down
 
     // Delta time tracking
     Uint32 lastTick = SDL_GetTicks();
@@ -59,23 +73,71 @@ int main(int argc, char* argv[]) {
         float deltaTime = (currentTick - lastTick) / 1000.0f; // convert ms to seconds
         lastTick = currentTick;
 
-        // Read keyboard state
+        // Read keyboard state (both paddles use W/S for now)
         const Uint8* keyState = SDL_GetKeyboardState(NULL);
-        if (keyState[SDL_SCANCODE_W]) paddleY -= PADDLE_SPEED * deltaTime;
-        if (keyState[SDL_SCANCODE_S]) paddleY += PADDLE_SPEED * deltaTime;
+        if (keyState[SDL_SCANCODE_W]) {
+            paddle1Y -= PADDLE_SPEED * deltaTime;
+            paddle2Y -= PADDLE_SPEED * deltaTime;
+        }
+        if (keyState[SDL_SCANCODE_S]) {
+            paddle1Y += PADDLE_SPEED * deltaTime;
+            paddle2Y += PADDLE_SPEED * deltaTime;
+        }
 
-        // Clamp paddle within screen bounds
-        if (paddleY < 0.0f) paddleY = 0.0f;
-        if (paddleY > WINDOW_HEIGHT - PADDLE_HEIGHT) paddleY = static_cast<float>(WINDOW_HEIGHT - PADDLE_HEIGHT);
+        // Clamp both paddles within screen bounds
+        if (paddle1Y < 0.0f) paddle1Y = 0.0f;
+        if (paddle1Y > WINDOW_HEIGHT - PADDLE_HEIGHT) paddle1Y = static_cast<float>(WINDOW_HEIGHT - PADDLE_HEIGHT);
+        if (paddle2Y < 0.0f) paddle2Y = 0.0f;
+        if (paddle2Y > WINDOW_HEIGHT - PADDLE_HEIGHT) paddle2Y = static_cast<float>(WINDOW_HEIGHT - PADDLE_HEIGHT);
+
+        // Update ball position
+        ballX += ballVelX * deltaTime;
+        ballY += ballVelY * deltaTime;
+
+        // Ball collision with top/bottom walls
+        if (ballY < 0.0f) {
+            ballY = 0.0f;
+            ballVelY = -ballVelY;
+        }
+        if (ballY + BALL_SIZE > WINDOW_HEIGHT) {
+            ballY = static_cast<float>(WINDOW_HEIGHT - BALL_SIZE);
+            ballVelY = -ballVelY;
+        }
+
+        // Ball collision with left paddle (AABB overlap)
+        if (ballX < PADDLE1_X + PADDLE_WIDTH &&
+            ballX + BALL_SIZE > PADDLE1_X &&
+            ballY + BALL_SIZE > paddle1Y &&
+            ballY < paddle1Y + PADDLE_HEIGHT) {
+            ballX = static_cast<float>(PADDLE1_X + PADDLE_WIDTH); // snap to right of paddle
+            ballVelX = -ballVelX;
+        }
+
+        // Ball collision with right paddle (AABB overlap)
+        if (ballX + BALL_SIZE > PADDLE2_X &&
+            ballX < PADDLE2_X + PADDLE_WIDTH &&
+            ballY + BALL_SIZE > paddle2Y &&
+            ballY < paddle2Y + PADDLE_HEIGHT) {
+            ballX = static_cast<float>(PADDLE2_X - BALL_SIZE); // snap to left of paddle
+            ballVelX = -ballVelX;
+        }
 
         // Clear screen with dark background
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        // Draw paddle (white rectangle on the left side)
-        SDL_Rect paddle = { PADDLE_X, static_cast<int>(paddleY), PADDLE_WIDTH, PADDLE_HEIGHT };
+        // Draw left paddle
+        SDL_Rect paddle1Rect = { PADDLE1_X, static_cast<int>(paddle1Y), PADDLE_WIDTH, PADDLE_HEIGHT };
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-        SDL_RenderFillRect(renderer, &paddle);
+        SDL_RenderFillRect(renderer, &paddle1Rect);
+
+        // Draw right paddle
+        SDL_Rect paddle2Rect = { PADDLE2_X, static_cast<int>(paddle2Y), PADDLE_WIDTH, PADDLE_HEIGHT };
+        SDL_RenderFillRect(renderer, &paddle2Rect);
+
+        // Draw ball (white square)
+        SDL_Rect ball = { static_cast<int>(ballX), static_cast<int>(ballY), BALL_SIZE, BALL_SIZE };
+        SDL_RenderFillRect(renderer, &ball);
 
         SDL_RenderPresent(renderer);
     }

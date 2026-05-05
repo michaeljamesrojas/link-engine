@@ -243,9 +243,9 @@ main.cpp
 * [x] Step 2.2: Keyboard input to move the paddle up/down
 * [x] Step 2.3: Add delta time for frame-independent movement
 * [x] Step 2.4: Clamp paddle within screen bounds
-* [ ] Step 2.5: Draw and move the ball
-* [ ] Step 2.6: Ball collision with top/bottom walls (bounce)
-* [ ] Step 2.7: Ball collision with paddles (bounce)
+* [x] Step 2.5: Draw and move the ball
+* [x] Step 2.6: Ball collision with top/bottom walls (bounce)
+* [x] Step 2.7: Ball collision with paddles (bounce)
 * [ ] Step 2.8: Score system + ball reset on miss
 
 ## 🟢 Milestone 3 — Basic Engine Formed
