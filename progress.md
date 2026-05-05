@@ -41,3 +41,6 @@
 - Verified: Static white paddle (SDL_Rect 20,250,15,100) renders on black background. Step 2.1 complete.
 - Decision: Implementing Steps 2.2 + 2.3 together — keyboard input and delta time are inseparable for correct movement.
 - Verified: Paddle moves up (W) and down (S) at 300px/sec using frame-independent delta time (`SDL_GetTicks`). `paddleY` stored as float for sub-pixel precision, cast to int for SDL_Rect. Steps 2.2 + 2.3 complete.
+- Refactor: Extracted all magic numbers (window size, paddle dimensions, speed) into named `UPPER_SNAKE_CASE` constants at top of `main.cpp` per `rule.md` naming conventions.
+- Decision: Implementing Step 2.4 — Clamp paddle within screen bounds.
+- Verified: Paddle stops at top edge (y=0) and bottom edge (y=WINDOW_HEIGHT - PADDLE_HEIGHT). Step 2.4 complete.
