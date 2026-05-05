@@ -1,0 +1,50 @@
+#include "Application.h"
+#include "Renderer.h"
+#include "Time.h"
+#include "Input.h"
+#include <iostream>
+#include <SDL.h>
+
+Application::Application(const char* title, int width, int height)
+    : m_Title(title), m_Width(width), m_Height(height), m_Running(true) {
+    
+    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+        std::cout << "SDL could not initialize! SDL_Error: " << SDL_GetError() << std::endl;
+        m_Running = false;
+        return;
+    }
+
+    if (!Renderer::Init(m_Title, m_Width, m_Height)) {
+        m_Running = false;
+        return;
+    }
+
+    Time::Init();
+    Input::Init();
+}
+
+Application::~Application() {
+    Renderer::Shutdown();
+    SDL_Quit();
+}
+
+void Application::Run() {
+    while (m_Running) {
+        Input::Update();
+        if (Input::WasQuitRequested()) {
+            m_Running = false;
+        }
+
+        Time::Update();
+        float deltaTime = Time::GetDeltaTime();
+
+        OnUpdate(deltaTime);
+
+        Renderer::SetDrawColor(0, 0, 0, 255);
+        Renderer::Clear();
+
+        OnRender();
+
+        Renderer::Present();
+    }
+}

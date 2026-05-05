@@ -57,3 +57,5 @@
 - Verified: Extracted Time system successfully compiles and runs. Step 3.1 complete.
 - Decision: Implementing Step 3.2 — Extract Input System. Created `engine/Input` class to wrap SDL keyboard state and event polling.
 - Verified: Extracted Input system successfully compiles and player controls work flawlessly. Step 3.2 complete.
+- Decision: Implementing Step 3.3 — Extract Renderer and Application core. Created `engine/Renderer` to abstract SDL and `engine/Application` to manage the game loop.
+- Verified: Rewritten main.cpp compiles with the new engine architecture and runs flawlessly. Step 3.3 complete.

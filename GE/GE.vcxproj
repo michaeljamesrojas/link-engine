@@ -143,12 +143,16 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\engine\Application.cpp" />
     <ClCompile Include="..\engine\Input.cpp" />
+    <ClCompile Include="..\engine\Renderer.cpp" />
     <ClCompile Include="..\engine\Time.cpp" />
     <ClCompile Include="..\main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\engine\Application.h" />
     <ClInclude Include="..\engine\Input.h" />
+    <ClInclude Include="..\engine\Renderer.h" />
     <ClInclude Include="..\engine\Time.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
