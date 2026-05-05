@@ -2,17 +2,35 @@
 .vs/
 [Bb]in/
 [Oo]bj/
+x64/
+x86/
+ARM/
+ARM64/
+Debug/
+Release/
 *.user
 *.userosscache
 *.sln.docstates
 *.suo
-
-# Build artifacts
-*.exe
+*.log
+*.tlog
+*.obj
+*.idb
 *.pdb
+*.recipe
 *.ilk
-*.lib
+*.exe
 *.dll
+*.lib
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.sdf
+*.cache
+*.vsp
+*.vspx
+*.sap
 
 # SDL2 (Manual Setup)
 # We keep the headers so the code always knows what SDL is
