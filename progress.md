@@ -1,0 +1,11 @@
+- Initial research on goals (`currentGoal.md`)
+- Established incremental development rules (`rule.md`)
+- Set up project directory structure (`engine/`, `game/`, `third_party/`)
+- Downloaded SDL2 development libraries
+- Extracted SDL2 to `third_party/SDL2-2.30.11`
+- Cleaned up SDL2 zip file
+- Reset project files to start from absolute minimum
+- Simplified `progress.md` to a flat bulleted list
+- Created minimal `main.cpp` (Step 1)
+- Created `.gitignore` for Visual Studio and SDL2 binaries
+- Initialized Git repository

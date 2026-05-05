@@ -1,0 +1,26 @@
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+# Build artifacts
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.dll
+
+# SDL2 (Manual Setup)
+# We keep the headers so the code always knows what SDL is
+# But we ignore the heavy binaries (libs and dlls)
+third_party/SDL2-*/lib/
+third_party/SDL2-*/docs/
+third_party/SDL2-*/cmake/
+
+# OS files
+Thumbs.db
+Desktop.ini

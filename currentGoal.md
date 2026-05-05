@@ -1,0 +1,304 @@
+# 🧠 Pong + Custom Engine (Game-Driven Development Roadmap)
+
+---
+
+# 🎯 Project Intent & Constraints
+
+## 🧠 Goals
+
+* [ ] Learn **game development fundamentals**
+* [ ] Build a **Pong clone from scratch**
+* [ ] Do NOT use any existing game engine (e.g. Unity, Unreal)
+* [ ] Build a **custom reusable game engine alongside the game**
+* [ ] Improve the engine incrementally by building games
+* [ ] Develop strong understanding of:
+
+  * [ ] Game loop
+  * [ ] Rendering
+  * [ ] Input systems
+  * [ ] Basic physics & collision
+  * [ ] Code architecture
+
+---
+
+## 🚫 Constraints
+
+* [ ] No game engines
+* [ ] No high-level frameworks that abstract core systems
+* [ ] Must implement manually:
+
+  * [ ] Game loop
+  * [ ] Input handling
+  * [ ] Rendering flow (via low-level library)
+  * [ ] Collision logic
+
+---
+
+## 🧰 Technology Choice
+
+### ✅ Stack
+
+* [ ] Language: **C++**
+* [ ] Library: SDL2 (Simple DirectMedia Layer)
+
+### 📌 Why SDL2
+
+* [ ] Provides windowing, input, rendering basics
+* [ ] Still low-level enough for engine learning
+* [ ] Avoids OS-specific complexity
+* [ ] Common backend layer in real engines
+
+---
+
+## 🧭 Development Philosophy
+
+### 🧱 Game-Driven Engine Development
+
+* [ ] Build Pong first
+* [ ] When a feature is missing → implement it in engine
+* [ ] Never build systems “just in case”
+
+### 🔁 Iterative Growth Loop
+
+* [ ] Implement Pong feature
+* [ ] Hit limitation
+* [ ] Improve engine
+* [ ] Resume Pong
+* [ ] Refactor when needed
+
+---
+
+## ⚠️ Reality Check
+
+* [ ] This is a **learning-focused engine**
+* [ ] Not intended to match AAA engines
+* [ ] Focus on understanding, not scale
+
+---
+
+## 🎯 Success Criteria
+
+* [ ] Rebuild Pong in 1–2 hours
+* [ ] Build a second game quickly
+* [ ] Engine reused across projects
+* [ ] Clean separation between engine and game
+
+---
+
+# 📁 Project Structure
+
+```id="proj-structure"
+/engine
+  Renderer.cpp / .h
+  Input.cpp / .h
+  Time.cpp / .h
+  Math.cpp / .h
+/game
+  Pong.cpp / .h
+  Paddle.cpp / .h
+  Ball.cpp / .h
+main.cpp
+```
+
+---
+
+# 🟦 ENGINE (Evolves as Needed)
+
+## 🧱 Core Systems
+
+* [ ] Initialize SDL
+* [ ] Create window
+* [ ] Create renderer
+* [ ] Basic game loop (run/exit control)
+
+## 🎮 Input System
+
+* [ ] Keyboard state tracking
+* [ ] Key press detection
+* [ ] Key release detection
+
+## ⏱ Time System
+
+* [ ] Delta time calculation
+* [ ] Frame-independent movement
+
+## 🎨 Renderer System
+
+* [ ] Clear screen
+* [ ] Draw rectangle
+* [ ] Present frame
+
+## 🧩 GameObject System
+
+* [ ] Base GameObject class
+
+  * [ ] update()
+  * [ ] render()
+
+## 🎬 Scene System
+
+* [ ] Scene class
+* [ ] Manage multiple objects
+
+## ⚙️ Math / Utilities
+
+* [ ] Vector2 struct/class
+* [ ] Basic collision helpers
+
+## 🔊 Audio System (later)
+
+* [ ] Play sound
+* [ ] Load audio
+
+## 📂 Resource Management (later)
+
+* [ ] Load textures
+* [ ] Cache assets
+
+---
+
+# 🟩 PONG (Drives Engine Development)
+
+## 🎮 Game Setup
+
+* [ ] Initialize engine
+* [ ] Create window
+* [ ] Start game loop
+
+## 🏓 Paddle
+
+* [ ] Create paddle object
+* [ ] Movement using input
+* [ ] Clamp within screen bounds
+
+## ⚽ Ball
+
+* [ ] Position + velocity
+* [ ] Movement using delta time
+* [ ] Reset position on score
+
+## 💥 Collision
+
+* [ ] Ball vs top/bottom walls
+* [ ] Ball vs paddles
+* [ ] Bounce logic
+
+## 🧮 Score System
+
+* [ ] Track player scores
+* [ ] Display score (basic)
+
+## 🔁 Game Flow
+
+* [ ] Reset after scoring
+* [ ] Restart logic
+
+## 🖥 Rendering
+
+* [ ] Draw paddles
+* [ ] Draw ball
+* [ ] Draw score (optional early)
+
+---
+
+# 🔁 DEVELOPMENT LOOP (Always Repeat)
+
+* [ ] Implement Pong feature
+* [ ] Identify limitation
+* [ ] Pause game development
+* [ ] Improve engine
+* [ ] Resume Pong
+
+---
+
+# 🧪 Example Iterations
+
+* [ ] Cannot move paddle
+
+  * [ ] Build input system
+* [ ] Movement tied to FPS
+
+  * [ ] Implement delta time
+* [ ] Collision messy
+
+  * [ ] Add math/collision helpers
+* [ ] Rendering repetitive
+
+  * [ ] Improve renderer API
+
+---
+
+# 🎯 Milestones
+
+## 🟢 Milestone 1 — Window + Loop
+
+* [ ] Window opens
+* [ ] Game loop runs stable
+
+## 🟢 Milestone 2 — Playable Pong
+
+* [ ] Paddle movement works
+* [ ] Ball moves and bounces
+* [ ] Score system works
+
+## 🟢 Milestone 3 — Basic Engine Formed
+
+* [ ] Renderer, Input, Time systems exist
+* [ ] Code separated into engine/game
+
+## 🟢 Milestone 4 — Refactor Success
+
+* [ ] Pong can be rebuilt faster using engine
+
+## 🟢 Milestone 5 — Second Game Ready
+
+* [ ] Engine reusable for another game
+
+---
+
+# ⚠️ Common Pitfalls
+
+* [ ] Overengineering too early
+* [ ] Hardcoding game logic into engine
+* [ ] Skipping refactoring
+* [ ] Jumping to advanced graphics too soon
+
+---
+
+# 🚀 Long-Term Growth
+
+## After Pong
+
+* [ ] Build second game (Breakout / Snake / Shooter)
+* [ ] Improve engine through reuse
+* [ ] Add textures and sprites
+* [ ] Add audio system
+* [ ] Implement basic physics
+* [ ] Consider ECS (Entity Component System)
+
+---
+
+# 🧠 Notes for Codex / Future You
+
+* Always prioritize **small working steps**
+* Keep changes incremental
+* Prefer simple solutions → refactor later
+* Engine evolves only when required by the game
+* Avoid unnecessary abstraction early
+
+---
+
+# ✅ Progress Log
+
+* [ ] Project initialized
+* [ ] SDL setup working
+* [ ] First frame rendered
+* [ ] First input handled
+* [ ] Paddle moves
+* [ ] Ball moves
+* [ ] Collision works
+* [ ] Game playable
+
+---
+
+**End of roadmap**

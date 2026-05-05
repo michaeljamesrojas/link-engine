@@ -1,0 +1,16 @@
+# 📜 Project Rules & Philosophy
+
+## 🛠 Incremental Development
+- **Smallest Possible Steps:** Never build large systems at once. Start with the absolute minimum (e.g., a `main` function that just returns 0).
+- **Verify Every Step:** Every change must be verified (compiled and run) before moving to the next.
+- **Game-Driven:** Only add features to the engine when the game specifically requires them.
+- **No Overengineering:** Do not add abstractions until they are actually needed to simplify existing, working code.
+
+## 📝 Progress Tracking
+- **Maintain `progress.md`:** Update `progress.md` after every successful step. 
+- **Bullet Points:** Use clear bullet points to describe exactly what was accomplished.
+- **Verification:** Mark steps as verified once they have been seen working on the user's machine.
+
+## 🤝 Collaboration
+- **User Verification:** The user must confirm that each small milestone works before the next is attempted.
+- **No Large Scopes:** If a task feels too big, break it down further.
