@@ -274,8 +274,8 @@ main.cpp
 
 ## 🟢 Milestone 5 — Scene Management & Second Game
 
-* [ ] Step 5.1: Create `engine/Scene` interface (`Update`, `Render`, `OnEnter`, `OnExit`).
-* [ ] Step 5.2: Create `engine/SceneManager` to hold and swap the active scene.
+* [x] Step 5.1: Create `engine/Scene` interface (`Update`, `Render`, `OnEnter`, `OnExit`).
+* [x] Step 5.2: Create `engine/SceneManager` to hold and swap the active scene.
 * [ ] Step 5.3: Refactor `Application` to run via `SceneManager` instead of a hardcoded game.
 * [ ] Step 5.4: Refactor `PongApp` into `PongScene`.
 * [ ] Step 5.5: Create a basic `MenuScene` to prove the engine can hot-swap scenes dynamically.

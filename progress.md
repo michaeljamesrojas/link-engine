@@ -82,3 +82,7 @@
 - Verified: Refactored `game/Pong.cpp` and `game/Ball.cpp` to load and play audio chunks on paddle hits, wall bounces, and scoring.
 - Milestone 4 (Refactor Success - Engine Polish) is now complete.
 - Decision: Confirmed architectural direction for Milestone 5. Engine will transition from a single-application framework to a Scene-Managed architecture, paving the way for data-driven projects in the future. Updated `currentGoal.md` with granular steps.
+- Decision: Implementing Step 5.1 — Create `engine/Scene` interface.
+- Verified: Created `engine/Scene.h` with `OnEnter`, `OnExit`, `Update`, and `Render` pure virtual methods. Step 5.1 complete.
+- Decision: Implementing Step 5.2 — Create `engine/SceneManager` to hold and swap scenes.
+- Verified: Created `engine/SceneManager.h` and `.cpp` with logic to swap scenes and handle lifecycles. Included files in `GE.vcxproj`. Step 5.2 complete.
