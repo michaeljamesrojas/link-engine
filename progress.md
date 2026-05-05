@@ -9,3 +9,7 @@
 - Created minimal `main.cpp` (Step 1)
 - Created `.gitignore` for Visual Studio and SDL2 binaries
 - Initialized Git repository
+- Set Git identity for Michael James Rojas
+- Performed initial commit: project structure, rules, and minimal `main.cpp`
+- Installed Visual Studio 2022 with "Desktop development with C++" workload
+- Verified MSVC build tools and Windows SDK installation
