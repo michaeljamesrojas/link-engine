@@ -17,3 +17,7 @@
 - Removed automated `GE.sln` and `GE.vcxproj` files.
 - Updated `rule.md` to include mandatory decision logging.
 - Verified: Minimal `main.cpp` successfully compiles and runs in Visual Studio (Exited with code 0).
+- Decision: Manually linked SDL2 in Visual Studio (Include paths, Library paths, and Linker dependencies).
+- Verified: Project builds successfully with `SDL.h` and SDL2 symbols.
+- Issue: Encountered runtime error "SDL2.dll was not found" (Verified via `ls` that the DLL is missing from the output directory).
+- Plan: Implement a Post-Build Event in Visual Studio to automatically copy `SDL2.dll` to the output folder.
