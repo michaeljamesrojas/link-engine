@@ -70,9 +70,9 @@
 
 ## ⚠️ Reality Check
 
-* [ ] This is a **learning-focused engine**
-* [ ] Not intended to match AAA engines
-* [ ] Focus on understanding, not scale
+* [ ] This is a **learning-focused engine** that will evolve toward a **Pearl Abyss–style proprietary engine** over time
+* [ ] The long-term goal is a modular, reusable, high-performance engine — but we reach it incrementally, never by over-engineering
+* [ ] Focus on understanding first, scale later
 
 ---
 
@@ -297,11 +297,11 @@ main.cpp
 
 # ✅ Progress Log
 
-* [ ] Project initialized
-* [ ] SDL setup working
-* [ ] First frame rendered
-* [ ] First input handled
-* [ ] Paddle moves
+* [x] Project initialized
+* [x] SDL setup working
+* [x] First frame rendered
+* [x] First input handled
+* [x] Paddle moves
 * [ ] Ball moves
 * [ ] Collision works
 * [ ] Game playable
