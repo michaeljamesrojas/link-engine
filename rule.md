@@ -6,6 +6,8 @@
 - **Game-Driven:** Only add features to the engine when the game specifically requires them.
 - **No Overengineering:** Do not add abstractions until they are actually needed to simplify existing, working code.
 - **Document Decisions:** Significant technical decisions or changes in direction must be recorded in `progress.md`.
+- **Proactive Micro-Steps:** The LLM must always propose the next "very minor step" based on the current milestone and overall goals.
+- **Granular Milestones:** The LLM should suggest breaking down existing milestones into more granular steps if they feel too broad.
 
 ## 📝 Progress Tracking
 - **Maintain `progress.md`:** Update `progress.md` after every successful step. 
