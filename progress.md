@@ -75,3 +75,5 @@
 - Verified: Visual Studio project reloaded and compiled successfully with the new linker settings.
 - Decision: Implemented UI Polish via `SDL_ttf`. Updated `engine/Renderer` to handle `TTF_Init()`, font loading, and `DrawText()` rendering.
 - Verified: Refactored `game/Pong.cpp` to render the scores on-screen using the retro pixel font instead of console output. Adjusted asset path to `../assets/font.ttf` for Visual Studio compatibility.
+- Action: Automated the download and extraction of SDL2_mixer-2.8.0 into third_party/.
+- Action: Automated the configuration of GE.vcxproj to include SDL2_mixer headers, link the libraries, and copy the .dll as a post-build event.
