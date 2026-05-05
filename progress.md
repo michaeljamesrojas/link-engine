@@ -55,3 +55,5 @@
 - Milestone 2 (Playable Pong) is now complete.
 - Decision: Implementing Step 3.1 — Extract Time System. Created `engine/Time` class to abstract delta time calculation.
 - Verified: Extracted Time system successfully compiles and runs. Step 3.1 complete.
+- Decision: Implementing Step 3.2 — Extract Input System. Created `engine/Input` class to wrap SDL keyboard state and event polling.
+- Verified: Extracted Input system successfully compiles and player controls work flawlessly. Step 3.2 complete.

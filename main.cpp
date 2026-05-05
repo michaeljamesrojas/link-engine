@@ -1,6 +1,7 @@
 #include <SDL.h>
 #include <iostream>
 #include "engine/Time.h"
+#include "engine/Input.h"
 
 // Window constants
 const int WINDOW_WIDTH = 800;
@@ -60,39 +61,35 @@ int main(int argc, char* argv[]) {
     int score1 = 0;
     int score2 = 0;
 
-    // Delta time tracking
+    // Initialize systems
     Time::Init();
+    Input::Init();
 
     bool running = true;
-    SDL_Event event;
 
     while (running) {
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
-                running = false;
-            }
+        Input::Update();
+        if (Input::WasQuitRequested()) {
+            running = false;
         }
 
         // Calculate delta time
         Time::Update();
         float deltaTime = Time::GetDeltaTime();
 
-        // Read keyboard state
-        const Uint8* keyState = SDL_GetKeyboardState(NULL);
-        
         // Player 1 controls (W/S)
-        if (keyState[SDL_SCANCODE_W]) {
+        if (Input::IsKeyDown(SDL_SCANCODE_W)) {
             paddle1Y -= PADDLE_SPEED * deltaTime;
         }
-        if (keyState[SDL_SCANCODE_S]) {
+        if (Input::IsKeyDown(SDL_SCANCODE_S)) {
             paddle1Y += PADDLE_SPEED * deltaTime;
         }
 
         // Player 2 controls (Up/Down Arrows)
-        if (keyState[SDL_SCANCODE_UP]) {
+        if (Input::IsKeyDown(SDL_SCANCODE_UP)) {
             paddle2Y -= PADDLE_SPEED * deltaTime;
         }
-        if (keyState[SDL_SCANCODE_DOWN]) {
+        if (Input::IsKeyDown(SDL_SCANCODE_DOWN)) {
             paddle2Y += PADDLE_SPEED * deltaTime;
         }
 
