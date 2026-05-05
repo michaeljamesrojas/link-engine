@@ -231,11 +231,14 @@ main.cpp
 # 🎯 Milestones
 
 ## 🟢 Milestone 1 — Window + Loop
-
-* [ ] Window opens
-* [ ] Game loop runs stable
+* [ ] Step 1.1: Create an `SDL_Window` and verify creation
+* [ ] Step 1.2: Add `SDL_Delay` to see the window briefly
+* [ ] Step 1.3: Basic Event Loop (Wait for `SDL_QUIT`)
+* [ ] Step 1.4: Initialize `SDL_Renderer` and clear screen with color
+* [ ] Milestone Complete: Game loop runs stable and window stays open
 
 ## 🟢 Milestone 2 — Playable Pong
+
 
 * [ ] Paddle movement works
 * [ ] Ball moves and bounces

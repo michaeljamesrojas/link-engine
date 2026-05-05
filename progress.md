@@ -25,3 +25,4 @@
 - Verified: SDL2 initializes successfully and prints message to console.
 - Decision: Updated `.gitignore` to be more comprehensive for Visual Studio and removed tracked build artifacts from Git index.
 - Rule: Added mandatory requirement to update `progress.md` before every commit.
+- Decision: Refined Milestone 1 in `currentGoal.md` into granular sub-steps (1.1 to 1.4) for better tracking.
