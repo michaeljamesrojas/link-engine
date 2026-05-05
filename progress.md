@@ -31,3 +31,5 @@
 - Verified: `SDL_CreateWindow` returns a valid pointer and prints success to console.
 - Decision: Implementing Step 1.2 - Add `SDL_Delay` to see the window briefly.
 - Verified: `SDL_Delay(3000)` added to `main.cpp`. The window stays open for 3 seconds before closing.
+- Decision: Implementing Step 1.3 - Basic Event Loop (Wait for `SDL_QUIT`).
+- Verified: Basic `while(running)` loop with `SDL_PollEvent` implemented. The window stays open until closed by the user.
