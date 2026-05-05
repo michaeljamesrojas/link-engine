@@ -35,3 +35,9 @@
 - Verified: Basic `while(running)` loop with `SDL_PollEvent` implemented. The window stays open until closed by the user.
 - Decision: Implementing Step 1.4 - Initialize `SDL_Renderer` and clear screen with color.
 - Verified: `SDL_Renderer` successfully initialized. Screen clears to blue and presents every frame. Milestone 1 complete.
+- Decision: Expanded `rule.md` with long-term Pearl Abyss–style engine vision, modular architecture principles, game programming patterns reference (Nystrom), C++ best practices, and layered architecture guidance (Gregory).
+- Decision: Broke Milestone 2 into 8 granular sub-steps (2.1–2.8) in `currentGoal.md`.
+- Decision: Implementing Step 2.1 — Draw a static paddle (white rectangle) on screen. Used Option A (inline in main.cpp, refactor later).
+- Verified: Static white paddle (SDL_Rect 20,250,15,100) renders on black background. Step 2.1 complete.
+- Decision: Implementing Steps 2.2 + 2.3 together — keyboard input and delta time are inseparable for correct movement.
+- Verified: Paddle moves up (W) and down (S) at 300px/sec using frame-independent delta time (`SDL_GetTicks`). `paddleY` stored as float for sub-pixel precision, cast to int for SDL_Rect. Steps 2.2 + 2.3 complete.

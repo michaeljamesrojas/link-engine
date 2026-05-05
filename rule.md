@@ -1,5 +1,12 @@
 # 📜 Project Rules & Philosophy
 
+## 🔭 Long-Term Vision
+- **Engine Aspiration:** This engine will evolve toward a **Pearl Abyss–style proprietary engine** (inspired by their Black Desert / BlackSpace engines). The long-term goal is a modular, reusable, high-performance engine written in C/C++ that can power multiple games.
+- **Why Proprietary:** Full control over development quality, deep optimization for specific game needs, and no reliance on third-party engine licensing.
+- **Incremental Path:** We reach that vision one tiny step at a time — never by over-engineering up front.
+
+---
+
 ## 🛠 Incremental Development
 - **Smallest Possible Steps:** Never build large systems at once. Start with the absolute minimum (e.g., a `main` function that just returns 0).
 - **Verify Every Step:** Every change must be verified (compiled and run) before moving to the next.
@@ -11,10 +18,74 @@
 - **Progress Before Commit:** Always update `progress.md` with the latest changes and decisions BEFORE performing a git commit.
 - **Confirm Staged Changes:** Before performing a git commit, always ask the user if they have reviewed the staged changes and wait for their explicit confirmation.
 
+---
+
+## 🏗 Modular & Reusable Architecture
+
+### Core Principles
+- **High Cohesion, Low Coupling:** Each module (Renderer, Input, Time, Physics, Audio) must have a single responsibility and minimal dependencies on other modules.
+- **Composition Over Inheritance:** Prefer combining small, focused components rather than building deep class hierarchies. This leads naturally toward an Entity-Component-System (ECS) pattern as the engine matures.
+- **Abstraction Layers:** Use interfaces/abstract base classes to separate game logic from platform-specific code (e.g., an `IRenderer` interface with an `SDLRenderer` implementation). This allows swapping backends (SDL → Vulkan/DirectX) without rewriting game code.
+- **Layered Architecture** (inspired by Jason Gregory's *Game Engine Architecture*):
+  1. **Foundation Layer** — Memory, math utilities, containers
+  2. **Core Systems** — Game loop, time, input, resource management
+  3. **Engine Subsystems** — Rendering, collision/physics, audio, animation
+  4. **Gameplay Foundation** — Entity/object model, event system, scene management
+  5. **Game Layer** — Game-specific logic (Pong, etc.)
+- **Clean Separation:** Engine code (`engine/`) must never reference game-specific code (`game/`). The game depends on the engine, never the reverse.
+
+### When to Refactor Into Modules
+- When you copy-paste similar logic between two places → extract into engine.
+- When a single file exceeds ~200–300 lines → split by responsibility.
+- When a concrete dependency (e.g., SDL) leaks into game logic → wrap behind an interface.
+- **But not before the code actually exists and works.** Write it inline first, then promote.
+
+---
+
+## 📚 Game Programming Patterns (Reference)
+
+Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when the need arises** (never preemptively):
+
+| Pattern | Use When |
+|---|---|
+| **Game Loop** | ✅ Already in use — core frame loop |
+| **Update Method** | Each game object needs its own per-frame `update()` |
+| **Component** | Entity behavior becomes complex; avoid deep inheritance |
+| **Observer** | Systems need to react to events without tight coupling |
+| **Command** | Input remapping, undo/redo, action queues |
+| **State** | Objects have distinct behavioral modes (menu, playing, paused) |
+| **Double Buffer** | ✅ Already in use — SDL's present/swap |
+| **Object Pool** | Frequent allocation/deallocation of similar objects (bullets, particles) |
+| **Service Locator** | Global access to a system without hard-coding the concrete class |
+| **Spatial Partition** | Collision detection becomes a performance bottleneck |
+| **Data Locality** | Performance tuning — keep hot data contiguous in memory |
+| **Dirty Flag** | Avoid redundant expensive recalculations |
+
+### Recommended Reading
+- 📖 **Game Programming Patterns** — Robert Nystrom ([free online](https://gameprogrammingpatterns.com/))
+- 📖 **Game Engine Architecture** — Jason Gregory (layered subsystem design, C++ performance)
+
+---
+
+## ⚙️ C++ Best Practices
+
+- **RAII (Resource Acquisition Is Initialization):** Manage SDL resources (`SDL_Window*`, `SDL_Renderer*`, textures) with smart pointers or custom RAII wrappers to prevent leaks.
+- **Prefer `const`:** Mark variables, parameters, and methods `const` wherever possible.
+- **Use STL Wisely:** `std::vector` for dynamic arrays, `std::unordered_map` for lookups. Avoid unnecessary heap allocations in the game loop.
+- **Minimize Raw Pointers:** Use `std::unique_ptr` / `std::shared_ptr` for ownership. Raw pointers only for non-owning references.
+- **Avoid Global State:** Use dependency injection or Service Locator pattern instead of global variables and singletons.
+- **Consistent Naming:** Use `PascalCase` for types/classes, `camelCase` for variables/functions, `UPPER_SNAKE_CASE` for constants.
+- **Header Guards / `#pragma once`:** Prevent double-inclusion in all header files.
+- **Forward Declarations:** Prefer forward declarations over `#include` in headers to reduce compile times.
+
+---
+
 ## 📝 Progress Tracking
 - **Maintain `progress.md`:** Update `progress.md` after every successful step. 
 - **Bullet Points:** Use clear bullet points to describe exactly what was accomplished.
 - **Verification:** Mark steps as verified once they have been seen working on the user's machine.
+
+---
 
 ## 🤝 Collaboration
 - **User Verification:** The user must confirm that each small milestone works before the next is attempted.

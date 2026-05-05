@@ -27,6 +27,13 @@ int main(int argc, char* argv[]) {
     std::cout << "Window Created Successfully!" << std::endl;
     std::cout << "Renderer Created Successfully!" << std::endl;
 
+    // Paddle state
+    float paddleY = 250.0f;
+    const float PADDLE_SPEED = 300.0f; // pixels per second
+
+    // Delta time tracking
+    Uint32 lastTick = SDL_GetTicks();
+
     bool running = true;
     SDL_Event event;
 
@@ -37,8 +44,25 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255); // Blue
+        // Calculate delta time
+        Uint32 currentTick = SDL_GetTicks();
+        float deltaTime = (currentTick - lastTick) / 1000.0f; // convert ms to seconds
+        lastTick = currentTick;
+
+        // Read keyboard state
+        const Uint8* keyState = SDL_GetKeyboardState(NULL);
+        if (keyState[SDL_SCANCODE_W]) paddleY -= PADDLE_SPEED * deltaTime;
+        if (keyState[SDL_SCANCODE_S]) paddleY += PADDLE_SPEED * deltaTime;
+
+        // Clear screen with dark background
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
+
+        // Draw paddle (white rectangle on the left side)
+        SDL_Rect paddle = { 20, static_cast<int>(paddleY), 15, 100 };
+        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+        SDL_RenderFillRect(renderer, &paddle);
+
         SDL_RenderPresent(renderer);
     }
     

@@ -239,10 +239,14 @@ main.cpp
 
 ## 🟢 Milestone 2 — Playable Pong
 
-
-* [ ] Paddle movement works
-* [ ] Ball moves and bounces
-* [ ] Score system works
+* [x] Step 2.1: Draw a static paddle (white rectangle) on screen
+* [x] Step 2.2: Keyboard input to move the paddle up/down
+* [x] Step 2.3: Add delta time for frame-independent movement
+* [ ] Step 2.4: Clamp paddle within screen bounds
+* [ ] Step 2.5: Draw and move the ball
+* [ ] Step 2.6: Ball collision with top/bottom walls (bounce)
+* [ ] Step 2.7: Ball collision with paddles (bounce)
+* [ ] Step 2.8: Score system + ball reset on miss
 
 ## 🟢 Milestone 3 — Basic Engine Formed
 
