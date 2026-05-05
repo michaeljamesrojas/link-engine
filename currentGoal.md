@@ -268,7 +268,7 @@ main.cpp
   * [x] Refactor Paddle and Ball into separate classes inheriting from `GameObject`.
   * [x] Manage objects in `PongApp` via a simple list or array.
 * [ ] Step 4.3: Game Polish (Audio & UI)
-  * [ ] Add basic text rendering for the score (SDL_ttf or simple bitmapped text).
+  * [x] Add basic text rendering for the score (SDL_ttf or simple bitmapped text).
   * [ ] Add basic audio system for bounce and score sounds (SDL_mixer).
 * [ ] Milestone Complete: Pong is cleaner, and engine is robust enough for other games.
 

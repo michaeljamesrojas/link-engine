@@ -1,5 +1,6 @@
 #pragma once
 #include <SDL.h>
+#include <SDL_ttf.h>
 
 class Renderer {
 public:
@@ -11,7 +12,12 @@ public:
     static void DrawRect(int x, int y, int w, int h);
     static void Present();
 
+    // Text rendering
+    static bool LoadFont(const char* path, int size);
+    static void DrawText(const char* text, int x, int y);
+
 private:
     static SDL_Window* s_Window;
     static SDL_Renderer* s_Renderer;
+    static TTF_Font* s_Font;
 };

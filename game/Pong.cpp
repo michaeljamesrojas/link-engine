@@ -2,6 +2,7 @@
 #include "../engine/Renderer.h"
 #include "../engine/Math.h"
 #include <iostream>
+#include <string>
 
 // Constants
 const int WINDOW_WIDTH = 800;
@@ -20,6 +21,8 @@ PongApp::PongApp() : Application("Pong", WINDOW_WIDTH, WINDOW_HEIGHT) {
     ball = Ball(BALL_START_X, BALL_START_Y, WINDOW_WIDTH, WINDOW_HEIGHT);
     score1 = 0;
     score2 = 0;
+    
+    Renderer::LoadFont("../assets/font.ttf", 48);
 }
 
 void PongApp::OnUpdate(float deltaTime) {
@@ -44,17 +47,22 @@ void PongApp::OnUpdate(float deltaTime) {
     // Scoring
     if (ball.IsOffScreenLeft()) {
         score2++;
-        std::cout << "Player 2 Scores! Score: P1 " << score1 << " - " << score2 << " P2\n";
         ball.Serve(true);
     } else if (ball.IsOffScreenRight()) {
         score1++;
-        std::cout << "Player 1 Scores! Score: P1 " << score1 << " - " << score2 << " P2\n";
         ball.Serve(false);
     }
 }
 
 void PongApp::OnRender() {
     Renderer::SetDrawColor(255, 255, 255, 255);
+    
+    // Draw scores
+    std::string s1 = std::to_string(score1);
+    std::string s2 = std::to_string(score2);
+    Renderer::DrawText(s1.c_str(), WINDOW_WIDTH / 4 - 20, 50);
+    Renderer::DrawText(s2.c_str(), WINDOW_WIDTH * 3 / 4 - 20, 50);
+
     paddle1.Render();
     paddle2.Render();
     ball.Render();
