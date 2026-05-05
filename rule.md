@@ -8,6 +8,7 @@
 - **Document Decisions:** Significant technical decisions or changes in direction must be recorded in `progress.md`.
 - **Proactive Micro-Steps:** The LLM must always propose the next "very minor step" based on the current milestone and overall goals.
 - **Granular Milestones:** The LLM should suggest breaking down existing milestones into more granular steps if they feel too broad.
+- **Progress Before Commit:** Always update `progress.md` with the latest changes and decisions BEFORE performing a git commit.
 
 ## 📝 Progress Tracking
 - **Maintain `progress.md`:** Update `progress.md` after every successful step. 

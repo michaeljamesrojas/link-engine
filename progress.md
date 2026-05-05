@@ -23,3 +23,5 @@
 - Plan: Implement a Post-Build Event in Visual Studio to automatically copy `SDL2.dll` to the output folder.
 - Verified: Post-Build Event implemented; `SDL2.dll` is automatically copied.
 - Verified: SDL2 initializes successfully and prints message to console.
+- Decision: Updated `.gitignore` to be more comprehensive for Visual Studio and removed tracked build artifacts from Git index.
+- Rule: Added mandatory requirement to update `progress.md` before every commit.
