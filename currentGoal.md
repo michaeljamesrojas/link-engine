@@ -278,8 +278,8 @@ main.cpp
 * [ ] Step 5.2: Create `engine/SceneManager` to hold and swap the active scene.
 * [ ] Step 5.3: Refactor `Application` to run via `SceneManager` instead of a hardcoded game.
 * [ ] Step 5.4: Refactor `PongApp` into `PongScene`.
-* [ ] Step 5.5: Create a basic `MenuScene` to prove the engine can hot-swap games dynamically.
-* [ ] Milestone Complete: Engine is now a generic application that can manage multiple projects/scenes.
+* [ ] Step 5.5: Create a basic `MenuScene` to prove the engine can hot-swap scenes dynamically.
+* [ ] Milestone Complete: Engine is now a generic application that can manage scenes (providing the foundation for future project loading).
 
 ---
 
