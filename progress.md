@@ -21,3 +21,5 @@
 - Verified: Project builds successfully with `SDL.h` and SDL2 symbols.
 - Issue: Encountered runtime error "SDL2.dll was not found" (Verified via `ls` that the DLL is missing from the output directory).
 - Plan: Implement a Post-Build Event in Visual Studio to automatically copy `SDL2.dll` to the output folder.
+- Verified: Post-Build Event implemented; `SDL2.dll` is automatically copied.
+- Verified: SDL2 initializes successfully and prints message to console.
