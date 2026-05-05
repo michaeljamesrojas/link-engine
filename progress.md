@@ -68,3 +68,8 @@
 - Decision: Implementing Step 4.2 — GameObject & Scene Abstraction.
 - Verified: Created `engine/GameObject.h` interface. Created `game/Paddle` and `game/Ball` classes inheriting from it.
 - Verified: Refactored `game/Pong.cpp` and `game/Pong.h` to delegate logic to `Paddle` and `Ball` components, leaving `PongApp` as a simple scene manager orchestrating collisions. Step 4.2 complete.
+- Decision: Proceeding with pragmatic Step 4.3 using SDL extensions (`SDL2_ttf`) instead of writing raw byte parsers. This correctly treats SDL as our Platform Abstraction Layer (PAL).
+- Action: Automated the download and extraction of `SDL2_ttf-2.22.0` into `third_party/`.
+- Action: Automated the download of the "Press Start 2P" retro font into `assets/font.ttf`.
+- Action: Automated the configuration of `GE.vcxproj` to include `SDL2_ttf` headers, link the libraries, and copy the `.dll` as a post-build event.
+- Verified: Visual Studio project reloaded and compiled successfully with the new linker settings.
