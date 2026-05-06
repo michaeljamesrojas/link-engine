@@ -1,4 +1,4 @@
-# 🧠 Pong + Custom Engine (Game-Driven Development Roadmap)
+# 🧠 Link Engine — Game-Driven Development Roadmap
 
 ---
 
@@ -89,14 +89,38 @@
 
 ```id="proj-structure"
 /engine
-  Renderer.cpp / .h
-  Input.cpp / .h
-  Time.cpp / .h
-  Math.cpp / .h
+  Application.cpp / .h     — Game loop, SDL init
+  Renderer.cpp / .h        — SDL2 rendering, TTF text
+  Input.cpp / .h           — Keyboard state, event polling
+  Time.cpp / .h            — Delta time calculation
+  Math.h                   — Vector2, FRect, AABB collision
+  Audio.cpp / .h           — SDL_mixer wrapper
+  GameObject.h             — Base game object (evolving to component model)
+  Scene.h                  — Scene base class with Template Method
+  SceneManager.cpp / .h    — Scene lifecycle and swapping
+  Editor.cpp / .h          — [NEW M7] Dear ImGui editor UI
+  Component.h              — [NEW M8] Component base class
+  /components              — [NEW M8] TransformComponent, BoxRendererComponent, etc.
+  PropertyDescriptor.h     — [NEW M9] Reflection system for inspector
+  ComponentRegistry.h      — [NEW M10] Type registry for serialization
+  ProjectFile.h            — [NEW M10] .linkproject format
 /game
-  Pong.cpp / .h
-  Paddle.cpp / .h
-  Ball.cpp / .h
+  PongScene.cpp / .h       — Pong game scene
+  Paddle.cpp / .h          — Pong paddle (legacy, migrating to components)
+  Ball.cpp / .h            — Pong ball (legacy, migrating to components)
+  BreakoutScene.cpp / .h   — Breakout game scene (on hold)
+  BreakoutPaddle.cpp / .h  — Breakout paddle (on hold)
+  BreakoutBall.cpp / .h    — Breakout ball (on hold)
+  Brick.cpp / .h           — Breakout brick (on hold)
+  MenuScene.cpp / .h       — Menu scene (legacy)
+/third_party
+  /SDL2-2.30.11
+  /SDL2_ttf-2.22.0
+  /SDL2_mixer-2.8.0
+  /imgui                   — [NEW M7] Dear ImGui (docking branch)
+  /nlohmann                — [NEW M10] JSON library (header-only)
+/assets
+  font.ttf, bounce.wav, score.wav
 main.cpp
 ```
 
@@ -287,8 +311,53 @@ main.cpp
 * [x] Step 6.2: Implement automatic `Update()` and `Render()` loops in the base `Scene` to iterate through the vector.
 * [x] Step 6.3: Refactor `PongScene` to use this new dynamic list instead of hardcoded member variables.
 * [x] Step 6.4: Create `BreakoutScene` and basic `Brick`, `Paddle`, and `Ball` components (reusing engine/math logic).
-* [ ] Step 6.5: Add `MenuScene` option to choose between Pong and Breakout.
-* [ ] Milestone Complete: Engine supports generic scenes with dynamic, data-driven entities.
+* [x] ~~Step 6.5~~: Skipped — replaced by the visual editor pivot (Milestone 7+).
+* [x] Milestone Complete: Engine supports generic scenes with dynamic, data-driven entities. Editor pivot begins.
+
+## 🔵 Milestone 7 — Dear ImGui Integration & Editor Shell (Link Engine Editor)
+
+* [ ] Step 7.1: Download Dear ImGui (docking branch), place in `third_party/imgui/`, add to VS project, verify compile.
+* [ ] Step 7.2: Add `GetSDLWindow()` / `GetSDLRenderer()` accessors to `Renderer`.
+* [ ] Step 7.3: Modify `Input::Update()` to share SDL events with ImGui (`ImGui_ImplSDL2_ProcessEvent`).
+* [ ] Step 7.4: Create `Editor` class — init ImGui with docking enabled, render a basic test window.
+* [ ] Step 7.5: Build the editor layout: Menu Bar + 3 docked panels (Hierarchy, Inspector, Viewport).
+* [ ] Step 7.6: Implement Edit/Play mode toggle (button in toolbar).
+* [ ] Milestone Complete: ImGui renders a professional docked editor alongside the game.
+
+## 🔵 Milestone 8 — Component System (Pong Rebuild)
+
+* [ ] Step 8.1: Create `engine/Component` base class.
+* [ ] Step 8.2: Upgrade `GameObject` to hold `std::vector<unique_ptr<Component>>` with `AddComponent<T>()` / `GetComponent<T>()`.
+* [ ] Step 8.3: Create `TransformComponent` (`Vector2 position`, `Vector2 scale`, `float rotation`).
+* [ ] Step 8.4: Create `BoxRendererComponent` (`int width`, `int height`, `SDL_Color color`; reads position from `TransformComponent`).
+* [ ] Step 8.5: Test: manually build a Pong paddle using components (GameObject + Transform + BoxRenderer), verify identical rendering.
+* [ ] Step 8.6: Create `RigidBodyComponent` and `BoxColliderComponent`.
+* [ ] Step 8.7: Rebuild all Pong objects (both paddles + ball) using the component system.
+* [ ] Step 8.8: Verify PongScene still plays identically with component-based objects.
+* [ ] Milestone Complete: Pong runs on a component-based architecture.
+
+## 🔵 Milestone 9 — Property Reflection & Inspector
+
+* [ ] Step 9.1: Create `PropertyDescriptor` and `PropertyList` (metadata structs: name, type enum, pointer-to-data).
+* [ ] Step 9.2: Add `RegisterProperties()` virtual to `Component` base class.
+* [ ] Step 9.3: Implement property registration in `TransformComponent` and `BoxRendererComponent`.
+* [ ] Step 9.4: Build Hierarchy panel (list GameObjects by name, click to select).
+* [ ] Step 9.5: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
+* [ ] Step 9.6: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
+* [ ] Milestone Complete: Editor can inspect and live-edit any game object's properties.
+
+## 🔵 Milestone 10 — Scene Serialization & Project System
+
+* [ ] Step 10.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
+* [ ] Step 10.2: Create `ComponentRegistry` (type name → factory function map).
+* [ ] Step 10.3: Implement `Serialize()` / `Deserialize()` on all components.
+* [ ] Step 10.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
+* [ ] Step 10.5: Wire File → Save Scene / Load Scene in editor menu.
+* [ ] Step 10.6: Add "Create GameObject" and "Delete" buttons in Hierarchy panel.
+* [ ] Step 10.7: Add "Add Component" dropdown in Inspector panel.
+* [ ] Step 10.8: Create `.linkproject` file format and File → New/Open Project.
+* [ ] Step 10.9: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
+* [ ] Milestone Complete: Link Engine is a fully functional visual editor capable of creating games.
 
 ---
 
@@ -301,16 +370,17 @@ main.cpp
 
 ---
 
-# 🚀 Long-Term Growth
+# 🚀 Long-Term Growth (Future Milestones)
 
-## After Pong
+## After Editor Foundation (M11+)
 
-* [ ] Build second game (Breakout / Snake / Shooter)
-* [ ] Improve engine through reuse
-* [ ] Add textures and sprites
-* [ ] Add audio system
-* [ ] Implement basic physics
-* [ ] Consider ECS (Entity Component System)
+* [ ] **M11 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
+* [ ] **M12 — ECS Hybrid:** Extract shared logic into System classes. Components become more data-oriented. Evaluate EnTT/Flecs integration.
+* [ ] **M13 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
+* [ ] **M14 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks.
+* [ ] **M15 — Binary Export:** "Build" button that exports scene JSON to optimized binary for production runtime.
+* [ ] Rebuild Breakout through the editor (after M10 is complete)
+* [ ] Build third game (Snake / Shooter) to stress-test the editor workflow
 
 ---
 

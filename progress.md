@@ -105,3 +105,15 @@
 - Verified: Created a dedicated `BreakoutPaddle` class to avoid coupling with Pong logic. Added Left/Right movement with boundary clamping, and successfully spawned it at the bottom of the `BreakoutScene`.
 - Decision: Implementing Step 6.4.5 — Create the `BreakoutBall` component.
 - Verified: Created a dedicated `BreakoutBall` class. Configured it to bounce off the left, right, and top walls automatically. Spawned it successfully in `BreakoutScene`.
+- Decision: **Major Pivot — Visual Editor.** The project shifts from code-only game development to building a visual editor (like Unity/Unreal/Godot). The goal is to create, place, and edit game objects through a UI rather than hardcoding in C++. The proof of concept: rebuild Pong entirely through the editor.
+- Decision: **Engine renamed to "Link Engine."** Window title and project identity updated.
+- Decision: Step 6.5 (MenuScene Pong/Breakout selector) is **skipped** — the visual editor makes it obsolete.
+- Decision: Milestone 6 marked as **complete** with the editor pivot replacing 6.5.
+- Decision: **Breakout development paused.** All focus shifts to Pong as the editor test case. Breakout will be rebuilt through the editor after M10.
+- Decision: **Dear ImGui (docking branch)** chosen as the editor UI framework. Research confirmed it is the undisputed industry standard for in-engine editor tools (2024–2025). Integrates directly with SDL2 + SDL_Renderer via official backends. Alternatives (Qt, wxWidgets) are for standalone desktop apps, not in-engine tools.
+- Decision: **Component-based architecture** chosen over pure inheritance. GameObjects will hold a list of components (`Transform`, `BoxRenderer`, `RigidBody`, `BoxCollider`). This follows Unity's model and is the standard stepping stone toward a full ECS (planned for M12).
+- Decision: **JSON serialization** chosen for scene files using `nlohmann/json` (header-only). This follows the industry dual-format pattern: text-based for development (human-readable, Git-friendly), with binary export planned for production (M15). Unity uses YAML, Godot uses custom text, Unreal uses binary — JSON is the simplest starting point.
+- Decision: **Hybrid scripting approach.** For now, the editor handles object creation and property editing; complex game logic (collisions, scoring) stays in C++ Scene subclasses. Future M11 will introduce `ScriptComponent` with lifecycle methods (`OnStart`, `OnUpdate`, `OnCollision`), similar to Unity's MonoBehaviour system.
+- Decision: **Gradual migration** of existing Pong game code. Old inheritance-based code (Paddle, Ball) will coexist with the new component system until fully replaced, then deleted.
+- Rule: Added "Research & Standards" section to `rule.md` — mandatory research of industry standards and best practices before any significant feature or architectural decision.
+- Updated `currentGoal.md` with new Milestones 7–10 and future milestones (M11–M15). Updated project structure to reflect planned additions.

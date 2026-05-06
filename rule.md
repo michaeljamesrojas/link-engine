@@ -88,6 +88,15 @@ Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when t
 
 ---
 
+## 🔬 Research & Standards
+- **Mandatory Research:** Before implementing any significant feature, architectural change, or design decision, the A.I. must research current **industry standards and best practices** across all relevant disciplines (engine architecture, rendering, UI/UX, serialization, tooling, etc.).
+- **Evidence-Based Decisions:** All proposals must be backed by documented research — citing how professional engines (Unity, Unreal, Godot, Pearl Abyss BlackSpace, etc.) solve the same problem. Never assume a solution is correct without verification.
+- **Cross-Discipline Awareness:** Research must span all relevant fields — not just game programming, but also software architecture, data formats, UI/UX design patterns, performance engineering, build systems, and developer experience.
+- **Present Findings:** When proposing a new library, pattern, or architectural direction, present the alternatives considered, the trade-offs, and the rationale for the chosen approach.
+- **Stay Current:** Prefer solutions and patterns from 2023–2025+ over outdated approaches. The engine aspires to modern, professional-grade standards.
+
+---
+
 ## 🤝 Collaboration
 - **User Verification:** The user must confirm that each small milestone works before the next is attempted.
 - **No Large Scopes:** If a task feels too big, break it down further.
