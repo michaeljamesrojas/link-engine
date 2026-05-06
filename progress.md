@@ -117,3 +117,10 @@
 - Decision: **Gradual migration** of existing Pong game code. Old inheritance-based code (Paddle, Ball) will coexist with the new component system until fully replaced, then deleted.
 - Rule: Added "Research & Standards" section to `rule.md` — mandatory research of industry standards and best practices before any significant feature or architectural decision.
 - Updated `currentGoal.md` with new Milestones 7–10 and future milestones (M11–M15). Updated project structure to reflect planned additions.
+- Decision: Implementing Step 7.1 — Download Dear ImGui (docking branch), place in `third_party/imgui/`, add to VS project, verify compile.
+- Action: Downloaded Dear ImGui docking branch from GitHub and extracted to `third_party/imgui/`.
+- Action: Updated `GE.vcxproj` to add ImGui include paths (`third_party/imgui/` and `third_party/imgui/backends/`) for both Debug|x64 and Release|x64 configurations.
+- Action: Added 7 ImGui `.cpp` files to the VS project as compile targets: 5 core files (`imgui.cpp`, `imgui_demo.cpp`, `imgui_draw.cpp`, `imgui_tables.cpp`, `imgui_widgets.cpp`) and 2 SDL2 backends (`imgui_impl_sdl2.cpp`, `imgui_impl_sdlrenderer2.cpp`).
+- Action: Added ImGui headers to the VS project for IntelliSense.
+- Action: Updated `.gitignore` to exclude non-essential ImGui directories (examples, docs, .github, misc).
+- Action: Added `#include <imgui.h>` and `IMGUI_VERSION` print to `main.cpp` as a compile/link smoke test. Updated window title to "Link Engine".

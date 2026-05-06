@@ -71,11 +71,11 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;$(IncludePath)</IncludePath>
+    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;$(IncludePath)</IncludePath>
     <LibraryPath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;$(IncludePath)</IncludePath>
+    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;$(IncludePath)</IncludePath>
     <LibraryPath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -162,6 +162,15 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClCompile Include="..\game\BreakoutPaddle.cpp" />
     <ClCompile Include="..\game\BreakoutBall.cpp" />
     <ClCompile Include="..\main.cpp" />
+    <!-- Dear ImGui core -->
+    <ClCompile Include="..\third_party\imgui\imgui.cpp" />
+    <ClCompile Include="..\third_party\imgui\imgui_demo.cpp" />
+    <ClCompile Include="..\third_party\imgui\imgui_draw.cpp" />
+    <ClCompile Include="..\third_party\imgui\imgui_tables.cpp" />
+    <ClCompile Include="..\third_party\imgui\imgui_widgets.cpp" />
+    <!-- Dear ImGui SDL2 + SDL_Renderer backends -->
+    <ClCompile Include="..\third_party\imgui\backends\imgui_impl_sdl2.cpp" />
+    <ClCompile Include="..\third_party\imgui\backends\imgui_impl_sdlrenderer2.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\engine\Application.h" />
@@ -180,6 +189,12 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\game\Brick.h" />
     <ClInclude Include="..\game\BreakoutPaddle.h" />
     <ClInclude Include="..\game\BreakoutBall.h" />
+    <!-- Dear ImGui headers -->
+    <ClInclude Include="..\third_party\imgui\imgui.h" />
+    <ClInclude Include="..\third_party\imgui\imconfig.h" />
+    <ClInclude Include="..\third_party\imgui\imgui_internal.h" />
+    <ClInclude Include="..\third_party\imgui\backends\imgui_impl_sdl2.h" />
+    <ClInclude Include="..\third_party\imgui\backends\imgui_impl_sdlrenderer2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

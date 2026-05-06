@@ -39,6 +39,13 @@ third_party/SDL2-*/lib/
 third_party/SDL2-*/docs/
 third_party/SDL2-*/cmake/
 
+# Dear ImGui (source-compiled, no binaries)
+# Ignore non-essential bulk directories
+third_party/imgui/examples/
+third_party/imgui/docs/
+third_party/imgui/.github/
+third_party/imgui/misc/
+
 # OS files
 Thumbs.db
 Desktop.ini
