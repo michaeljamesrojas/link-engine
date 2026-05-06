@@ -103,3 +103,5 @@
 - Verified: Replaced the single brick with a nested loop in `BreakoutScene::OnEnter()` to dynamically generate and center a 10x5 grid of bricks on screen.
 - Decision: Implementing Step 6.4.4 — Create the `BreakoutPaddle` component.
 - Verified: Created a dedicated `BreakoutPaddle` class to avoid coupling with Pong logic. Added Left/Right movement with boundary clamping, and successfully spawned it at the bottom of the `BreakoutScene`.
+- Decision: Implementing Step 6.4.5 — Create the `BreakoutBall` component.
+- Verified: Created a dedicated `BreakoutBall` class. Configured it to bounce off the left, right, and top walls automatically. Spawned it successfully in `BreakoutScene`.

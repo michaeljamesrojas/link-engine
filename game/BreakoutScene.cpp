@@ -2,6 +2,7 @@
 #include "../engine/Renderer.h"
 #include "Brick.h"
 #include "BreakoutPaddle.h"
+#include "BreakoutBall.h"
 #include <iostream>
 
 BreakoutScene::BreakoutScene() {
@@ -36,6 +37,9 @@ void BreakoutScene::OnEnter() {
     float paddleStartX = (800.0f - 100.0f) / 2.0f; // Center of screen, paddle is 100px wide
     float paddleStartY = 550.0f; // Near the bottom
     AddGameObject(std::make_unique<BreakoutPaddle>(paddleStartX, paddleStartY, 800));
+
+    // Spawn the Ball just above the paddle
+    AddGameObject(std::make_unique<BreakoutBall>(paddleStartX + 42.0f, paddleStartY - 20.0f, 800, 600));
 }
 
 void BreakoutScene::OnExit() {

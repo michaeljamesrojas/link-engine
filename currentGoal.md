@@ -286,7 +286,7 @@ main.cpp
 * [x] Step 6.1: Upgrade `Scene` base class to hold a `std::vector<std::unique_ptr<GameObject>>`.
 * [x] Step 6.2: Implement automatic `Update()` and `Render()` loops in the base `Scene` to iterate through the vector.
 * [x] Step 6.3: Refactor `PongScene` to use this new dynamic list instead of hardcoded member variables.
-* [ ] Step 6.4: Create `BreakoutScene` and basic `Brick`, `Paddle`, and `Ball` components (reusing engine/math logic).
+* [x] Step 6.4: Create `BreakoutScene` and basic `Brick`, `Paddle`, and `Ball` components (reusing engine/math logic).
 * [ ] Step 6.5: Add `MenuScene` option to choose between Pong and Breakout.
 * [ ] Milestone Complete: Engine supports generic scenes with dynamic, data-driven entities.
 
