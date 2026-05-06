@@ -43,9 +43,7 @@ void PongScene::OnExit() {
     // Cleanup if supported
 }
 
-void PongScene::Update(float deltaTime) {
-    Scene::Update(deltaTime);
-
+void PongScene::OnUpdate(float deltaTime) {
     if (!pBall || !pPaddle1 || !pPaddle2) return;
 
     FRect ballRect = pBall->GetRect();
@@ -76,7 +74,7 @@ void PongScene::Update(float deltaTime) {
     }
 }
 
-void PongScene::Render() {
+void PongScene::OnRender() {
     Renderer::SetDrawColor(255, 255, 255, 255);
     
     // Draw scores
@@ -84,6 +82,4 @@ void PongScene::Render() {
     std::string s2 = std::to_string(score2);
     Renderer::DrawText(s1.c_str(), WINDOW_WIDTH / 4 - 20, 50);
     Renderer::DrawText(s2.c_str(), WINDOW_WIDTH * 3 / 4 - 20, 50);
-
-    Scene::Render();
 }

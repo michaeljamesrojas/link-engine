@@ -10,7 +10,7 @@ public:
     virtual void OnEnter() {}
     virtual void OnExit() {}
     
-    virtual void Update(float deltaTime) {
+    void Update(float deltaTime) {
         for (auto it = m_GameObjects.begin(); it != m_GameObjects.end(); ) {
             if ((*it)->IsDead()) {
                 it = m_GameObjects.erase(it);
@@ -19,12 +19,14 @@ public:
                 ++it;
             }
         }
+        OnUpdate(deltaTime);
     }
     
-    virtual void Render() {
+    void Render() {
         for (auto& obj : m_GameObjects) {
             obj->Render();
         }
+        OnRender();
     }
 
     void AddGameObject(std::unique_ptr<GameObject> obj) {
@@ -32,5 +34,8 @@ public:
     }
 
 protected:
+    virtual void OnUpdate(float deltaTime) {}
+    virtual void OnRender() {}
+
     std::vector<std::unique_ptr<GameObject>> m_GameObjects;
 };

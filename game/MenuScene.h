@@ -7,6 +7,8 @@ public:
 
     void OnEnter() override;
     void OnExit() override;
-    void Update(float deltaTime) override;
-    void Render() override;
+
+protected:
+    void OnUpdate(float deltaTime) override;
+    void OnRender() override;
 };

@@ -24,6 +24,7 @@ void Ball::Update(float deltaTime) {
 }
 
 void Ball::Render() {
+    Renderer::SetDrawColor(255, 255, 255, 255);
     Renderer::DrawRect(static_cast<int>(pos.x), static_cast<int>(pos.y), SIZE, SIZE);
 }
 

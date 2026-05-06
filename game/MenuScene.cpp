@@ -13,13 +13,13 @@ void MenuScene::OnEnter() {
 void MenuScene::OnExit() {
 }
 
-void MenuScene::Update(float deltaTime) {
+void MenuScene::OnUpdate(float deltaTime) {
     if (Input::IsKeyDown(SDL_SCANCODE_RETURN)) {
         SceneManager::ChangeScene(std::make_unique<PongScene>());
     }
 }
 
-void MenuScene::Render() {
+void MenuScene::OnRender() {
     Renderer::SetDrawColor(255, 255, 255, 255);
     
     // Title

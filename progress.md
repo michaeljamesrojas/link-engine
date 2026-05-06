@@ -93,3 +93,5 @@
 - Milestone 5 (Scene Management & Second Game Foundation) is now complete.
 - Decision: Implementing Steps 6.1, 6.2, and 6.3 together as "Shot 1" to upgrade the Engine without breaking Pong.
 - Verified: Upgraded `GameObject` with `IsDead` tracking. Upgraded `Scene` to hold `std::vector<std::unique_ptr<GameObject>>` with auto-cleanup and looping. Refactored `PongScene` to dynamically allocate Paddles/Ball, handing ownership to the base `Scene` while retaining raw pointers for collision logic. Steps 6.1 - 6.3 complete.
+- Refactor: Applied the Template Method Pattern (Non-Virtual Interface) to `Scene.h`. `Update` and `Render` are now strictly controlled by the base class, and child scenes override `OnUpdate` and `OnRender`. Eliminates the bug of forgetting to call base methods.
+- Bugfix: Fixed implicit state dependency where `Paddle` and `Ball` rendered as black rectangles. GameObjects now explicitly declare their own `Renderer::SetDrawColor` before drawing, ensuring true modularity.
