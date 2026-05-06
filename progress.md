@@ -91,3 +91,5 @@
 - Decision: Implementing Step 5.5 — Create a basic `MenuScene`.
 - Verified: Created `game/MenuScene.h` and `.cpp`. Updates `main.cpp` to boot into `MenuScene`. Pressing ENTER correctly hot-swaps to `PongScene`. Step 5.5 complete.
 - Milestone 5 (Scene Management & Second Game Foundation) is now complete.
+- Decision: Implementing Steps 6.1, 6.2, and 6.3 together as "Shot 1" to upgrade the Engine without breaking Pong.
+- Verified: Upgraded `GameObject` with `IsDead` tracking. Upgraded `Scene` to hold `std::vector<std::unique_ptr<GameObject>>` with auto-cleanup and looping. Refactored `PongScene` to dynamically allocate Paddles/Ball, handing ownership to the base `Scene` while retaining raw pointers for collision logic. Steps 6.1 - 6.3 complete.

@@ -13,8 +13,8 @@ public:
     void Render() override;
 
 private:
-    Paddle paddle1;
-    Paddle paddle2;
-    Ball ball;
+    Paddle* pPaddle1 = nullptr;
+    Paddle* pPaddle2 = nullptr;
+    Ball* pBall = nullptr;
     int score1, score2;
 };
