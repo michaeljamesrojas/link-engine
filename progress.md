@@ -99,3 +99,7 @@
 - Verified: Created BreakoutScene and successfully booted it, displaying a dark gray background.
 - Decision: Implementing Step 6.4.2 — Create the `Brick` component.
 - Verified: Created `game/Brick` class inheriting from `GameObject`. Added a test brick to `BreakoutScene` and resolved an order-of-operations bug where scene-level clears were erasing game objects. The red brick now successfully renders on screen.
+- Decision: Implementing Step 6.4.3 — Implement grid logic.
+- Verified: Replaced the single brick with a nested loop in `BreakoutScene::OnEnter()` to dynamically generate and center a 10x5 grid of bricks on screen.
+- Decision: Implementing Step 6.4.4 — Create the `BreakoutPaddle` component.
+- Verified: Created a dedicated `BreakoutPaddle` class to avoid coupling with Pong logic. Added Left/Right movement with boundary clamping, and successfully spawned it at the bottom of the `BreakoutScene`.
