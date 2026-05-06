@@ -95,3 +95,7 @@
 - Verified: Upgraded `GameObject` with `IsDead` tracking. Upgraded `Scene` to hold `std::vector<std::unique_ptr<GameObject>>` with auto-cleanup and looping. Refactored `PongScene` to dynamically allocate Paddles/Ball, handing ownership to the base `Scene` while retaining raw pointers for collision logic. Steps 6.1 - 6.3 complete.
 - Refactor: Applied the Template Method Pattern (Non-Virtual Interface) to `Scene.h`. `Update` and `Render` are now strictly controlled by the base class, and child scenes override `OnUpdate` and `OnRender`. Eliminates the bug of forgetting to call base methods.
 - Bugfix: Fixed implicit state dependency where `Paddle` and `Ball` rendered as black rectangles. GameObjects now explicitly declare their own `Renderer::SetDrawColor` before drawing, ensuring true modularity.
+- Decision: Breakout step 6.4 broken into smaller step 6.4.1 to test scene loading.
+- Verified: Created BreakoutScene and successfully booted it, displaying a dark gray background.
+- Decision: Implementing Step 6.4.2 — Create the `Brick` component.
+- Verified: Created `game/Brick` class inheriting from `GameObject`. Added a test brick to `BreakoutScene` and resolved an order-of-operations bug where scene-level clears were erasing game objects. The red brick now successfully renders on screen.
