@@ -3,6 +3,7 @@
 #include "Time.h"
 #include "Input.h"
 #include "Audio.h"
+#include "Editor.h"
 #include <iostream>
 #include <SDL.h>
 #include "SceneManager.h"
@@ -28,9 +29,15 @@ Application::Application(const char* title, int width, int height)
         m_Running = false;
         return;
     }
+
+    if (!Editor::Init()) {
+        m_Running = false;
+        return;
+    }
 }
 
 Application::~Application() {
+    Editor::Shutdown();
     SceneManager::CleanUp();
     Audio::Shutdown();
     Renderer::Shutdown();
@@ -53,6 +60,9 @@ void Application::Run() {
         Renderer::Clear();
 
         SceneManager::Render();
+
+        Editor::BeginFrame();
+        Editor::EndFrame();
 
         Renderer::Present();
     }

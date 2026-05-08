@@ -128,3 +128,11 @@
 - Decision: Implementing Step 7.2 — Add `GetSDLWindow()` / `GetSDLRenderer()` accessors to `Renderer`.
 - Verified: Added inline static accessors `GetSDLWindow()` and `GetSDLRenderer()` to `engine/Renderer.h`. These expose the raw SDL handles needed by ImGui's backend initialization without breaking encapsulation.
 - Decision: Consolidated project documentation. `rule.md` converted into `CLAUDE.md` (Claude Code's auto-loaded instruction file). `currentGoal.md` and `progress.md` remain as separate evolving files. `CLAUDE.md` directs Claude to read both at the start of every session. `rule.md` deleted.
+- Decision: Implementing Step 7.3 — Share SDL events with ImGui via `ImGui_ImplSDL2_ProcessEvent`.
+- Action: Added `#include <imgui.h>` and `#include <imgui_impl_sdl2.h>` to `engine/Input.cpp`.
+- Action: Added `ImGui_ImplSDL2_ProcessEvent(&event)` call inside the `SDL_PollEvent` loop, guarded by `ImGui::GetCurrentContext()` to avoid assertion failure before ImGui is initialized.
+- Verified: Step 7.3 compiles and runs. No assertion errors. Event forwarding is ready for when ImGui context exists.
+- Decision: Implementing Step 7.4 — Create `Editor` class with ImGui initialization, docking enabled, and a test window.
+- Action: Created `engine/Editor.h` and `engine/Editor.cpp` with static `Init()`, `Shutdown()`, `BeginFrame()`, and `EndFrame()` methods. `Init()` creates ImGui context with `ImGuiConfigFlags_DockingEnable`, dark theme, and initializes SDL2 + SDLRenderer2 backends. `BeginFrame()` renders a test window ("Hello from Link Engine Editor!"). `EndFrame()` finalizes and draws ImGui over the game scene.
+- Action: Updated `engine/Application.cpp` to include `Editor.h`, call `Editor::Init()` after Audio init, `Editor::Shutdown()` first in destructor, and `Editor::BeginFrame()`/`EndFrame()` between scene render and present.
+- Verified: Step 7.4 compiles and runs. ImGui test window renders on top of the game, is draggable and resizable. Docking is enabled.

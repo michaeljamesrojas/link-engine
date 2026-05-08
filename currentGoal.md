@@ -318,8 +318,8 @@ main.cpp
 
 * [x] Step 7.1: Download Dear ImGui (docking branch), place in `third_party/imgui/`, add to VS project, verify compile.
 * [x] Step 7.2: Add `GetSDLWindow()` / `GetSDLRenderer()` accessors to `Renderer`.
-* [ ] Step 7.3: Modify `Input::Update()` to share SDL events with ImGui (`ImGui_ImplSDL2_ProcessEvent`).
-* [ ] Step 7.4: Create `Editor` class — init ImGui with docking enabled, render a basic test window.
+* [x] Step 7.3: Modify `Input::Update()` to share SDL events with ImGui (`ImGui_ImplSDL2_ProcessEvent`).
+* [x] Step 7.4: Create `Editor` class — init ImGui with docking enabled, render a basic test window.
 * [ ] Step 7.5: Build the editor layout: Menu Bar + 3 docked panels (Hierarchy, Inspector, Viewport).
 * [ ] Step 7.6: Implement Edit/Play mode toggle (button in toolbar).
 * [ ] Milestone Complete: ImGui renders a professional docked editor alongside the game.
