@@ -99,6 +99,7 @@ Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when t
 - **Evidence-Based Decisions:** All proposals must be backed by documented research — citing how professional engines (Unity, Unreal, Godot, Pearl Abyss BlackSpace, etc.) solve the same problem.
 - **Cross-Discipline Awareness:** Research must span all relevant fields — engine architecture, rendering, UI/UX, serialization, tooling, performance engineering, build systems, and developer experience.
 - **Present Findings:** When proposing a new library, pattern, or architectural direction, present the alternatives considered, the trade-offs, and the rationale for the chosen approach.
+- **Research-Backed Alternatives:** When presenting options or solutions — especially for architecture, design patterns, libraries, or problems the industry has already solved well — every option must be grounded in real research: how professional engines handle it, what libraries exist, what the documented trade-offs are. Never present options based on generic reasoning alone. If the problem is well-solved in the industry, say so and show what the proven solutions are.
 - **Stay Current:** Prefer solutions and patterns from 2023–2025+ over outdated approaches.
 
 ---
