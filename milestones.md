@@ -124,11 +124,6 @@
   ProjectFile.h            — [M12] .linkproject format
 /game
   PongScene.cpp / .h       — Pong game scene (game logic as external law over components)
-  BreakoutScene.cpp / .h   — Breakout game scene (on hold, legacy)
-  BreakoutPaddle.cpp / .h  — Breakout paddle (on hold, legacy)
-  BreakoutBall.cpp / .h    — Breakout ball (on hold, legacy)
-  Brick.cpp / .h           — Breakout brick (on hold, legacy)
-  MenuScene.cpp / .h       — Menu scene (legacy)
 /third_party
   /SDL2-2.30.11
   /SDL2_ttf-2.22.0
@@ -388,8 +383,7 @@ main.cpp
 
 ### Phase 4 — Dead Code Cleanup
 
-* [ ] Step 10.11: Delete legacy Breakout and Menu files — `BreakoutBall`, `BreakoutPaddle`, `BreakoutScene`, `Brick`, `MenuScene` (.h and .cpp). Remove from `.vcxproj`.
-* [ ] Step 10.12: Remove ImGui smoke-test print and `#include <imgui.h>` from `main.cpp`.
+* [x] Step 10.11 + 10.12: Delete legacy Breakout and Menu files (10 files), remove from `.vcxproj`. Remove ImGui smoke-test print and `#include <imgui.h>` / `<iostream>` from `main.cpp`.
 
 ### Phase 5 — Instance-Based Engine Systems
 
