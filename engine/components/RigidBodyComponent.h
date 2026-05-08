@@ -1,7 +1,6 @@
 #pragma once
 
 #include "../Component.h"
-#include "../GameObject.h"
 #include "../Math.h"
 
 class RigidBodyComponent : public Component {
@@ -19,10 +18,4 @@ public:
     RigidBodyComponent(const Vector2& vel)
         : velocity(vel)
     {}
-
-    void Update(float deltaTime) override
-    {
-        TransformComponent* transform = GetOwner()->GetTransform();
-        transform->position += velocity * deltaTime;
-    }
 };

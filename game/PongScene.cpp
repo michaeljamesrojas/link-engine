@@ -88,9 +88,9 @@ void PongScene::OnUpdate(float deltaTime) {
     }
 
     // --- Ball vs paddle collisions ---
-    FRect ballRect = pBallCollider->GetRect();
-    FRect p1Rect = pPaddle1Collider->GetRect();
-    FRect p2Rect = pPaddle2Collider->GetRect();
+    FRect ballRect = { pBallTransform->position.x, pBallTransform->position.y, static_cast<float>(pBallCollider->width), static_cast<float>(pBallCollider->height) };
+    FRect p1Rect = { pPaddle1Transform->position.x, pPaddle1Transform->position.y, static_cast<float>(pPaddle1Collider->width), static_cast<float>(pPaddle1Collider->height) };
+    FRect p2Rect = { pPaddle2Transform->position.x, pPaddle2Transform->position.y, static_cast<float>(pPaddle2Collider->width), static_cast<float>(pPaddle2Collider->height) };
 
     if (Math::CheckCollision(ballRect, p1Rect)) {
         pBallTransform->position.x = p1Rect.x + p1Rect.w;
