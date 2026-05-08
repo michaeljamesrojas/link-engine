@@ -109,6 +109,7 @@
   Editor.cpp / .h          — [NEW M7] Dear ImGui editor UI
   Component.h              — [NEW M8] Component base class (pure atom — no external system awareness)
   /components              — [NEW M8] TransformComponent, BoxRendererComponent, etc.
+  /systems                 — [NEW M10] External systems (RenderSystem, MovementSystem) — "laws" that act on components
   PropertyDescriptor.h     — [NEW M9] Property metadata types and PROPERTY() macro
   Reflection.cpp / .h      — [NEW M9] External reflection registry (observes components without them knowing)
   ComponentRegistry.h      — [NEW M10] Type registry for serialization
@@ -345,26 +346,74 @@ main.cpp
 * [x] Step 8.8: Verify PongScene still plays identically with component-based objects.
 * [x] Milestone Complete: Pong runs on a component-based architecture.
 
-## 🔵 Milestone 9 — Editor Object Creation & Inspection
+## 🟢 Milestone 9 — External Reflection System
 
 * [x] Step 9.1: Create `PropertyDescriptor`, `PropertyList`, and external `Reflection` system (registry that observes components without them knowing — follows Atomic Design principle).
 * [x] Step 9.2: Register all 4 components (Transform, BoxRenderer, RigidBody, BoxCollider) in `Reflection.cpp`. Components unchanged — pure atoms.
-* [ ] Step 9.3: Build Hierarchy panel (list GameObjects by name, click to select).
-* [ ] Step 9.5: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
-* [ ] Step 9.6: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
-* [ ] Step 9.7: Add "Create GameObject" and "Delete" buttons in Hierarchy panel.
-* [ ] Step 9.8: Add "Add Component" dropdown in Inspector panel.
+* [x] Milestone Complete: Reflection system observes components externally. Components have zero awareness of the editor or reflection.
+
+## 🔵 Milestone 10 — Atomic Architecture Refactor
+
+> **Why now:** The roast revealed that 3 of 4 components contain behavior that violates the Universal Principle. Components act as their own physics/rendering/collision systems instead of being pure data atoms. The `Component` base class invites this with `virtual Update()` and `virtual Render()`. Fixing this *before* building the editor UI ensures the editor is built on the correct foundation.
+>
+> **Strategy:** Build new external systems alongside the old behavior, swap one at a time, verify Pong plays identically at every step, then strip the old code.
+
+### Phase 1 — External Systems & Pure Data Components
+
+* [ ] Step 10.1: Create `engine/systems/RenderSystem` — iterates GameObjects, finds `BoxRendererComponent` + `TransformComponent`, draws them. Wire into `Application::Run()` to replace component-level `Render()` calls.
+* [ ] Step 10.2: Strip `BoxRendererComponent` — remove `Render()` override, remove `#include "Renderer.h"` and `#include "GameObject.h"`. Component becomes pure data: `{ int width, int height, SDL_Color color }`.
+* [ ] Step 10.3: Create `engine/systems/MovementSystem` — iterates GameObjects, finds `RigidBodyComponent` + `TransformComponent`, applies `position += velocity * deltaTime`. Wire into update path.
+* [ ] Step 10.4: Strip `RigidBodyComponent` — remove `Update()` override, remove `#include "GameObject.h"`. Component becomes pure data: `{ Vector2 velocity }`.
+* [ ] Step 10.5: Strip `BoxColliderComponent::GetRect()` — move rect-building into `PongScene::OnUpdate()` (or a future CollisionSystem). Component becomes pure data: `{ int width, int height }`. Remove `#include "GameObject.h"`.
+* [ ] Step 10.6: Clean `Component` base class — remove `virtual void Update(float)` and `virtual void Render()`. A Component is now: owner pointer + `Init()` + virtual destructor.
+* [ ] Step 10.7: Clean `GameObject` — remove the Update/Render component-iteration loops. GameObject becomes a pure molecule: a bag of components with `AddComponent`/`GetComponent`. Scene and Systems handle all behavior.
+
+### Phase 2 — Decouple Input from Editor
+
+* [ ] Step 10.8: Refactor event flow — `Input` captures and exposes raw SDL events without knowing about ImGui. `Application::Run()` forwards events to both `Input` and `Editor` separately. Remove `#include <imgui.h>` and `#include <imgui_impl_sdl2.h>` from `Input.cpp`.
+
+### Phase 3 — Split Renderer Concerns
+
+* [ ] Step 10.9: Extract `engine/Window` — owns `SDL_Window*`, creation/destruction, size queries. `Renderer` keeps `SDL_Renderer*` and drawing primitives. Update `Editor::Init()` to get window handle from `Window`.
+* [ ] Step 10.10: Fix `Renderer::DrawText()` — add `SDL_Color` parameter instead of hardcoded white.
+
+### Phase 4 — Dead Code Cleanup
+
+* [ ] Step 10.11: Delete legacy Breakout and Menu files — `BreakoutBall`, `BreakoutPaddle`, `BreakoutScene`, `Brick`, `MenuScene` (.h and .cpp). Remove from `.vcxproj`.
+* [ ] Step 10.12: Remove ImGui smoke-test print and `#include <imgui.h>` from `main.cpp`.
+
+### Phase 5 — Instance-Based Engine Systems
+
+> **Why:** Static god-object systems (Renderer, Input, Time, Audio, SceneManager) violate atomic design at the module level. Each is a hardwired singleton that every atom can reach into from anywhere. Converting to instance-based systems makes each module a true atom — ownable, composable, replaceable, testable.
+
+* [ ] Step 10.13: Convert `Time` to instance — `Application` owns a `Time` instance, passes delta time through the update path. Remove all static members.
+* [ ] Step 10.14: Convert `Input` to instance — `Application` owns an `Input` instance, provides access to systems that need it (e.g., game scenes receive it via update parameters or a context object).
+* [ ] Step 10.15: Convert `Audio` to instance — `Application` owns an `Audio` instance. Game scenes receive it via a context/services parameter.
+* [ ] Step 10.16: Convert `Renderer` to instance — `Application` owns a `Renderer` instance. `RenderSystem` receives it as a dependency. Drawing calls go through the instance, not static methods.
+* [ ] Step 10.17: Convert `SceneManager` to instance — `Application` owns it directly. No more static scene state.
+* [ ] Step 10.18: Create `EngineContext` struct — bundles references to all engine system instances (`Time&`, `Input&`, `Audio&`, `Renderer&`, `SceneManager&`). Passed into `Scene::Update()` and `Scene::Render()` so game code accesses systems through the context, not globals.
+* [ ] Step 10.19: Verify Pong plays identically with all systems instance-based. No static mutable state remains in engine systems.
+
+* [ ] Milestone Complete: Every component is a pure data atom. External systems are the laws. Engine modules are instances, not god objects. Pong plays identically.
+
+## 🔵 Milestone 11 — Editor Object Creation & Inspection
+
+* [ ] Step 11.1: Build Hierarchy panel (list GameObjects by name, click to select).
+* [ ] Step 11.2: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
+* [ ] Step 11.3: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
+* [ ] Step 11.4: Add "Create GameObject" and "Delete" buttons in Hierarchy panel.
+* [ ] Step 11.5: Add "Add Component" dropdown in Inspector panel.
 * [ ] Milestone Complete: Editor can create, delete, inspect, and live-edit game objects and their components.
 
-## 🔵 Milestone 10 — Scene Serialization & Project System
+## 🔵 Milestone 12 — Scene Serialization & Project System
 
-* [ ] Step 10.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
-* [ ] Step 10.2: Create `ComponentRegistry` (type name → factory function map).
-* [ ] Step 10.3: Implement `Serialize()` / `Deserialize()` on all components.
-* [ ] Step 10.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
-* [ ] Step 10.5: Wire File → Save Scene / Load Scene in editor menu.
-* [ ] Step 10.6: Create `.linkproject` file format and File → New/Open Project.
-* [ ] Step 10.7: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
+* [ ] Step 12.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
+* [ ] Step 12.2: Create `ComponentRegistry` (type name → factory function map).
+* [ ] Step 12.3: Implement `Serialize()` / `Deserialize()` on all components.
+* [ ] Step 12.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
+* [ ] Step 12.5: Wire File → Save Scene / Load Scene in editor menu.
+* [ ] Step 12.6: Create `.linkproject` file format and File → New/Open Project.
+* [ ] Step 12.7: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
 * [ ] Milestone Complete: Link Engine is a fully functional visual editor capable of creating games.
 
 ---
@@ -390,10 +439,11 @@ The target is a **genre-flexible engine** capable of both open world action-adve
 - `AddComponent<T>()` / `GetComponent<T>()` stay as the user-facing API
 - Components stay as data containers (position, velocity, color — not behavior)
 - Game logic already lives in Scene-level code that reads/writes components externally → these naturally become ECS Systems
-- When M12 arrives, we swap the storage (`vector<unique_ptr<Component>>` → contiguous typed arrays) and formalize Systems, but game code and editor code barely change
+- When M14 arrives, we swap the storage (`vector<unique_ptr<Component>>` → contiguous typed arrays) and formalize Systems, but game code and editor code barely change
+- **M10 accelerates this:** By M10's end, components are already pure data and external Systems already exist — the ECS migration becomes purely a storage optimization, not an architectural shift
 
 ```
-Current (M8)          Near-term (M11-M15)         Long-term (M16+)
+Current (M9)          Near-term (M13-M17)         Long-term (M18+)
 ─────────────         ───────────────────         ─────────────────
 OOP Components    →   Hybrid ECS                → Full data-oriented ECS
 2D (Vector2)      →   2D + 3D math types        → Seamless 2D/3D game support
@@ -407,25 +457,25 @@ Load files raw    →   Asset pipeline basics      → Offline asset cooking + b
 One scene active  →   Scene streaming basics     → Seamless open world (chunked, LOD, streaming)
 ```
 
-## After Editor Foundation (M11+)
+## After Editor Foundation (M13+)
 
-* [ ] **M11 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
-* [ ] **M12 — ECS Hybrid:** Extract shared logic into System classes. Components become more data-oriented. Evaluate EnTT/Flecs integration. Keep OOP convenience API as a wrapper where appropriate.
-* [ ] **M13 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
-* [ ] **M14 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks. Evaluate PhysX/Bullet/Jolt or custom broadphase.
-* [ ] **M15 — Binary Export:** "Build" button that exports scene JSON to optimized binary for production runtime.
-* [ ] Rebuild Breakout through the editor (after M10 is complete)
+* [ ] **M13 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
+* [ ] **M14 — ECS Hybrid:** Migrate component storage from `vector<unique_ptr<Component>>` to contiguous typed arrays. Formalize System classes. Evaluate EnTT/Flecs integration. Keep OOP convenience API (`AddComponent`/`GetComponent`) as a wrapper.
+* [ ] **M15 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
+* [ ] **M16 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks. Evaluate PhysX/Bullet/Jolt or custom broadphase.
+* [ ] **M17 — Binary Export:** "Build" button that exports scene JSON to optimized binary for production runtime.
+* [ ] Rebuild Breakout through the editor (after M12 is complete)
 * [ ] Build third game (Snake / Shooter) to stress-test the editor workflow
 
-## Horizon (M16+) — Open World & MMO Readiness
+## Horizon (M18+) — Open World & MMO Readiness
 
-* [ ] **M16 — GPU Rendering:** Migrate from SDL2 Renderer to DirectX 11/12 or Vulkan. Shader pipeline, materials, basic lighting.
-* [ ] **M17 — Memory & Performance:** Custom allocators (pool, arena, frame). Object pools for frequently spawned entities. Data locality optimizations.
-* [ ] **M18 — Multi-threading:** Job system / task scheduler. Separate render and game threads. Thread-safe entity access patterns.
-* [ ] **M19 — World Streaming:** Chunked world loading/unloading. Spatial partitioning (grid/octree). Level-of-detail (LOD) system.
-* [ ] **M20 — Networking Foundation:** Client-server architecture. Entity replication. State synchronization. Server-authoritative model.
-* [ ] **M21 — Open World Game:** Build a small open world game to stress-test streaming, LOD, and performance at scale.
-* [ ] **M22 — MMO Prototype:** Multiplayer test with server authoritative movement, entity interpolation, and basic MMO systems.
+* [ ] **M18 — GPU Rendering:** Migrate from SDL2 Renderer to DirectX 11/12 or Vulkan. Shader pipeline, materials, basic lighting.
+* [ ] **M19 — Memory & Performance:** Custom allocators (pool, arena, frame). Object pools for frequently spawned entities. Data locality optimizations.
+* [ ] **M20 — Multi-threading:** Job system / task scheduler. Separate render and game threads. Thread-safe entity access patterns.
+* [ ] **M21 — World Streaming:** Chunked world loading/unloading. Spatial partitioning (grid/octree). Level-of-detail (LOD) system.
+* [ ] **M22 — Networking Foundation:** Client-server architecture. Entity replication. State synchronization. Server-authoritative model.
+* [ ] **M23 — Open World Game:** Build a small open world game to stress-test streaming, LOD, and performance at scale.
+* [ ] **M24 — MMO Prototype:** Multiplayer test with server authoritative movement, entity interpolation, and basic MMO systems.
 
 ---
 
