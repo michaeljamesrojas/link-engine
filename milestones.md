@@ -98,7 +98,8 @@
 ```id="proj-structure"
 /engine
   Application.cpp / .h     — Game loop, SDL init
-  Renderer.cpp / .h        — SDL2 rendering, TTF text
+  Window.cpp / .h          — SDL_Window ownership, creation/destruction, size queries
+  Renderer.cpp / .h        — SDL_Renderer ownership, drawing primitives, TTF text
   Input.cpp / .h           — Keyboard state, event polling
   Time.cpp / .h            — Delta time calculation
   Math.h                   — Vector2, FRect, AABB collision
@@ -382,7 +383,7 @@ main.cpp
 
 ### Phase 3 — Split Renderer Concerns
 
-* [ ] Step 10.9: Extract `engine/Window` — owns `SDL_Window*`, creation/destruction, size queries. `Renderer` keeps `SDL_Renderer*` and drawing primitives. Update `Editor::Init()` to get window handle from `Window`.
+* [x] Step 10.9: Extract `engine/Window` — owns `SDL_Window*`, creation/destruction, size queries. `Renderer` keeps `SDL_Renderer*` and drawing primitives. Update `Editor::Init()` to get window handle from `Window`.
 * [ ] Step 10.10: Fix `Renderer::DrawText()` — add engine `Color` parameter instead of hardcoded white. Renderer converts to `SDL_Color` internally.
 
 ### Phase 4 — Dead Code Cleanup

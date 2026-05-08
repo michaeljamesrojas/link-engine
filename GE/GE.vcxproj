@@ -155,6 +155,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClCompile Include="..\engine\Renderer.cpp" />
     <ClCompile Include="..\engine\SceneManager.cpp" />
     <ClCompile Include="..\engine\Time.cpp" />
+    <ClCompile Include="..\engine\Window.cpp" />
     <ClCompile Include="..\game\MenuScene.cpp" />
     <ClCompile Include="..\game\PongScene.cpp" />
     <ClCompile Include="..\game\BreakoutScene.cpp" />
@@ -192,6 +193,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\engine\systems\RenderSystem.h" />
     <ClInclude Include="..\engine\SceneManager.h" />
     <ClInclude Include="..\engine\Time.h" />
+    <ClInclude Include="..\engine\Window.h" />
     <ClInclude Include="..\game\MenuScene.h" />
     <ClInclude Include="..\game\PongScene.h" />
     <ClInclude Include="..\game\BreakoutScene.h" />

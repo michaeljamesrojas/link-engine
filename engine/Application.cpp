@@ -1,4 +1,5 @@
 #include "Application.h"
+#include "Window.h"
 #include "Renderer.h"
 #include "Time.h"
 #include "Input.h"
@@ -11,14 +12,19 @@
 
 Application::Application(const char* title, int width, int height)
     : m_Title(title), m_Width(width), m_Height(height), m_Running(true) {
-    
+
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
         std::cout << "SDL could not initialize! SDL_Error: " << SDL_GetError() << std::endl;
         m_Running = false;
         return;
     }
 
-    if (!Renderer::Init(m_Title, m_Width, m_Height)) {
+    if (!Window::Init(m_Title, m_Width, m_Height)) {
+        m_Running = false;
+        return;
+    }
+
+    if (!Renderer::Init()) {
         m_Running = false;
         return;
     }
@@ -44,6 +50,7 @@ Application::~Application() {
     SceneManager::CleanUp();
     Audio::Shutdown();
     Renderer::Shutdown();
+    Window::Shutdown();
     SDL_Quit();
 }
 

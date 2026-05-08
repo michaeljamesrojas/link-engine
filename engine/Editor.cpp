@@ -1,4 +1,5 @@
 #include "Editor.h"
+#include "Window.h"
 #include "Renderer.h"
 #include <imgui.h>
 #include <imgui_impl_sdl2.h>
@@ -15,7 +16,7 @@ bool Editor::Init() {
 
     ImGui::StyleColorsDark();
 
-    if (!ImGui_ImplSDL2_InitForSDLRenderer(Renderer::GetSDLWindow(), Renderer::GetSDLRenderer())) {
+    if (!ImGui_ImplSDL2_InitForSDLRenderer(Window::GetSDLWindow(), Renderer::GetSDLRenderer())) {
         return false;
     }
 

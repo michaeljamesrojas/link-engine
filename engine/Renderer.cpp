@@ -1,21 +1,14 @@
 #include "Renderer.h"
+#include "Window.h"
 #include <iostream>
 
-SDL_Window* Renderer::s_Window = nullptr;
 SDL_Renderer* Renderer::s_Renderer = nullptr;
 TTF_Font* Renderer::s_Font = nullptr;
 
-bool Renderer::Init(const char* title, int width, int height) {
-    s_Window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, SDL_WINDOW_SHOWN);
-    if (!s_Window) {
-        std::cout << "Window could not be created! SDL_Error: " << SDL_GetError() << std::endl;
-        return false;
-    }
-
-    s_Renderer = SDL_CreateRenderer(s_Window, -1, SDL_RENDERER_ACCELERATED);
+bool Renderer::Init() {
+    s_Renderer = SDL_CreateRenderer(Window::GetSDLWindow(), -1, SDL_RENDERER_ACCELERATED);
     if (!s_Renderer) {
         std::cout << "Renderer could not be created! SDL_Error: " << SDL_GetError() << std::endl;
-        SDL_DestroyWindow(s_Window);
         return false;
     }
 
@@ -37,10 +30,6 @@ void Renderer::Shutdown() {
     if (s_Renderer) {
         SDL_DestroyRenderer(s_Renderer);
         s_Renderer = nullptr;
-    }
-    if (s_Window) {
-        SDL_DestroyWindow(s_Window);
-        s_Window = nullptr;
     }
 }
 
