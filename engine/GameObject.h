@@ -22,18 +22,6 @@ public:
 
     TransformComponent* GetTransform() const { return m_Transform; }
 
-    virtual void Update(float deltaTime)
-    {
-        for (auto& comp : m_Components)
-            comp->Update(deltaTime);
-    }
-
-    virtual void Render()
-    {
-        for (auto& comp : m_Components)
-            comp->Render();
-    }
-
     template <typename T, typename... Args>
     T* AddComponent(Args&&... args)
     {

@@ -7,8 +7,8 @@ class Brick : public GameObject {
 public:
     Brick(float x, float y, float width, float height);
 
-    void Update(float deltaTime) override;
-    void Render() override;
+    void Update(float deltaTime);
+    void Render();
 
     // Getters for collision
     Vector2 GetPosition() const { return m_Position; }

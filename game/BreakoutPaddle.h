@@ -7,8 +7,8 @@ class BreakoutPaddle : public GameObject {
 public:
     BreakoutPaddle(float startX, float startY, int windowWidth);
     
-    void Update(float deltaTime) override;
-    void Render() override;
+    void Update(float deltaTime);
+    void Render();
     
     FRect GetRect() const;
 

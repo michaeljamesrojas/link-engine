@@ -373,8 +373,8 @@ main.cpp
 * [x] Step 10.3: Create `engine/systems/MovementSystem` — iterates GameObjects, finds `RigidBodyComponent` + `TransformComponent`, applies `position += velocity * deltaTime`. Wire into update path.
 * [x] Step 10.4: Strip `RigidBodyComponent` — remove `Update()` override, remove `#include "GameObject.h"`. Component becomes pure data: `{ Vector2 velocity }`.
 * [x] Step 10.5: Strip `BoxColliderComponent::GetRect()` — move rect-building into `PongScene::OnUpdate()` (or a future CollisionSystem). Component becomes pure data: `{ int width, int height }`. Remove `#include "GameObject.h"`.
-* [ ] Step 10.6: Clean `Component` base class — remove `virtual void Update(float)` and `virtual void Render()`. A Component is now: owner pointer + `Init()` + virtual destructor.
-* [ ] Step 10.7: Clean `GameObject` — remove the Update/Render component-iteration loops. GameObject becomes a pure molecule: a bag of components with `AddComponent`/`GetComponent`. Scene and Systems handle all behavior.
+* [x] Step 10.6: Clean `Component` base class — remove `virtual void Update(float)` and `virtual void Render()`. A Component is now: owner pointer + `Init()` + virtual destructor.
+* [x] Step 10.7: Clean `GameObject` — remove the Update/Render component-iteration loops. GameObject becomes a pure molecule: a bag of components with `AddComponent`/`GetComponent`. Scene and Systems handle all behavior.
 
 ### Phase 2 — Decouple Input from Editor
 

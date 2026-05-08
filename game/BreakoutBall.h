@@ -7,8 +7,8 @@ class BreakoutBall : public GameObject {
 public:
     BreakoutBall(float startX, float startY, int windowWidth, int windowHeight);
     
-    void Update(float deltaTime) override;
-    void Render() override;
+    void Update(float deltaTime);
+    void Render();
     
     FRect GetRect() const;
     void Serve();
