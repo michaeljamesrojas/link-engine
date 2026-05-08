@@ -4,6 +4,7 @@
 #include <memory>
 #include "GameObject.h"
 #include "systems/RenderSystem.h"
+#include "systems/MovementSystem.h"
 
 class Scene {
 public:
@@ -16,10 +17,10 @@ public:
             if ((*it)->IsDead()) {
                 it = m_GameObjects.erase(it);
             } else {
-                (*it)->Update(deltaTime);
                 ++it;
             }
         }
+        MovementSystem::Update(m_GameObjects, deltaTime);
         OnUpdate(deltaTime);
     }
 

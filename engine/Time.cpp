@@ -1,6 +1,7 @@
 #include "Time.h"
+#include <SDL.h>
 
-Uint32 Time::s_LastTick = 0;
+uint32_t Time::s_LastTick = 0;
 float Time::s_DeltaTime = 0.0f;
 
 void Time::Init() {
@@ -9,7 +10,7 @@ void Time::Init() {
 }
 
 void Time::Update() {
-    Uint32 currentTick = SDL_GetTicks();
+    uint32_t currentTick = SDL_GetTicks();
     s_DeltaTime = (currentTick - s_LastTick) / 1000.0f;
     s_LastTick = currentTick;
 }

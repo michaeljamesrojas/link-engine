@@ -1,5 +1,5 @@
 #pragma once
-#include <SDL.h>
+#include <cstdint>
 
 class Time {
 public:
@@ -8,6 +8,6 @@ public:
     static float GetDeltaTime();
 
 private:
-    static Uint32 s_LastTick;
+    static uint32_t s_LastTick;
     static float s_DeltaTime;
 };

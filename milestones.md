@@ -116,6 +116,7 @@
     BoxColliderComponent.h —   width, height (collision shape only, no rect-building after M10.5)
   /systems                 — Laws: external systems that act on atoms through public characteristics
     RenderSystem.h         —   [M10.1] Reads BoxRenderer + Transform, draws to screen
+    MovementSystem.h       —   [M10.3] Reads RigidBody + Transform, applies velocity to position
   PropertyDescriptor.h     — [M9] Property metadata types and PROPERTY() macro
   Reflection.cpp / .h      — [M9] External reflection registry (observes components without them knowing)
   ComponentRegistry.h      — [M12] Type registry for serialization
@@ -368,8 +369,8 @@ main.cpp
 * [x] Step 10.2: Strip `BoxRendererComponent` — remove `Render()` override, remove `#include "Renderer.h"` and `#include "GameObject.h"`. Component becomes pure data (but still uses `SDL_Color` — fixed in 10.2.1).
 * [x] Step 10.2.1: Create engine-owned `Color` struct (in `Math.h`). Replace `SDL_Color` in `BoxRendererComponent` with `Color`. `RenderSystem` converts `Color → SDL_Color` at the rendering boundary. Remove `#include <SDL.h>` from `BoxRendererComponent.h`.
 * [x] Step 10.2.2: Create engine-owned `KeyCode` enum. Replace `SDL_Scancode` in `Input.h` public interface with `KeyCode`. `Input.cpp` maps `KeyCode → SDL_Scancode` internally. Update all callers (`PongScene`, etc.).
-* [ ] Step 10.2.3: Replace `Uint32` with `uint32_t` in `Time.h`. Remove `#include <SDL.h>` from the header (keep in `.cpp`).
-* [ ] Step 10.3: Create `engine/systems/MovementSystem` — iterates GameObjects, finds `RigidBodyComponent` + `TransformComponent`, applies `position += velocity * deltaTime`. Wire into update path.
+* [x] Step 10.2.3: Replace `Uint32` with `uint32_t` in `Time.h`. Remove `#include <SDL.h>` from the header (keep in `.cpp`).
+* [x] Step 10.3: Create `engine/systems/MovementSystem` — iterates GameObjects, finds `RigidBodyComponent` + `TransformComponent`, applies `position += velocity * deltaTime`. Wire into update path.
 * [ ] Step 10.4: Strip `RigidBodyComponent` — remove `Update()` override, remove `#include "GameObject.h"`. Component becomes pure data: `{ Vector2 velocity }`.
 * [ ] Step 10.5: Strip `BoxColliderComponent::GetRect()` — move rect-building into `PongScene::OnUpdate()` (or a future CollisionSystem). Component becomes pure data: `{ int width, int height }`. Remove `#include "GameObject.h"`.
 * [ ] Step 10.6: Clean `Component` base class — remove `virtual void Update(float)` and `virtual void Render()`. A Component is now: owner pointer + `Init()` + virtual destructor.

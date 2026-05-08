@@ -36,6 +36,15 @@
 
 ---
 
+## 🎯 Decision-Making Priority
+- **Always consider performance.** Every recommendation — data structure, algorithm, pattern, API design — must account for runtime cost. This is a game engine; performance is not optional. Prefer cache-friendly data layouts, O(1) lookups, contiguous memory, and minimal indirection. Avoid unnecessary allocations, virtual dispatch, and RTTI in hot paths.
+- **When presenting alternatives, the recommended option must be the one that best satisfies both:**
+  1. **Closest to the Universal Principle** — most atomic, least coupling, cleanest separation of data and behavior
+  2. **Most performant** — fastest at runtime, most cache-friendly, least overhead
+- If these two goals conflict, explain the trade-off clearly. But in most cases they align — atomic data-oriented design *is* the performant choice.
+
+---
+
 ## 🌌 The Universal Principle — Atomic Design
 
 > **This is the foundational principle of the entire engine. Every other guideline in this document is a consequence of this one.**
