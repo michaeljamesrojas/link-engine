@@ -365,7 +365,10 @@ main.cpp
 ### Phase 1 — External Systems & Pure Data Components
 
 * [x] Step 10.1: Create `engine/systems/RenderSystem` — iterates GameObjects, finds `BoxRendererComponent` + `TransformComponent`, draws them. Wired into `Scene::Render()`. Also introduced `ComponentTypeID` (compile-time type IDs) and upgraded `GameObject::GetComponent<T>()` from O(n) `dynamic_cast` scan to O(1) array index.
-* [ ] Step 10.2: Strip `BoxRendererComponent` — remove `Render()` override, remove `#include "Renderer.h"` and `#include "GameObject.h"`. Component becomes pure data: `{ int width, int height, SDL_Color color }`.
+* [x] Step 10.2: Strip `BoxRendererComponent` — remove `Render()` override, remove `#include "Renderer.h"` and `#include "GameObject.h"`. Component becomes pure data (but still uses `SDL_Color` — fixed in 10.2.1).
+* [ ] Step 10.2.1: Create engine-owned `Color` struct (in `Math.h`). Replace `SDL_Color` in `BoxRendererComponent` with `Color`. `RenderSystem` converts `Color → SDL_Color` at the rendering boundary. Remove `#include <SDL.h>` from `BoxRendererComponent.h`.
+* [ ] Step 10.2.2: Create engine-owned `KeyCode` enum. Replace `SDL_Scancode` in `Input.h` public interface with `KeyCode`. `Input.cpp` maps `KeyCode → SDL_Scancode` internally. Update all callers (`PongScene`, etc.).
+* [ ] Step 10.2.3: Replace `Uint32` with `uint32_t` in `Time.h`. Remove `#include <SDL.h>` from the header (keep in `.cpp`).
 * [ ] Step 10.3: Create `engine/systems/MovementSystem` — iterates GameObjects, finds `RigidBodyComponent` + `TransformComponent`, applies `position += velocity * deltaTime`. Wire into update path.
 * [ ] Step 10.4: Strip `RigidBodyComponent` — remove `Update()` override, remove `#include "GameObject.h"`. Component becomes pure data: `{ Vector2 velocity }`.
 * [ ] Step 10.5: Strip `BoxColliderComponent::GetRect()` — move rect-building into `PongScene::OnUpdate()` (or a future CollisionSystem). Component becomes pure data: `{ int width, int height }`. Remove `#include "GameObject.h"`.
@@ -379,7 +382,7 @@ main.cpp
 ### Phase 3 — Split Renderer Concerns
 
 * [ ] Step 10.9: Extract `engine/Window` — owns `SDL_Window*`, creation/destruction, size queries. `Renderer` keeps `SDL_Renderer*` and drawing primitives. Update `Editor::Init()` to get window handle from `Window`.
-* [ ] Step 10.10: Fix `Renderer::DrawText()` — add `SDL_Color` parameter instead of hardcoded white.
+* [ ] Step 10.10: Fix `Renderer::DrawText()` — add engine `Color` parameter instead of hardcoded white. Renderer converts to `SDL_Color` internally.
 
 ### Phase 4 — Dead Code Cleanup
 

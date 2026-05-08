@@ -54,6 +54,14 @@ The universe works because its parts don't know about each other. A quark just *
 
 **The test:** *"If I delete system X entirely, does this atom's code change at all?"* If yes, the atom knows too much.
 
+### 🔌 Platform Adapter Principle
+*(A direct consequence of the Universal Principle applied to platform dependencies.)*
+
+- **Atoms must express characteristics in engine-owned types, never platform types.** A component's color is intrinsic, but `SDL_Color` ties it to a specific backend. Use engine types (`Color`, `KeyCode`, `Vector2`, etc.) everywhere above the platform boundary.
+- **One adapter boundary translates engine types ↔ platform types.** Today that boundary lives inside each system's `.cpp` file (e.g., `RenderSystem` converts `Color → SDL_Color`). When the engine matures (M18+), these converge into a formal Platform Abstraction Layer — but the principle applies now: platform types never leak above the boundary.
+- **Swapping the backend = swapping the adapter.** If SDL is replaced by Vulkan/DirectX, only the adapter layer changes. Every atom, system, and game-level file above it is untouched.
+- **The test:** *"If I replace SDL with a completely different library, does this atom's header change?"* If yes, a platform type has leaked into the atom.
+
 ---
 
 ## 🏗 Modular & Reusable Architecture
@@ -63,7 +71,7 @@ The universe works because its parts don't know about each other. A quark just *
 
 - **High Cohesion, Low Coupling:** Each module (Renderer, Input, Time, Physics, Audio) must have a single responsibility and minimal dependencies on other modules.
 - **Composition Over Inheritance:** Prefer combining small, focused components rather than building deep class hierarchies. This leads naturally toward an Entity-Component-System (ECS) pattern as the engine matures.
-- **Abstraction Layers:** Use interfaces/abstract base classes to separate game logic from platform-specific code (e.g., an `IRenderer` interface with an `SDLRenderer` implementation). This allows swapping backends (SDL → Vulkan/DirectX) without rewriting game code.
+- **Abstraction Layers:** Use interfaces/abstract base classes to separate game logic from platform-specific code (e.g., an `IRenderer` interface with an `SDLRenderer` implementation). This allows swapping backends (SDL → Vulkan/DirectX) without rewriting game code. See the **Platform Adapter Principle** above — engine-owned types are the contract; adapters translate at the boundary.
 - **Layered Architecture** (inspired by Jason Gregory's *Game Engine Architecture*):
   1. **Foundation Layer** — Memory, math utilities, containers
   2. **Core Systems** — Game loop, time, input, resource management

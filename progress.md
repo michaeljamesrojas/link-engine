@@ -204,4 +204,8 @@
 - Action: Updated `engine/Scene.h` — `Render()` now calls `RenderSystem::Render(m_GameObjects)` instead of per-object `obj->Render()`.
 - Action: Updated `GE.vcxproj` — added `ComponentTypeID.h`, `RenderSystem.h`, `RigidBodyComponent.h`, `BoxColliderComponent.h` to project headers.
 - Action: Updated `milestones.md` — expanded project structure with atomic annotations (atoms vs laws), added component/system descriptions, marked Step 10.1 complete.
-- Pending verification: Pong should play identically with RenderSystem handling all drawing.
+- Verified: Step 10.1 confirmed working — Pong plays identically with RenderSystem handling all drawing.
+- Action: Step 10.2 — Stripped `BoxRendererComponent` of `Render()` override, removed `#include "Renderer.h"` and `#include "GameObject.h"`. Component is now pure data: `{ int width, int height, SDL_Color color }`.
+- Decision: **SDL type leakage audit.** Found 3 places where SDL platform types leak into atoms/public interfaces: (1) `SDL_Color` in `BoxRendererComponent`, (2) `SDL_Scancode` in `Input.h` public method, (3) `Uint32` in `Time.h`. All other engine systems correctly isolate SDL to `.cpp` implementation files.
+- Principle: **Atoms must express characteristics in engine-owned types, never platform types.** A component's color is intrinsic, but `SDL_Color` ties it to a specific backend. Engine-owned types (`Color`, `KeyCode`) become the contract that a future platform adapter layer implements against. When the backend swaps (SDL → Vulkan/DX), only the adapter changes — everything above it is untouched.
+- Decision: Added steps 10.2.1 (engine `Color`), 10.2.2 (engine `KeyCode`), 10.2.3 (`Time.h` cleanup) to milestones. These close all SDL leaks into atoms before proceeding with the rest of Phase 1.
