@@ -32,6 +32,10 @@ void Editor::Shutdown() {
     ImGui::DestroyContext();
 }
 
+void Editor::ProcessEvent(const void* sdlEvent) {
+    ImGui_ImplSDL2_ProcessEvent(static_cast<const SDL_Event*>(sdlEvent));
+}
+
 void Editor::BeginFrame() {
     ImGui_ImplSDLRenderer2_NewFrame();
     ImGui_ImplSDL2_NewFrame();

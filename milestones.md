@@ -378,7 +378,7 @@ main.cpp
 
 ### Phase 2 — Decouple Input from Editor
 
-* [ ] Step 10.8: Refactor event flow — `Input` captures and exposes raw SDL events without knowing about ImGui. `Application::Run()` forwards events to both `Input` and `Editor` separately. Remove `#include <imgui.h>` and `#include <imgui_impl_sdl2.h>` from `Input.cpp`.
+* [x] Step 10.8: Refactor event flow — `Application::Run()` owns SDL event polling and distributes to `Editor::ProcessEvent()` and checks `SDL_QUIT` directly. `Input` no longer polls events or knows about ImGui — it just refreshes keyboard state. Removed `#include <imgui.h>`, `#include <imgui_impl_sdl2.h>`, `WasQuitRequested()`, and `s_QuitRequested` from Input. Added `Editor::ProcessEvent(const void*)` to receive events without leaking SDL types into the header.
 
 ### Phase 3 — Split Renderer Concerns
 

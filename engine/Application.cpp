@@ -49,11 +49,17 @@ Application::~Application() {
 
 void Application::Run() {
     while (m_Running) {
-        Input::Update();
-        if (Input::WasQuitRequested()) {
-            m_Running = false;
+        // Application (composition root) owns event polling and distributes
+        // to Input and Editor separately — neither knows about the other.
+        SDL_Event event;
+        while (SDL_PollEvent(&event)) {
+            Editor::ProcessEvent(&event);
+            if (event.type == SDL_QUIT) {
+                m_Running = false;
+            }
         }
 
+        Input::Update();
         Time::Update();
         float deltaTime = Time::GetDeltaTime();
 

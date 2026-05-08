@@ -9,6 +9,7 @@ class Editor {
 public:
     static bool Init();
     static void Shutdown();
+    static void ProcessEvent(const void* sdlEvent);
     static void BeginFrame();
     static void EndFrame();
 

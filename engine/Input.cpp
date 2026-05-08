@@ -1,10 +1,7 @@
 #include "Input.h"
 #include <SDL.h>
-#include <imgui.h>
-#include <imgui_impl_sdl2.h>
 
 const unsigned char* Input::s_KeyboardState = nullptr;
-bool Input::s_QuitRequested = false;
 
 static SDL_Scancode ToSDLScancode(KeyCode key)
 {
@@ -27,25 +24,9 @@ static SDL_Scancode ToSDLScancode(KeyCode key)
 
 void Input::Init() {
     s_KeyboardState = SDL_GetKeyboardState(NULL);
-    s_QuitRequested = false;
 }
 
 void Input::Update() {
-    SDL_Event event;
-    s_QuitRequested = false;
-
-    while (SDL_PollEvent(&event)) {
-        if (ImGui::GetCurrentContext()) {
-            ImGui_ImplSDL2_ProcessEvent(&event);
-        }
-
-        if (event.type == SDL_QUIT) {
-            s_QuitRequested = true;
-        }
-    }
-
-    // The keyboard state pointer is valid for the whole lifetime of the application,
-    // but we update it here just to be explicit that it's tied to event polling.
     s_KeyboardState = SDL_GetKeyboardState(NULL);
 }
 
@@ -54,8 +35,4 @@ bool Input::IsKeyDown(KeyCode key) {
         return s_KeyboardState[ToSDLScancode(key)] == 1;
     }
     return false;
-}
-
-bool Input::WasQuitRequested() {
-    return s_QuitRequested;
 }
