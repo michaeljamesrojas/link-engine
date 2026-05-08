@@ -3,13 +3,14 @@
 #include <vector>
 #include <memory>
 #include "GameObject.h"
+#include "systems/RenderSystem.h"
 
 class Scene {
 public:
     virtual ~Scene() = default;
     virtual void OnEnter() {}
     virtual void OnExit() {}
-    
+
     void Update(float deltaTime) {
         for (auto it = m_GameObjects.begin(); it != m_GameObjects.end(); ) {
             if ((*it)->IsDead()) {
@@ -21,11 +22,9 @@ public:
         }
         OnUpdate(deltaTime);
     }
-    
+
     void Render() {
-        for (auto& obj : m_GameObjects) {
-            obj->Render();
-        }
+        RenderSystem::Render(m_GameObjects);
         OnRender();
     }
 

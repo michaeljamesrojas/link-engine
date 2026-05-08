@@ -176,7 +176,10 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\engine\Application.h" />
     <ClInclude Include="..\engine\Audio.h" />
     <ClInclude Include="..\engine\Component.h" />
+    <ClInclude Include="..\engine\ComponentTypeID.h" />
     <ClInclude Include="..\engine\components\BoxRendererComponent.h" />
+    <ClInclude Include="..\engine\components\RigidBodyComponent.h" />
+    <ClInclude Include="..\engine\components\BoxColliderComponent.h" />
     <ClInclude Include="..\engine\components\TransformComponent.h" />
     <ClInclude Include="..\engine\Editor.h" />
     <ClInclude Include="..\engine\GameObject.h" />
@@ -186,6 +189,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\engine\Reflection.h" />
     <ClInclude Include="..\engine\Renderer.h" />
     <ClInclude Include="..\engine\Scene.h" />
+    <ClInclude Include="..\engine\systems\RenderSystem.h" />
     <ClInclude Include="..\engine\SceneManager.h" />
     <ClInclude Include="..\engine\Time.h" />
     <ClInclude Include="..\game\MenuScene.h" />

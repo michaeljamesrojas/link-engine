@@ -196,3 +196,12 @@
 - Decision: All milestones renumbered. Old M10 (serialization) → M12. Old M11–M22 → M13–M24. New M11 = Editor Object Creation & Inspection (remaining editor UI steps from old M9).
 - Decision: Phase 5 uses **instance-based approach** (not Service Locator). Each engine system becomes an instance owned by Application, passed via `EngineContext`. Rationale: true atoms at the module level — ownable, composable, replaceable, testable. Aligns with the same atomic principle used for components.
 - Decision: Updated `CLAUDE.md` Universal Principle section to credit the inspiration: the architecture of the universe itself — God's design. The aspiration is to mirror that design in the engine.
+- Decision: Implementing Step 10.1 — Create `RenderSystem` + compile-time type ID system.
+- Decision: **Compile-time type IDs chosen over `dynamic_cast` and `std::type_index` hash map.** Each component type gets a unique `size_t` ID (like an atomic number) — intrinsic to the type, not injected. `GameObject` stores a fixed `std::array<Component*, 32>` indexed by type ID. `GetComponent<T>()` is now O(1) via direct array index + `static_cast` — no RTTI, no `dynamic_cast`, no hash map. This is the pattern used by EnTT, Flecs, and production ECS frameworks. It maps directly onto ECS typed storage later (M14).
+- Action: Created `engine/ComponentTypeID.h` — static inline counter, `Get<T>()` returns unique ID per type.
+- Action: Updated `engine/GameObject.h` — added `std::array<Component*, MAX_COMPONENTS> m_ByType`. `AddComponent` registers by type ID. `GetComponent` does array index lookup. Removed `dynamic_cast` entirely.
+- Action: Created `engine/systems/RenderSystem.h` — external law that iterates GameObjects, finds `BoxRendererComponent` via O(1) lookup, reads `TransformComponent` position, and draws. Components have no awareness of this system.
+- Action: Updated `engine/Scene.h` — `Render()` now calls `RenderSystem::Render(m_GameObjects)` instead of per-object `obj->Render()`.
+- Action: Updated `GE.vcxproj` — added `ComponentTypeID.h`, `RenderSystem.h`, `RigidBodyComponent.h`, `BoxColliderComponent.h` to project headers.
+- Action: Updated `milestones.md` — expanded project structure with atomic annotations (atoms vs laws), added component/system descriptions, marked Step 10.1 complete.
+- Pending verification: Pong should play identically with RenderSystem handling all drawing.

@@ -103,32 +103,36 @@
   Time.cpp / .h            — Delta time calculation
   Math.h                   — Vector2, FRect, AABB collision
   Audio.cpp / .h           — SDL_mixer wrapper
-  GameObject.h             — Base game object (evolving to component model)
-  Scene.h                  — Scene base class with Template Method
+  GameObject.h             — Molecule: bag of component atoms with O(1) type-indexed lookup
+  Scene.h                  — Scene base class with Template Method, delegates to external systems
   SceneManager.cpp / .h    — Scene lifecycle and swapping
-  Editor.cpp / .h          — [NEW M7] Dear ImGui editor UI
-  Component.h              — [NEW M8] Component base class (pure atom — no external system awareness)
-  /components              — [NEW M8] TransformComponent, BoxRendererComponent, etc.
-  /systems                 — [NEW M10] External systems (RenderSystem, MovementSystem) — "laws" that act on components
-  PropertyDescriptor.h     — [NEW M9] Property metadata types and PROPERTY() macro
-  Reflection.cpp / .h      — [NEW M9] External reflection registry (observes components without them knowing)
-  ComponentRegistry.h      — [NEW M10] Type registry for serialization
-  ProjectFile.h            — [NEW M10] .linkproject format
+  Editor.cpp / .h          — [M7] Dear ImGui editor UI
+  Component.h              — [M8] Component base class (pure atom — no external system awareness)
+  ComponentTypeID.h         — [M10] Compile-time type ID generator (intrinsic "atomic number" per component type)
+  /components              — Atoms: pure data, no behavior, no system awareness
+    TransformComponent.h   —   position, scale, rotation
+    BoxRendererComponent.h —   width, height, color (rendering data only, no draw calls after M10.2)
+    RigidBodyComponent.h   —   velocity (movement data only, no position update after M10.4)
+    BoxColliderComponent.h —   width, height (collision shape only, no rect-building after M10.5)
+  /systems                 — Laws: external systems that act on atoms through public characteristics
+    RenderSystem.h         —   [M10.1] Reads BoxRenderer + Transform, draws to screen
+  PropertyDescriptor.h     — [M9] Property metadata types and PROPERTY() macro
+  Reflection.cpp / .h      — [M9] External reflection registry (observes components without them knowing)
+  ComponentRegistry.h      — [M12] Type registry for serialization
+  ProjectFile.h            — [M12] .linkproject format
 /game
-  PongScene.cpp / .h       — Pong game scene
-  Paddle.cpp / .h          — Pong paddle (legacy, migrating to components)
-  Ball.cpp / .h            — Pong ball (legacy, migrating to components)
-  BreakoutScene.cpp / .h   — Breakout game scene (on hold)
-  BreakoutPaddle.cpp / .h  — Breakout paddle (on hold)
-  BreakoutBall.cpp / .h    — Breakout ball (on hold)
-  Brick.cpp / .h           — Breakout brick (on hold)
+  PongScene.cpp / .h       — Pong game scene (game logic as external law over components)
+  BreakoutScene.cpp / .h   — Breakout game scene (on hold, legacy)
+  BreakoutPaddle.cpp / .h  — Breakout paddle (on hold, legacy)
+  BreakoutBall.cpp / .h    — Breakout ball (on hold, legacy)
+  Brick.cpp / .h           — Breakout brick (on hold, legacy)
   MenuScene.cpp / .h       — Menu scene (legacy)
 /third_party
   /SDL2-2.30.11
   /SDL2_ttf-2.22.0
   /SDL2_mixer-2.8.0
-  /imgui                   — [NEW M7] Dear ImGui (docking branch)
-  /nlohmann                — [NEW M10] JSON library (header-only)
+  /imgui                   — [M7] Dear ImGui (docking branch)
+  /nlohmann                — [M12] JSON library (header-only)
 /assets
   font.ttf, bounce.wav, score.wav
 main.cpp
@@ -360,7 +364,7 @@ main.cpp
 
 ### Phase 1 — External Systems & Pure Data Components
 
-* [ ] Step 10.1: Create `engine/systems/RenderSystem` — iterates GameObjects, finds `BoxRendererComponent` + `TransformComponent`, draws them. Wire into `Application::Run()` to replace component-level `Render()` calls.
+* [x] Step 10.1: Create `engine/systems/RenderSystem` — iterates GameObjects, finds `BoxRendererComponent` + `TransformComponent`, draws them. Wired into `Scene::Render()`. Also introduced `ComponentTypeID` (compile-time type IDs) and upgraded `GameObject::GetComponent<T>()` from O(n) `dynamic_cast` scan to O(1) array index.
 * [ ] Step 10.2: Strip `BoxRendererComponent` — remove `Render()` override, remove `#include "Renderer.h"` and `#include "GameObject.h"`. Component becomes pure data: `{ int width, int height, SDL_Color color }`.
 * [ ] Step 10.3: Create `engine/systems/MovementSystem` — iterates GameObjects, finds `RigidBodyComponent` + `TransformComponent`, applies `position += velocity * deltaTime`. Wire into update path.
 * [ ] Step 10.4: Strip `RigidBodyComponent` — remove `Update()` override, remove `#include "GameObject.h"`. Component becomes pure data: `{ Vector2 velocity }`.

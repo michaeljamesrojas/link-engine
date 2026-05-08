@@ -1,15 +1,20 @@
 #pragma once
 
 #include <vector>
+#include <array>
 #include <memory>
 #include <type_traits>
 #include "Component.h"
+#include "ComponentTypeID.h"
 #include "components/TransformComponent.h"
 
 class GameObject {
 public:
+    static constexpr size_t MAX_COMPONENTS = 32;
+
     GameObject()
     {
+        m_ByType.fill(nullptr);
         m_Transform = AddComponent<TransformComponent>();
     }
 
@@ -37,6 +42,11 @@ public:
         comp->SetOwner(this);
         comp->Init();
         T* ptr = comp.get();
+
+        size_t typeID = ComponentTypeID::Get<T>();
+        if (typeID < MAX_COMPONENTS)
+            m_ByType[typeID] = ptr;
+
         m_Components.push_back(std::move(comp));
         return ptr;
     }
@@ -44,12 +54,9 @@ public:
     template <typename T>
     T* GetComponent() const
     {
-        for (auto& comp : m_Components)
-        {
-            T* casted = dynamic_cast<T*>(comp.get());
-            if (casted)
-                return casted;
-        }
+        size_t typeID = ComponentTypeID::Get<T>();
+        if (typeID < MAX_COMPONENTS)
+            return static_cast<T*>(m_ByType[typeID]);
         return nullptr;
     }
 
@@ -60,4 +67,5 @@ protected:
     bool m_Dead = false;
     TransformComponent* m_Transform = nullptr;
     std::vector<std::unique_ptr<Component>> m_Components;
+    std::array<Component*, MAX_COMPONENTS> m_ByType;
 };
