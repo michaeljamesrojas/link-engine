@@ -107,9 +107,10 @@
   Scene.h                  — Scene base class with Template Method
   SceneManager.cpp / .h    — Scene lifecycle and swapping
   Editor.cpp / .h          — [NEW M7] Dear ImGui editor UI
-  Component.h              — [NEW M8] Component base class
+  Component.h              — [NEW M8] Component base class (pure atom — no external system awareness)
   /components              — [NEW M8] TransformComponent, BoxRendererComponent, etc.
-  PropertyDescriptor.h     — [NEW M9] Reflection system for inspector
+  PropertyDescriptor.h     — [NEW M9] Property metadata types and PROPERTY() macro
+  Reflection.cpp / .h      — [NEW M9] External reflection registry (observes components without them knowing)
   ComponentRegistry.h      — [NEW M10] Type registry for serialization
   ProjectFile.h            — [NEW M10] .linkproject format
 /game
@@ -346,10 +347,9 @@ main.cpp
 
 ## 🔵 Milestone 9 — Editor Object Creation & Inspection
 
-* [ ] Step 9.1: Create `PropertyDescriptor` and `PropertyList` (metadata structs: name, type enum, pointer-to-data).
-* [ ] Step 9.2: Add `RegisterProperties()` virtual to `Component` base class.
-* [ ] Step 9.3: Implement property registration in `TransformComponent` and `BoxRendererComponent`.
-* [ ] Step 9.4: Build Hierarchy panel (list GameObjects by name, click to select).
+* [x] Step 9.1: Create `PropertyDescriptor`, `PropertyList`, and external `Reflection` system (registry that observes components without them knowing — follows Atomic Design principle).
+* [x] Step 9.2: Register all 4 components (Transform, BoxRenderer, RigidBody, BoxCollider) in `Reflection.cpp`. Components unchanged — pure atoms.
+* [ ] Step 9.3: Build Hierarchy panel (list GameObjects by name, click to select).
 * [ ] Step 9.5: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
 * [ ] Step 9.6: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
 * [ ] Step 9.7: Add "Create GameObject" and "Delete" buttons in Hierarchy panel.

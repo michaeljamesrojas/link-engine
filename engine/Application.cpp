@@ -4,6 +4,7 @@
 #include "Input.h"
 #include "Audio.h"
 #include "Editor.h"
+#include "Reflection.h"
 #include <iostream>
 #include <SDL.h>
 #include "SceneManager.h"
@@ -34,6 +35,8 @@ Application::Application(const char* title, int width, int height)
         m_Running = false;
         return;
     }
+
+    Reflection::Init();
 }
 
 Application::~Application() {

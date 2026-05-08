@@ -151,6 +151,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClCompile Include="..\engine\Audio.cpp" />
     <ClCompile Include="..\engine\Editor.cpp" />
     <ClCompile Include="..\engine\Input.cpp" />
+    <ClCompile Include="..\engine\Reflection.cpp" />
     <ClCompile Include="..\engine\Renderer.cpp" />
     <ClCompile Include="..\engine\SceneManager.cpp" />
     <ClCompile Include="..\engine\Time.cpp" />
@@ -181,6 +182,8 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\engine\GameObject.h" />
     <ClInclude Include="..\engine\Input.h" />
     <ClInclude Include="..\engine\Math.h" />
+    <ClInclude Include="..\engine\PropertyDescriptor.h" />
+    <ClInclude Include="..\engine\Reflection.h" />
     <ClInclude Include="..\engine\Renderer.h" />
     <ClInclude Include="..\engine\Scene.h" />
     <ClInclude Include="..\engine\SceneManager.h" />

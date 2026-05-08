@@ -3,6 +3,8 @@
 > **Always read `milestones.md` and `progress.md` at the start of every session.**
 > - `milestones.md` — active roadmap, milestones, project structure, and tech stack
 > - `progress.md` — full log of every decision, verification, and architectural choice made so far
+>
+> **"md files"** = `CLAUDE.md`, `milestones.md`, and `progress.md`. When the user says "update md files," update whichever of these three are applicable to the change.
 
 ---
 
@@ -34,9 +36,29 @@
 
 ---
 
+## 🌌 The Universal Principle — Atomic Design
+
+> **This is the foundational principle of the entire engine. Every other guideline in this document is a consequence of this one.**
+
+The universe works because atoms don't know about each other. An atom just *is* what it is — it has mass, charge, spin. It doesn't have a `BeAffectedByGravity()` method. Gravity is an external law that acts on atoms through their observable characteristics. Atoms don't change to accommodate the laws; the laws operate on what atoms already are. Everything that exists — stars, buildings, people, this engine — is nothing more than atoms composed together under external laws.
+
+**This is how we build Link Engine.** Every decision — folder structure, class design, field choices, module boundaries, system interactions — must follow this principle:
+
+- **Every unit is an atom.** A component, a system, a module, a file, a folder — each one just *is* what it is. It has its own characteristics and nothing more. It doesn't know who observes it, who uses it, or what larger structure it belongs to.
+- **Interaction is external.** Atoms don't reach into each other. Systems (external laws) operate on atoms through their public characteristics. The editor observes components — the components don't know the editor exists. Physics acts on rigid bodies — the rigid body doesn't know about the physics system.
+- **Composition is external.** Complex things are just combinations of atoms under external laws. A GameObject is atoms (components) composed together. A Scene is atoms (GameObjects) composed together. The atoms at each level don't care about the level above.
+- **Characteristics are intrinsic, not injected.** A field belongs on a class because it's an intrinsic characteristic of that atom — not because some external system needs it there. If a field only exists to serve an external system, it doesn't belong on the atom.
+- **This applies at every scale.** Nucleus → electron → atom → molecule → cell → organism. Field → class → module → subsystem → engine. The principle is the same at every level. No exceptions.
+
+**The test:** *"If I delete system X entirely, does this atom's code change at all?"* If yes, the atom knows too much.
+
+---
+
 ## 🏗 Modular & Reusable Architecture
 
 ### Core Principles
+*(All of these are consequences of the Universal Principle above.)*
+
 - **High Cohesion, Low Coupling:** Each module (Renderer, Input, Time, Physics, Audio) must have a single responsibility and minimal dependencies on other modules.
 - **Composition Over Inheritance:** Prefer combining small, focused components rather than building deep class hierarchies. This leads naturally toward an Entity-Component-System (ECS) pattern as the engine matures.
 - **Abstraction Layers:** Use interfaces/abstract base classes to separate game logic from platform-specific code (e.g., an `IRenderer` interface with an `SDLRenderer` implementation). This allows swapping backends (SDL → Vulkan/DirectX) without rewriting game code.
