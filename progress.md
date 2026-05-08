@@ -160,3 +160,9 @@
 - Bugfix: `main.cpp` was loading `BreakoutScene` instead of `PongScene`. Changed startup scene to `PongScene`.
 - Verified: Yellow component-based rectangle renders correctly alongside legacy paddles. Component pipeline (`GameObject::Render()` → `BoxRendererComponent::Render()` → reads `TransformComponent` position) confirmed working.
 - Action: Removed test paddle code after verification. Step 8.5 complete.
+- Decision: Implementing Step 8.6 — Create `RigidBodyComponent` and `BoxColliderComponent`.
+- Decision: `TransformComponent` is now auto-added to every `GameObject` (like Unity's mandatory Transform). Added cached `m_Transform` pointer and `GetTransform()` accessor to `GameObject`. Components use `GetOwner()->GetTransform()` instead of `GetComponent<TransformComponent>()` — no dynamic_cast, no null-check needed.
+- Action: Created `engine/components/RigidBodyComponent.h`. Stores `Vector2 velocity`. In `Update(deltaTime)`, applies `position += velocity * deltaTime` via `GetTransform()`.
+- Action: Created `engine/components/BoxColliderComponent.h`. Stores `int width`, `int height`. Provides `GetRect()` returning an `FRect` built from `GetTransform()->position` and the collider dimensions. No collision detection logic — just defines the shape.
+- Action: Updated `BoxRendererComponent` and all components to use `GetOwner()->GetTransform()` instead of the old `GetComponent<TransformComponent>()` lookup.
+- Verified: Step 8.6 compiles successfully.

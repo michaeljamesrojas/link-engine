@@ -4,7 +4,6 @@
 #include "../Component.h"
 #include "../GameObject.h"
 #include "../Renderer.h"
-#include "TransformComponent.h"
 
 class BoxRendererComponent : public Component {
 public:
@@ -20,8 +19,7 @@ public:
 
     void Render() override
     {
-        TransformComponent* transform = GetOwner()->GetComponent<TransformComponent>();
-        if (!transform) return;
+        TransformComponent* transform = GetOwner()->GetTransform();
 
         Renderer::SetDrawColor(color.r, color.g, color.b, color.a);
         Renderer::DrawRect(

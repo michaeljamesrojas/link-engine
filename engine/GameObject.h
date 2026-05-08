@@ -4,10 +4,18 @@
 #include <memory>
 #include <type_traits>
 #include "Component.h"
+#include "components/TransformComponent.h"
 
 class GameObject {
 public:
+    GameObject()
+    {
+        m_Transform = AddComponent<TransformComponent>();
+    }
+
     virtual ~GameObject() = default;
+
+    TransformComponent* GetTransform() const { return m_Transform; }
 
     virtual void Update(float deltaTime)
     {
@@ -50,5 +58,6 @@ public:
 
 protected:
     bool m_Dead = false;
+    TransformComponent* m_Transform = nullptr;
     std::vector<std::unique_ptr<Component>> m_Components;
 };
