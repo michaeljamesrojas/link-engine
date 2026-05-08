@@ -73,6 +73,14 @@
 * [ ] This is a **learning-focused engine** that will evolve toward a **Pearl Abyss–style proprietary engine** over time
 * [ ] The long-term goal is a modular, reusable, high-performance engine — but we reach it incrementally, never by over-engineering
 * [ ] Focus on understanding first, scale later
+* [ ] The engine must support **2D and 3D games**, **open world action-adventure** (Crimson Desert–style), **and MMOs** (BDO-style) — the architecture must be genre-flexible, not locked to one game type or dimension
+* [ ] Currently 2D (Vector2, flat transforms, SDL2). The 2D→3D transition should be a **data type swap** (Vector2→Vector3, float rotation→Quaternion), not a structural rewrite. The component/system architecture doesn't care about dimensionality.
+* [ ] Current OOP component system is a stepping stone; it will evolve toward a **hybrid ECS** (data-oriented for performance-critical paths, OOP for convenience where it doesn't matter)
+* [ ] **ECS transition must be smooth, not a rewrite.** Current code should follow patterns that map cleanly onto ECS later:
+  * Components = **data containers** (minimal logic, no cross-component calls in Update)
+  * Game logic lives in **Scene/System-level code** that operates on components externally (this naturally becomes ECS Systems)
+  * Avoid component-to-component dependencies — components read shared state (Transform) but don't reach into siblings
+  * The `AddComponent` / `GetComponent` API stays as the user-facing convenience layer; only the backend storage changes during ECS migration
 
 ---
 
@@ -336,7 +344,7 @@ main.cpp
 * [x] Step 8.8: Verify PongScene still plays identically with component-based objects.
 * [x] Milestone Complete: Pong runs on a component-based architecture.
 
-## 🔵 Milestone 9 — Property Reflection & Inspector
+## 🔵 Milestone 9 — Editor Object Creation & Inspection
 
 * [ ] Step 9.1: Create `PropertyDescriptor` and `PropertyList` (metadata structs: name, type enum, pointer-to-data).
 * [ ] Step 9.2: Add `RegisterProperties()` virtual to `Component` base class.
@@ -344,7 +352,9 @@ main.cpp
 * [ ] Step 9.4: Build Hierarchy panel (list GameObjects by name, click to select).
 * [ ] Step 9.5: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
 * [ ] Step 9.6: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
-* [ ] Milestone Complete: Editor can inspect and live-edit any game object's properties.
+* [ ] Step 9.7: Add "Create GameObject" and "Delete" buttons in Hierarchy panel.
+* [ ] Step 9.8: Add "Add Component" dropdown in Inspector panel.
+* [ ] Milestone Complete: Editor can create, delete, inspect, and live-edit game objects and their components.
 
 ## 🔵 Milestone 10 — Scene Serialization & Project System
 
@@ -353,10 +363,8 @@ main.cpp
 * [ ] Step 10.3: Implement `Serialize()` / `Deserialize()` on all components.
 * [ ] Step 10.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
 * [ ] Step 10.5: Wire File → Save Scene / Load Scene in editor menu.
-* [ ] Step 10.6: Add "Create GameObject" and "Delete" buttons in Hierarchy panel.
-* [ ] Step 10.7: Add "Add Component" dropdown in Inspector panel.
-* [ ] Step 10.8: Create `.linkproject` file format and File → New/Open Project.
-* [ ] Step 10.9: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
+* [ ] Step 10.6: Create `.linkproject` file format and File → New/Open Project.
+* [ ] Step 10.7: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
 * [ ] Milestone Complete: Link Engine is a fully functional visual editor capable of creating games.
 
 ---
@@ -372,15 +380,52 @@ main.cpp
 
 # 🚀 Long-Term Growth (Future Milestones)
 
+## Architectural Trajectory — From Pong to Crimson Desert / BDO
+
+The engine is being built incrementally, but each phase should keep the door open for the next.
+Decisions at each milestone should favor the **hybrid/scalable option** when the cost is similar.
+The target is a **genre-flexible engine** capable of both open world action-adventure (Crimson Desert–style) and MMO (BDO-style).
+
+**ECS Migration Principle:** The OOP→ECS transition should be a backend swap, not a rewrite.
+- `AddComponent<T>()` / `GetComponent<T>()` stay as the user-facing API
+- Components stay as data containers (position, velocity, color — not behavior)
+- Game logic already lives in Scene-level code that reads/writes components externally → these naturally become ECS Systems
+- When M12 arrives, we swap the storage (`vector<unique_ptr<Component>>` → contiguous typed arrays) and formalize Systems, but game code and editor code barely change
+
+```
+Current (M8)          Near-term (M11-M15)         Long-term (M16+)
+─────────────         ───────────────────         ─────────────────
+OOP Components    →   Hybrid ECS                → Full data-oriented ECS
+2D (Vector2)      →   2D + 3D math types        → Seamless 2D/3D game support
+SDL2 Renderer     →   GPU API (DirectX/Vulkan)  → Custom render pipeline (PBR, shadows, post-FX)
+Single-threaded   →   Job system basics         → Multi-threaded subsystems (render, physics, net)
+Manual AABB       →   Physics middleware         → Custom physics w/ broadphase + callbacks
+No networking     →   Basic client-server        → Server-authoritative MMO architecture
+ImGui overlay     →   Standalone editor app      → Full editor suite (asset browser, world editor)
+Heap alloc        →   Object pools              → Custom allocators (arena, pool, frame)
+Load files raw    →   Asset pipeline basics      → Offline asset cooking + binary archives
+One scene active  →   Scene streaming basics     → Seamless open world (chunked, LOD, streaming)
+```
+
 ## After Editor Foundation (M11+)
 
 * [ ] **M11 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
-* [ ] **M12 — ECS Hybrid:** Extract shared logic into System classes. Components become more data-oriented. Evaluate EnTT/Flecs integration.
+* [ ] **M12 — ECS Hybrid:** Extract shared logic into System classes. Components become more data-oriented. Evaluate EnTT/Flecs integration. Keep OOP convenience API as a wrapper where appropriate.
 * [ ] **M13 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
-* [ ] **M14 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks.
+* [ ] **M14 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks. Evaluate PhysX/Bullet/Jolt or custom broadphase.
 * [ ] **M15 — Binary Export:** "Build" button that exports scene JSON to optimized binary for production runtime.
 * [ ] Rebuild Breakout through the editor (after M10 is complete)
 * [ ] Build third game (Snake / Shooter) to stress-test the editor workflow
+
+## Horizon (M16+) — Open World & MMO Readiness
+
+* [ ] **M16 — GPU Rendering:** Migrate from SDL2 Renderer to DirectX 11/12 or Vulkan. Shader pipeline, materials, basic lighting.
+* [ ] **M17 — Memory & Performance:** Custom allocators (pool, arena, frame). Object pools for frequently spawned entities. Data locality optimizations.
+* [ ] **M18 — Multi-threading:** Job system / task scheduler. Separate render and game threads. Thread-safe entity access patterns.
+* [ ] **M19 — World Streaming:** Chunked world loading/unloading. Spatial partitioning (grid/octree). Level-of-detail (LOD) system.
+* [ ] **M20 — Networking Foundation:** Client-server architecture. Entity replication. State synchronization. Server-authoritative model.
+* [ ] **M21 — Open World Game:** Build a small open world game to stress-test streaming, LOD, and performance at scale.
+* [ ] **M22 — MMO Prototype:** Multiplayer test with server authoritative movement, entity interpolation, and basic MMO systems.
 
 ---
 

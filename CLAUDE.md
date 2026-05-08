@@ -1,7 +1,7 @@
 # Link Engine — Project Instructions
 
-> **Always read `currentGoal.md` and `progress.md` at the start of every session.**
-> - `currentGoal.md` — active roadmap, milestones, project structure, and tech stack
+> **Always read `milestones.md` and `progress.md` at the start of every session.**
+> - `milestones.md` — active roadmap, milestones, project structure, and tech stack
 > - `progress.md` — full log of every decision, verification, and architectural choice made so far
 
 ---
