@@ -1,4 +1,5 @@
 #pragma once
+#include "Math.h"
 #include <SDL.h>
 #include <SDL_ttf.h>
 
@@ -14,7 +15,7 @@ public:
 
     // Text rendering
     static bool LoadFont(const char* path, int size);
-    static void DrawText(const char* text, int x, int y);
+    static void DrawText(const char* text, int x, int y, Color color = {255, 255, 255, 255});
 
     // Raw handle for subsystems that need it (e.g., Editor/ImGui)
     static SDL_Renderer* GetSDLRenderer() { return s_Renderer; }

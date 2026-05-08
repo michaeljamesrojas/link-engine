@@ -384,7 +384,7 @@ main.cpp
 ### Phase 3 — Split Renderer Concerns
 
 * [x] Step 10.9: Extract `engine/Window` — owns `SDL_Window*`, creation/destruction, size queries. `Renderer` keeps `SDL_Renderer*` and drawing primitives. Update `Editor::Init()` to get window handle from `Window`.
-* [ ] Step 10.10: Fix `Renderer::DrawText()` — add engine `Color` parameter instead of hardcoded white. Renderer converts to `SDL_Color` internally.
+* [x] Step 10.10: Fix `Renderer::DrawText()` — add engine `Color` parameter instead of hardcoded white. Renderer converts to `SDL_Color` internally.
 
 ### Phase 4 — Dead Code Cleanup
 

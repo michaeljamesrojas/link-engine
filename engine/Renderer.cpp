@@ -62,11 +62,11 @@ bool Renderer::LoadFont(const char* path, int size) {
     return true;
 }
 
-void Renderer::DrawText(const char* text, int x, int y) {
+void Renderer::DrawText(const char* text, int x, int y, Color color) {
     if (!s_Font) return;
 
-    SDL_Color color = { 255, 255, 255, 255 }; // White text
-    SDL_Surface* surface = TTF_RenderText_Solid(s_Font, text, color);
+    SDL_Color sdlColor = { color.r, color.g, color.b, color.a };
+    SDL_Surface* surface = TTF_RenderText_Solid(s_Font, text, sdlColor);
     if (!surface) return;
 
     SDL_Texture* texture = SDL_CreateTextureFromSurface(s_Renderer, surface);
