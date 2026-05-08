@@ -54,7 +54,9 @@ void Application::Run() {
         Time::Update();
         float deltaTime = Time::GetDeltaTime();
 
-        SceneManager::Update(deltaTime);
+        if (Editor::IsPlaying()) {
+            SceneManager::Update(deltaTime);
+        }
 
         Renderer::SetDrawColor(0, 0, 0, 255);
         Renderer::Clear();

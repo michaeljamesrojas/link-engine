@@ -139,3 +139,7 @@
 - Decision: Implementing Step 7.5 — Build the editor layout with Menu Bar + 3 docked panels.
 - Action: Replaced the test window in `Editor::BeginFrame()` with a full-window DockSpace using `ImGui::DockSpace`. Added a Menu Bar with File menu (New Scene, Open Scene, Save Scene, Exit placeholders). Created three dockable panels: Hierarchy (lists scene objects), Inspector (shows properties), and Viewport (game render area placeholder).
 - Verified: Step 7.5 compiles and runs. All three panels render and are dockable/rearrangeable. Menu bar is functional with placeholder items.
+- Decision: Implementing Step 7.6 — Edit/Play mode toggle.
+- Action: Added `EditorMode` enum (`Edit`, `Play`) and static `s_Mode` to `Editor`. Added Play/Stop toggle button in the menu bar. Wrapped `SceneManager::Update()` in `Application::Run()` with `Editor::IsPlaying()` guard so game logic only runs in Play mode. Scene always renders regardless of mode.
+- Verified: Step 7.6 works. Play button starts the game (Breakout scene runs, paddle movable). Stop button freezes game logic. Edit mode correctly prevents input from updating game objects.
+- Milestone 7 (Dear ImGui Integration & Editor Shell) is now complete.

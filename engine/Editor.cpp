@@ -4,6 +4,8 @@
 #include <imgui_impl_sdl2.h>
 #include <imgui_impl_sdlrenderer2.h>
 
+EditorMode Editor::s_Mode = EditorMode::Edit;
+
 bool Editor::Init() {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -66,6 +68,19 @@ void Editor::BeginFrame() {
             if (ImGui::MenuItem("Exit")) { /* TODO */ }
             ImGui::EndMenu();
         }
+
+        // --- Play/Stop Toggle Button ---
+        ImGui::Separator();
+        if (s_Mode == EditorMode::Edit) {
+            if (ImGui::MenuItem("Play")) {
+                s_Mode = EditorMode::Play;
+            }
+        } else {
+            if (ImGui::MenuItem("Stop")) {
+                s_Mode = EditorMode::Edit;
+            }
+        }
+
         ImGui::EndMenuBar();
     }
 
@@ -94,4 +109,8 @@ void Editor::BeginFrame() {
 void Editor::EndFrame() {
     ImGui::Render();
     ImGui_ImplSDLRenderer2_RenderDrawData(ImGui::GetDrawData(), Renderer::GetSDLRenderer());
+}
+
+bool Editor::IsPlaying() {
+    return s_Mode == EditorMode::Play;
 }
