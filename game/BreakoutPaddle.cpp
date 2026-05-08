@@ -6,10 +6,10 @@ BreakoutPaddle::BreakoutPaddle(float startX, float startY, int windowWidth)
     : pos(startX, startY), winWidth(windowWidth) {}
 
 void BreakoutPaddle::Update(float deltaTime) {
-    if (Input::IsKeyDown(SDL_SCANCODE_LEFT) || Input::IsKeyDown(SDL_SCANCODE_A)) {
+    if (Input::IsKeyDown(KeyCode::Left) || Input::IsKeyDown(KeyCode::A)) {
         pos.x -= SPEED * deltaTime;
     }
-    if (Input::IsKeyDown(SDL_SCANCODE_RIGHT) || Input::IsKeyDown(SDL_SCANCODE_D)) {
+    if (Input::IsKeyDown(KeyCode::Right) || Input::IsKeyDown(KeyCode::D)) {
         pos.x += SPEED * deltaTime;
     }
 

@@ -1,15 +1,15 @@
 #pragma once
 
-#include <SDL.h>
 #include "../Component.h"
+#include "../Math.h"
 
 class BoxRendererComponent : public Component {
 public:
     int width;
     int height;
-    SDL_Color color;
+    Color color;
 
-    BoxRendererComponent(int w, int h, SDL_Color col)
+    BoxRendererComponent(int w, int h, Color col)
         : width(w)
         , height(h)
         , color(col)

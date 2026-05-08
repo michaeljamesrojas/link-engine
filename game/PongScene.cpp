@@ -17,7 +17,7 @@ void PongScene::OnEnter() {
     Audio::LoadSound("bounce", "../assets/bounce.wav");
     Audio::LoadSound("score", "../assets/score.wav");
 
-    SDL_Color white = { 255, 255, 255, 255 };
+    Color white = { 255, 255, 255, 255 };
 
     // Paddle 1
     auto paddle1 = std::make_unique<GameObject>();
@@ -52,9 +52,9 @@ void PongScene::OnUpdate(float deltaTime) {
     if (!pBallTransform || !pPaddle1Transform || !pPaddle2Transform) return;
 
     // --- Paddle 1 input (W/S) ---
-    if (Input::IsKeyDown(SDL_SCANCODE_W))
+    if (Input::IsKeyDown(KeyCode::W))
         pPaddle1Transform->position.y -= PADDLE_SPEED * deltaTime;
-    if (Input::IsKeyDown(SDL_SCANCODE_S))
+    if (Input::IsKeyDown(KeyCode::S))
         pPaddle1Transform->position.y += PADDLE_SPEED * deltaTime;
 
     // Clamp paddle 1
@@ -64,9 +64,9 @@ void PongScene::OnUpdate(float deltaTime) {
         pPaddle1Transform->position.y = static_cast<float>(WINDOW_HEIGHT - PADDLE_HEIGHT);
 
     // --- Paddle 2 input (Up/Down) ---
-    if (Input::IsKeyDown(SDL_SCANCODE_UP))
+    if (Input::IsKeyDown(KeyCode::Up))
         pPaddle2Transform->position.y -= PADDLE_SPEED * deltaTime;
-    if (Input::IsKeyDown(SDL_SCANCODE_DOWN))
+    if (Input::IsKeyDown(KeyCode::Down))
         pPaddle2Transform->position.y += PADDLE_SPEED * deltaTime;
 
     // Clamp paddle 2

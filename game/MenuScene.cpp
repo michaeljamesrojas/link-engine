@@ -14,7 +14,7 @@ void MenuScene::OnExit() {
 }
 
 void MenuScene::OnUpdate(float deltaTime) {
-    if (Input::IsKeyDown(SDL_SCANCODE_RETURN)) {
+    if (Input::IsKeyDown(KeyCode::Return)) {
         SceneManager::ChangeScene(std::make_unique<PongScene>());
     }
 }

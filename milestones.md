@@ -366,8 +366,8 @@ main.cpp
 
 * [x] Step 10.1: Create `engine/systems/RenderSystem` — iterates GameObjects, finds `BoxRendererComponent` + `TransformComponent`, draws them. Wired into `Scene::Render()`. Also introduced `ComponentTypeID` (compile-time type IDs) and upgraded `GameObject::GetComponent<T>()` from O(n) `dynamic_cast` scan to O(1) array index.
 * [x] Step 10.2: Strip `BoxRendererComponent` — remove `Render()` override, remove `#include "Renderer.h"` and `#include "GameObject.h"`. Component becomes pure data (but still uses `SDL_Color` — fixed in 10.2.1).
-* [ ] Step 10.2.1: Create engine-owned `Color` struct (in `Math.h`). Replace `SDL_Color` in `BoxRendererComponent` with `Color`. `RenderSystem` converts `Color → SDL_Color` at the rendering boundary. Remove `#include <SDL.h>` from `BoxRendererComponent.h`.
-* [ ] Step 10.2.2: Create engine-owned `KeyCode` enum. Replace `SDL_Scancode` in `Input.h` public interface with `KeyCode`. `Input.cpp` maps `KeyCode → SDL_Scancode` internally. Update all callers (`PongScene`, etc.).
+* [x] Step 10.2.1: Create engine-owned `Color` struct (in `Math.h`). Replace `SDL_Color` in `BoxRendererComponent` with `Color`. `RenderSystem` converts `Color → SDL_Color` at the rendering boundary. Remove `#include <SDL.h>` from `BoxRendererComponent.h`.
+* [x] Step 10.2.2: Create engine-owned `KeyCode` enum. Replace `SDL_Scancode` in `Input.h` public interface with `KeyCode`. `Input.cpp` maps `KeyCode → SDL_Scancode` internally. Update all callers (`PongScene`, etc.).
 * [ ] Step 10.2.3: Replace `Uint32` with `uint32_t` in `Time.h`. Remove `#include <SDL.h>` from the header (keep in `.cpp`).
 * [ ] Step 10.3: Create `engine/systems/MovementSystem` — iterates GameObjects, finds `RigidBodyComponent` + `TransformComponent`, applies `position += velocity * deltaTime`. Wire into update path.
 * [ ] Step 10.4: Strip `RigidBodyComponent` — remove `Update()` override, remove `#include "GameObject.h"`. Component becomes pure data: `{ Vector2 velocity }`.

@@ -31,7 +31,7 @@
 - **Document Decisions:** Significant technical decisions or changes in direction must be recorded in `progress.md`.
 - **Proactive Micro-Steps:** Always propose the next "very minor step" based on the current milestone and overall goals.
 - **Granular Milestones:** Suggest breaking down existing milestones into more granular steps if they feel too broad.
-- **Progress Before Commit:** Always update `progress.md` with the latest changes and decisions BEFORE performing a git commit.
+- **MD Files Accompany Changes:** Always update the relevant md files (`milestones.md`, `progress.md`, `CLAUDE.md`) alongside every code change — not as a separate step. When the user verifies or agrees to the change, everything should already be commit-ready without an explicit request to update md files.
 - **Confirm Staged Changes:** Before performing a git commit, always ask the user if they have reviewed the staged changes and wait for their explicit confirmation.
 
 ---

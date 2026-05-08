@@ -1,5 +1,25 @@
 #pragma once
 
+#include <cstdint>
+
+struct Color {
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+    uint8_t a;
+
+    Color() : r(255), g(255), b(255), a(255) {}
+    Color(uint8_t r, uint8_t g, uint8_t b, uint8_t a = 255) : r(r), g(g), b(b), a(a) {}
+};
+
+enum class KeyCode {
+    W, A, S, D,
+    Up, Down, Left, Right,
+    Return,
+    Space,
+    Escape
+};
+
 struct Vector2 {
     float x;
     float y;
