@@ -326,8 +326,8 @@ main.cpp
 
 ## 🔵 Milestone 8 — Component System (Pong Rebuild)
 
-* [ ] Step 8.1: Create `engine/Component` base class.
-* [ ] Step 8.2: Upgrade `GameObject` to hold `std::vector<unique_ptr<Component>>` with `AddComponent<T>()` / `GetComponent<T>()`.
+* [x] Step 8.1: Create `engine/Component` base class.
+* [x] Step 8.2: Upgrade `GameObject` to hold `std::vector<unique_ptr<Component>>` with `AddComponent<T>()` / `GetComponent<T>()`.
 * [ ] Step 8.3: Create `TransformComponent` (`Vector2 position`, `Vector2 scale`, `float rotation`).
 * [ ] Step 8.4: Create `BoxRendererComponent` (`int width`, `int height`, `SDL_Color color`; reads position from `TransformComponent`).
 * [ ] Step 8.5: Test: manually build a Pong paddle using components (GameObject + Transform + BoxRenderer), verify identical rendering.

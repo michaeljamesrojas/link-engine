@@ -143,3 +143,9 @@
 - Action: Added `EditorMode` enum (`Edit`, `Play`) and static `s_Mode` to `Editor`. Added Play/Stop toggle button in the menu bar. Wrapped `SceneManager::Update()` in `Application::Run()` with `Editor::IsPlaying()` guard so game logic only runs in Play mode. Scene always renders regardless of mode.
 - Verified: Step 7.6 works. Play button starts the game (Breakout scene runs, paddle movable). Stop button freezes game logic. Edit mode correctly prevents input from updating game objects.
 - Milestone 7 (Dear ImGui Integration & Editor Shell) is now complete.
+- Decision: Implementing Step 8.1 — Create `engine/Component` base class.
+- Action: Created `engine/Component.h` with virtual `Init()`, `Update(float)`, `Render()` methods, non-owning `m_Owner` pointer back to parent `GameObject`, and `SetOwner()`/`GetOwner()` accessors. All virtuals have empty default implementations so components only override what they need.
+- Verified: Step 8.1 compiles successfully.
+- Decision: Implementing Step 8.2 — Upgrade `GameObject` to hold components.
+- Action: Added `std::vector<std::unique_ptr<Component>> m_Components` to `GameObject`. Added `AddComponent<T>(Args...)` (creates, sets owner, calls Init, returns raw pointer) and `GetComponent<T>()` (dynamic_cast lookup). Changed `Update()` and `Render()` from pure virtual to virtual with default implementations that iterate components. Existing subclasses can still override.
+- Verified: Step 8.2 compiles and runs. Existing game works unchanged.
