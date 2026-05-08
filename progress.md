@@ -127,3 +127,4 @@
 - Verified: Step 7.1 compiles and runs. Dear ImGui version prints to console. Committed.
 - Decision: Implementing Step 7.2 — Add `GetSDLWindow()` / `GetSDLRenderer()` accessors to `Renderer`.
 - Verified: Added inline static accessors `GetSDLWindow()` and `GetSDLRenderer()` to `engine/Renderer.h`. These expose the raw SDL handles needed by ImGui's backend initialization without breaking encapsulation.
+- Decision: Consolidated project documentation. `rule.md` converted into `CLAUDE.md` (Claude Code's auto-loaded instruction file). `currentGoal.md` and `progress.md` remain as separate evolving files. `CLAUDE.md` directs Claude to read both at the start of every session. `rule.md` deleted.

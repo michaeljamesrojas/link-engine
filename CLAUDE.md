@@ -1,4 +1,10 @@
-# 📜 Project Rules & Philosophy
+# Link Engine — Project Instructions
+
+> **Always read `currentGoal.md` and `progress.md` at the start of every session.**
+> - `currentGoal.md` — active roadmap, milestones, project structure, and tech stack
+> - `progress.md` — full log of every decision, verification, and architectural choice made so far
+
+---
 
 ## 🔭 Long-Term Vision
 - **Engine Aspiration:** This engine will evolve toward a **Pearl Abyss–style proprietary engine** (inspired by their Black Desert / BlackSpace engines). The long-term goal is a modular, reusable, high-performance engine written in C/C++ that can power multiple games.
@@ -14,8 +20,8 @@
 - **No Overengineering:** Do not add abstractions until they are actually needed to simplify existing, working code.
 - **No Assumptions:** Always check the actual code before making architectural decisions or proposing refactoring steps. Do not assume the current state of the codebase based on general patterns.
 - **Document Decisions:** Significant technical decisions or changes in direction must be recorded in `progress.md`.
-- **Proactive Micro-Steps:** The LLM must always propose the next "very minor step" based on the current milestone and overall goals.
-- **Granular Milestones:** The LLM should suggest breaking down existing milestones into more granular steps if they feel too broad.
+- **Proactive Micro-Steps:** Always propose the next "very minor step" based on the current milestone and overall goals.
+- **Granular Milestones:** Suggest breaking down existing milestones into more granular steps if they feel too broad.
 - **Progress Before Commit:** Always update `progress.md` with the latest changes and decisions BEFORE performing a git commit.
 - **Confirm Staged Changes:** Before performing a git commit, always ask the user if they have reviewed the staged changes and wait for their explicit confirmation.
 
@@ -43,7 +49,7 @@
 
 ---
 
-## 📚 Game Programming Patterns (Reference)
+## 📚 Game Programming Patterns Reference
 
 Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when the need arises** (never preemptively):
 
@@ -70,34 +76,34 @@ Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when t
 
 ## ⚙️ C++ Best Practices
 
-- **RAII (Resource Acquisition Is Initialization):** Manage SDL resources (`SDL_Window*`, `SDL_Renderer*`, textures) with smart pointers or custom RAII wrappers to prevent leaks.
+- **RAII:** Manage SDL resources (`SDL_Window*`, `SDL_Renderer*`, textures) with smart pointers or custom RAII wrappers to prevent leaks.
 - **Prefer `const`:** Mark variables, parameters, and methods `const` wherever possible.
 - **Use STL Wisely:** `std::vector` for dynamic arrays, `std::unordered_map` for lookups. Avoid unnecessary heap allocations in the game loop.
 - **Minimize Raw Pointers:** Use `std::unique_ptr` / `std::shared_ptr` for ownership. Raw pointers only for non-owning references.
 - **Avoid Global State:** Use dependency injection or Service Locator pattern instead of global variables and singletons.
-- **Consistent Naming:** Use `PascalCase` for types/classes, `camelCase` for variables/functions, `UPPER_SNAKE_CASE` for constants.
-- **Header Guards / `#pragma once`:** Prevent double-inclusion in all header files.
+- **Consistent Naming:** `PascalCase` for types/classes, `camelCase` for variables/functions, `UPPER_SNAKE_CASE` for constants.
+- **`#pragma once`:** Prevent double-inclusion in all header files.
 - **Forward Declarations:** Prefer forward declarations over `#include` in headers to reduce compile times.
 
 ---
 
-## 📝 Progress Tracking
-- **Maintain `progress.md`:** Update `progress.md` after every successful step. 
-- **Bullet Points:** Use clear bullet points to describe exactly what was accomplished.
-- **Verification:** Mark steps as verified once they have been seen working on the user's machine.
+## 🔬 Research & Standards
+- **Mandatory Research:** Before implementing any significant feature, architectural change, or design decision, research current **industry standards and best practices** across all relevant disciplines.
+- **Evidence-Based Decisions:** All proposals must be backed by documented research — citing how professional engines (Unity, Unreal, Godot, Pearl Abyss BlackSpace, etc.) solve the same problem.
+- **Cross-Discipline Awareness:** Research must span all relevant fields — engine architecture, rendering, UI/UX, serialization, tooling, performance engineering, build systems, and developer experience.
+- **Present Findings:** When proposing a new library, pattern, or architectural direction, present the alternatives considered, the trade-offs, and the rationale for the chosen approach.
+- **Stay Current:** Prefer solutions and patterns from 2023–2025+ over outdated approaches.
 
 ---
 
-## 🔬 Research & Standards
-- **Mandatory Research:** Before implementing any significant feature, architectural change, or design decision, the A.I. must research current **industry standards and best practices** across all relevant disciplines (engine architecture, rendering, UI/UX, serialization, tooling, etc.).
-- **Evidence-Based Decisions:** All proposals must be backed by documented research — citing how professional engines (Unity, Unreal, Godot, Pearl Abyss BlackSpace, etc.) solve the same problem. Never assume a solution is correct without verification.
-- **Cross-Discipline Awareness:** Research must span all relevant fields — not just game programming, but also software architecture, data formats, UI/UX design patterns, performance engineering, build systems, and developer experience.
-- **Present Findings:** When proposing a new library, pattern, or architectural direction, present the alternatives considered, the trade-offs, and the rationale for the chosen approach.
-- **Stay Current:** Prefer solutions and patterns from 2023–2025+ over outdated approaches. The engine aspires to modern, professional-grade standards.
+## 📝 Progress Tracking
+- **Maintain `progress.md`:** Update after every successful step.
+- **Bullet Points:** Use clear bullet points to describe exactly what was accomplished.
+- **Verification:** Mark steps as verified once they have been seen working on the user's machine.
 
 ---
 
 ## 🤝 Collaboration
 - **User Verification:** The user must confirm that each small milestone works before the next is attempted.
 - **No Large Scopes:** If a task feels too big, break it down further.
-- **Explain the Code:** After making code changes or proposing minor steps, the A.I. must always explain *why* those changes are needed. It must detail what the new code does, why it is there, and why specific parameters or functions were used, so the user can fully understand the implementation.
+- **Explain the Code:** After making code changes or proposing minor steps, always explain *why* those changes are needed — what the new code does, why it is there, and why specific parameters or functions were used, so the user can fully understand the implementation.
