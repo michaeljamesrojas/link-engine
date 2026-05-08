@@ -149,3 +149,9 @@
 - Decision: Implementing Step 8.2 — Upgrade `GameObject` to hold components.
 - Action: Added `std::vector<std::unique_ptr<Component>> m_Components` to `GameObject`. Added `AddComponent<T>(Args...)` (creates, sets owner, calls Init, returns raw pointer) and `GetComponent<T>()` (dynamic_cast lookup). Changed `Update()` and `Render()` from pure virtual to virtual with default implementations that iterate components. Existing subclasses can still override.
 - Verified: Step 8.2 compiles and runs. Existing game works unchanged.
+- Decision: Implementing Step 8.3 — Create `TransformComponent`.
+- Action: Created `engine/components/` directory and `engine/components/TransformComponent.h`. Stores `Vector2 position`, `Vector2 scale`, `float rotation` with sensible defaults. Pure data component with no Update/Render logic. Multiple constructor overloads for convenience.
+- Discussion: Evaluated 2D vs 3D future-proofing. Decided current 2D data types (Vector2, float rotation) are correct for now. The component architecture is what matters — swapping Vector2→Vector3 and float→Quaternion later is a localized data change, not a structural redesign. Matches Godot's approach of separate 2D/3D types vs Unity's always-3D approach.
+- Verified: Step 8.3 compiles successfully.
+- Decision: Implementing Step 8.4 — Create `BoxRendererComponent`.
+- Action: Created `engine/components/BoxRendererComponent.h`. Stores `int width`, `int height`, `SDL_Color color`. In `Render()`, reads position from sibling `TransformComponent` via `GetOwner()->GetComponent<TransformComponent>()`. Uses `Renderer::SetDrawColor()` and `Renderer::DrawRect()` to draw.
