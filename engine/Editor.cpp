@@ -35,9 +35,59 @@ void Editor::BeginFrame() {
     ImGui_ImplSDL2_NewFrame();
     ImGui::NewFrame();
 
-    // Test window to verify ImGui is working
-    ImGui::Begin("Link Engine Editor");
-    ImGui::Text("Hello from Link Engine Editor!");
+    // --- Full-window DockSpace ---
+    ImGuiViewport* viewport = ImGui::GetMainViewport();
+    ImGui::SetNextWindowPos(viewport->WorkPos);
+    ImGui::SetNextWindowSize(viewport->WorkSize);
+    ImGui::SetNextWindowViewport(viewport->ID);
+
+    ImGuiWindowFlags dockspaceFlags =
+        ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
+        ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+        ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoNavFocus |
+        ImGuiWindowFlags_MenuBar;
+
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
+    ImGui::Begin("DockSpace", nullptr, dockspaceFlags);
+    ImGui::PopStyleVar(3);
+
+    ImGuiID dockspaceId = ImGui::GetID("LinkEngineDockSpace");
+    ImGui::DockSpace(dockspaceId, ImVec2(0.0f, 0.0f), ImGuiDockNodeFlags_None);
+
+    // --- Menu Bar ---
+    if (ImGui::BeginMenuBar()) {
+        if (ImGui::BeginMenu("File")) {
+            if (ImGui::MenuItem("New Scene")) { /* TODO */ }
+            if (ImGui::MenuItem("Open Scene")) { /* TODO */ }
+            if (ImGui::MenuItem("Save Scene")) { /* TODO */ }
+            ImGui::Separator();
+            if (ImGui::MenuItem("Exit")) { /* TODO */ }
+            ImGui::EndMenu();
+        }
+        ImGui::EndMenuBar();
+    }
+
+    ImGui::End(); // DockSpace
+
+    // --- Hierarchy Panel ---
+    ImGui::Begin("Hierarchy");
+    ImGui::Text("Scene Objects");
+    ImGui::Separator();
+    ImGui::TextDisabled("(no objects yet)");
+    ImGui::End();
+
+    // --- Inspector Panel ---
+    ImGui::Begin("Inspector");
+    ImGui::Text("Properties");
+    ImGui::Separator();
+    ImGui::TextDisabled("(select an object)");
+    ImGui::End();
+
+    // --- Viewport Panel ---
+    ImGui::Begin("Viewport");
+    ImGui::TextDisabled("(game viewport — render-to-texture coming soon)");
     ImGui::End();
 }
 

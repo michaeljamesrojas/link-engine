@@ -136,3 +136,6 @@
 - Action: Created `engine/Editor.h` and `engine/Editor.cpp` with static `Init()`, `Shutdown()`, `BeginFrame()`, and `EndFrame()` methods. `Init()` creates ImGui context with `ImGuiConfigFlags_DockingEnable`, dark theme, and initializes SDL2 + SDLRenderer2 backends. `BeginFrame()` renders a test window ("Hello from Link Engine Editor!"). `EndFrame()` finalizes and draws ImGui over the game scene.
 - Action: Updated `engine/Application.cpp` to include `Editor.h`, call `Editor::Init()` after Audio init, `Editor::Shutdown()` first in destructor, and `Editor::BeginFrame()`/`EndFrame()` between scene render and present.
 - Verified: Step 7.4 compiles and runs. ImGui test window renders on top of the game, is draggable and resizable. Docking is enabled.
+- Decision: Implementing Step 7.5 — Build the editor layout with Menu Bar + 3 docked panels.
+- Action: Replaced the test window in `Editor::BeginFrame()` with a full-window DockSpace using `ImGui::DockSpace`. Added a Menu Bar with File menu (New Scene, Open Scene, Save Scene, Exit placeholders). Created three dockable panels: Hierarchy (lists scene objects), Inspector (shows properties), and Viewport (game render area placeholder).
+- Verified: Step 7.5 compiles and runs. All three panels render and are dockable/rearrangeable. Menu bar is functional with placeholder items.

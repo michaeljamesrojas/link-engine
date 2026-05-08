@@ -13,6 +13,13 @@
 
 ---
 
+## 🚫 Build & Test Policy
+- **Do NOT attempt to build the project.** The user will compile and build manually in Visual Studio.
+- **Do NOT attempt to run or test the application.** The user will run and manually verify each step.
+- Focus only on writing/editing code and explaining changes.
+
+---
+
 ## 🛠 Incremental Development
 - **Smallest Possible Steps:** Never build large systems at once. Start with the absolute minimum (e.g., a `main` function that just returns 0).
 - **Verify Every Step:** Every change must be verified (compiled and run) before moving to the next.
