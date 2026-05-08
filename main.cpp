@@ -1,7 +1,6 @@
 #include "engine/Application.h"
 #include "engine/SceneManager.h"
-#include "game/MenuScene.h"
-#include "game/BreakoutScene.h"
+#include "game/PongScene.h"
 #include <memory>
 #include <iostream>
 #include <imgui.h>
@@ -13,7 +12,7 @@ int main(int argc, char* argv[]) {
     Application app("Link Engine", 800, 600);
     
     // Pass control of the game logic to SceneManager starting with the Menu
-    SceneManager::ChangeScene(std::make_unique<BreakoutScene>());
+    SceneManager::ChangeScene(std::make_unique<PongScene>());
     
     app.Run();
     return 0;

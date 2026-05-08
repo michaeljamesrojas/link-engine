@@ -37,6 +37,7 @@ void PongScene::OnEnter() {
     auto ballObj = std::make_unique<Ball>(BALL_START_X, BALL_START_Y, WINDOW_WIDTH, WINDOW_HEIGHT);
     pBall = ballObj.get();
     AddGameObject(std::move(ballObj));
+
 }
 
 void PongScene::OnExit() {

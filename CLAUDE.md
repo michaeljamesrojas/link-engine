@@ -114,3 +114,4 @@ Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when t
 - **User Verification:** The user must confirm that each small milestone works before the next is attempted.
 - **No Large Scopes:** If a task feels too big, break it down further.
 - **Explain the Code:** After making code changes or proposing minor steps, always explain *why* those changes are needed — what the new code does, why it is there, and why specific parameters or functions were used, so the user can fully understand the implementation.
+- **Present Alternatives:** When proposing a solution, always present multiple options/approaches with their trade-offs. Let the user choose the direction rather than committing to a single approach. Even for small steps, briefly mention alternative ways to accomplish the task.

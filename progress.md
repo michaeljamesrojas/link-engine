@@ -155,3 +155,8 @@
 - Verified: Step 8.3 compiles successfully.
 - Decision: Implementing Step 8.4 — Create `BoxRendererComponent`.
 - Action: Created `engine/components/BoxRendererComponent.h`. Stores `int width`, `int height`, `SDL_Color color`. In `Render()`, reads position from sibling `TransformComponent` via `GetOwner()->GetComponent<TransformComponent>()`. Uses `Renderer::SetDrawColor()` and `Renderer::DrawRect()` to draw.
+- Decision: Implementing Step 8.5 — Test component-based rendering with a plain GameObject.
+- Action: Added a temporary yellow test paddle (plain `GameObject` + `TransformComponent` + `BoxRendererComponent`) to `PongScene::OnEnter()` at screen center.
+- Bugfix: `main.cpp` was loading `BreakoutScene` instead of `PongScene`. Changed startup scene to `PongScene`.
+- Verified: Yellow component-based rectangle renders correctly alongside legacy paddles. Component pipeline (`GameObject::Render()` → `BoxRendererComponent::Render()` → reads `TransformComponent` position) confirmed working.
+- Action: Removed test paddle code after verification. Step 8.5 complete.
