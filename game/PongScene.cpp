@@ -1,20 +1,11 @@
 #include "PongScene.h"
+#include "../engine/GameObject.h"
 #include "../engine/Renderer.h"
+#include "../engine/Input.h"
 #include "../engine/Math.h"
 #include "../engine/Audio.h"
-#include <iostream>
+#include "../engine/components/BoxRendererComponent.h"
 #include <string>
-
-// Constants
-const int WINDOW_WIDTH = 800;
-const int WINDOW_HEIGHT = 600;
-const int PADDLE_WIDTH = 15;
-const int PADDLE1_X = 20;
-const int PADDLE2_X = WINDOW_WIDTH - PADDLE_WIDTH - 20;
-const float PADDLE_START_Y = 250.0f;
-const int BALL_SIZE = 15;
-const float BALL_START_X = WINDOW_WIDTH / 2.0f - BALL_SIZE / 2.0f;
-const float BALL_START_Y = WINDOW_HEIGHT / 2.0f - BALL_SIZE / 2.0f;
 
 PongScene::PongScene() {
     score1 = 0;
@@ -26,59 +17,110 @@ void PongScene::OnEnter() {
     Audio::LoadSound("bounce", "../assets/bounce.wav");
     Audio::LoadSound("score", "../assets/score.wav");
 
-    auto paddle1Obj = std::make_unique<Paddle>(PADDLE1_X, PADDLE_START_Y, SDL_SCANCODE_W, SDL_SCANCODE_S, WINDOW_HEIGHT);
-    pPaddle1 = paddle1Obj.get();
-    AddGameObject(std::move(paddle1Obj));
+    SDL_Color white = { 255, 255, 255, 255 };
 
-    auto paddle2Obj = std::make_unique<Paddle>(PADDLE2_X, PADDLE_START_Y, SDL_SCANCODE_UP, SDL_SCANCODE_DOWN, WINDOW_HEIGHT);
-    pPaddle2 = paddle2Obj.get();
-    AddGameObject(std::move(paddle2Obj));
+    // Paddle 1
+    auto paddle1 = std::make_unique<GameObject>();
+    paddle1->GetTransform()->position = Vector2(PADDLE1_X, PADDLE_START_Y);
+    paddle1->AddComponent<BoxRendererComponent>(PADDLE_WIDTH, PADDLE_HEIGHT, white);
+    pPaddle1Collider = paddle1->AddComponent<BoxColliderComponent>(PADDLE_WIDTH, PADDLE_HEIGHT);
+    pPaddle1Transform = paddle1->GetTransform();
+    AddGameObject(std::move(paddle1));
 
-    auto ballObj = std::make_unique<Ball>(BALL_START_X, BALL_START_Y, WINDOW_WIDTH, WINDOW_HEIGHT);
-    pBall = ballObj.get();
-    AddGameObject(std::move(ballObj));
+    // Paddle 2
+    auto paddle2 = std::make_unique<GameObject>();
+    paddle2->GetTransform()->position = Vector2(PADDLE2_X, PADDLE_START_Y);
+    paddle2->AddComponent<BoxRendererComponent>(PADDLE_WIDTH, PADDLE_HEIGHT, white);
+    pPaddle2Collider = paddle2->AddComponent<BoxColliderComponent>(PADDLE_WIDTH, PADDLE_HEIGHT);
+    pPaddle2Transform = paddle2->GetTransform();
+    AddGameObject(std::move(paddle2));
 
+    // Ball
+    auto ball = std::make_unique<GameObject>();
+    ball->GetTransform()->position = Vector2(BALL_START_X, BALL_START_Y);
+    ball->AddComponent<BoxRendererComponent>(BALL_SIZE, BALL_SIZE, white);
+    pBallCollider = ball->AddComponent<BoxColliderComponent>(BALL_SIZE, BALL_SIZE);
+    pBallRigidBody = ball->AddComponent<RigidBodyComponent>(BALL_SPEED, BALL_SPEED);
+    pBallTransform = ball->GetTransform();
+    AddGameObject(std::move(ball));
 }
 
 void PongScene::OnExit() {
-    // Cleanup if supported
 }
 
 void PongScene::OnUpdate(float deltaTime) {
-    if (!pBall || !pPaddle1 || !pPaddle2) return;
+    if (!pBallTransform || !pPaddle1Transform || !pPaddle2Transform) return;
 
-    FRect ballRect = pBall->GetRect();
-    FRect p1Rect = pPaddle1->GetRect();
-    FRect p2Rect = pPaddle2->GetRect();
+    // --- Paddle 1 input (W/S) ---
+    if (Input::IsKeyDown(SDL_SCANCODE_W))
+        pPaddle1Transform->position.y -= PADDLE_SPEED * deltaTime;
+    if (Input::IsKeyDown(SDL_SCANCODE_S))
+        pPaddle1Transform->position.y += PADDLE_SPEED * deltaTime;
 
-    // Ball collision left paddle
+    // Clamp paddle 1
+    if (pPaddle1Transform->position.y < 0.0f)
+        pPaddle1Transform->position.y = 0.0f;
+    if (pPaddle1Transform->position.y > WINDOW_HEIGHT - PADDLE_HEIGHT)
+        pPaddle1Transform->position.y = static_cast<float>(WINDOW_HEIGHT - PADDLE_HEIGHT);
+
+    // --- Paddle 2 input (Up/Down) ---
+    if (Input::IsKeyDown(SDL_SCANCODE_UP))
+        pPaddle2Transform->position.y -= PADDLE_SPEED * deltaTime;
+    if (Input::IsKeyDown(SDL_SCANCODE_DOWN))
+        pPaddle2Transform->position.y += PADDLE_SPEED * deltaTime;
+
+    // Clamp paddle 2
+    if (pPaddle2Transform->position.y < 0.0f)
+        pPaddle2Transform->position.y = 0.0f;
+    if (pPaddle2Transform->position.y > WINDOW_HEIGHT - PADDLE_HEIGHT)
+        pPaddle2Transform->position.y = static_cast<float>(WINDOW_HEIGHT - PADDLE_HEIGHT);
+
+    // --- Ball wall bounces (top/bottom) ---
+    if (pBallTransform->position.y < 0.0f) {
+        pBallTransform->position.y = 0.0f;
+        pBallRigidBody->velocity.y = -pBallRigidBody->velocity.y;
+        Audio::PlaySound("bounce");
+    }
+    if (pBallTransform->position.y + BALL_SIZE > WINDOW_HEIGHT) {
+        pBallTransform->position.y = static_cast<float>(WINDOW_HEIGHT - BALL_SIZE);
+        pBallRigidBody->velocity.y = -pBallRigidBody->velocity.y;
+        Audio::PlaySound("bounce");
+    }
+
+    // --- Ball vs paddle collisions ---
+    FRect ballRect = pBallCollider->GetRect();
+    FRect p1Rect = pPaddle1Collider->GetRect();
+    FRect p2Rect = pPaddle2Collider->GetRect();
+
     if (Math::CheckCollision(ballRect, p1Rect)) {
-        pBall->BounceOffPaddle(p1Rect.x + p1Rect.w);
-        Audio::PlaySound("bounce");
-    }
-    
-    // Ball collision right paddle
-    if (Math::CheckCollision(ballRect, p2Rect)) {
-        pBall->BounceOffPaddle(p2Rect.x - ballRect.w);
+        pBallTransform->position.x = p1Rect.x + p1Rect.w;
+        pBallRigidBody->velocity.x = -pBallRigidBody->velocity.x;
         Audio::PlaySound("bounce");
     }
 
-    // Scoring
-    if (pBall->IsOffScreenLeft()) {
+    if (Math::CheckCollision(ballRect, p2Rect)) {
+        pBallTransform->position.x = p2Rect.x - BALL_SIZE;
+        pBallRigidBody->velocity.x = -pBallRigidBody->velocity.x;
+        Audio::PlaySound("bounce");
+    }
+
+    // --- Scoring ---
+    if (pBallTransform->position.x < 0.0f) {
         score2++;
         Audio::PlaySound("score");
-        pBall->Serve(true);
-    } else if (pBall->IsOffScreenRight()) {
+        pBallTransform->position = Vector2(BALL_START_X, BALL_START_Y);
+        pBallRigidBody->velocity = Vector2(BALL_SPEED, BALL_SPEED);
+    } else if (pBallTransform->position.x > WINDOW_WIDTH) {
         score1++;
         Audio::PlaySound("score");
-        pBall->Serve(false);
+        pBallTransform->position = Vector2(BALL_START_X, BALL_START_Y);
+        pBallRigidBody->velocity = Vector2(-BALL_SPEED, BALL_SPEED);
     }
 }
 
 void PongScene::OnRender() {
     Renderer::SetDrawColor(255, 255, 255, 255);
-    
-    // Draw scores
+
     std::string s1 = std::to_string(score1);
     std::string s2 = std::to_string(score2);
     Renderer::DrawText(s1.c_str(), WINDOW_WIDTH / 4 - 20, 50);

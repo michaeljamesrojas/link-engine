@@ -166,3 +166,9 @@
 - Action: Created `engine/components/BoxColliderComponent.h`. Stores `int width`, `int height`. Provides `GetRect()` returning an `FRect` built from `GetTransform()->position` and the collider dimensions. No collision detection logic — just defines the shape.
 - Action: Updated `BoxRendererComponent` and all components to use `GetOwner()->GetTransform()` instead of the old `GetComponent<TransformComponent>()` lookup.
 - Verified: Step 8.6 compiles successfully.
+- Decision: Implementing Step 8.7 — Rebuild all Pong objects using the component system. Chose to migrate both paddles and ball in a single pass since the changes are straightforward.
+- Action: Rewrote `PongScene.h` — removed legacy `Paddle`/`Ball` includes and pointers. Replaced with component pointers (`TransformComponent*`, `RigidBodyComponent*`, `BoxColliderComponent*`). Moved constants into the class as static members.
+- Action: Rewrote `PongScene.cpp` — paddles and ball are now plain `GameObject`s composed of `TransformComponent`, `BoxRendererComponent`, `BoxColliderComponent`, and `RigidBodyComponent`. All game-specific logic (input, clamping, wall bounces, paddle collisions, scoring/serve) lives in `PongScene::OnUpdate()`. `RigidBodyComponent` handles basic movement (`position += velocity * dt`).
+- Verified: Pong plays identically with component-based objects. Both paddles respond to input, ball bounces correctly, scoring and audio work. Step 8.7 complete.
+- Decision: Implementing Step 8.8 — cleanup. Deleted legacy `game/Paddle.h`, `game/Paddle.cpp`, `game/Ball.h`, `game/Ball.cpp`. Removed them from `GE.vcxproj`. No other files referenced them.
+- Milestone 8 (Component System — Pong Rebuild) is now complete. All Pong objects use the component architecture (Transform + BoxRenderer + BoxCollider + RigidBody). Game logic lives in PongScene::OnUpdate().

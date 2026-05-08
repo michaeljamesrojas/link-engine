@@ -331,10 +331,10 @@ main.cpp
 * [x] Step 8.3: Create `TransformComponent` (`Vector2 position`, `Vector2 scale`, `float rotation`).
 * [x] Step 8.4: Create `BoxRendererComponent` (`int width`, `int height`, `SDL_Color color`; reads position from `TransformComponent`).
 * [x] Step 8.5: Test: manually build a Pong paddle using components (GameObject + Transform + BoxRenderer), verify identical rendering.
-* [ ] Step 8.6: Create `RigidBodyComponent` and `BoxColliderComponent`.
-* [ ] Step 8.7: Rebuild all Pong objects (both paddles + ball) using the component system.
-* [ ] Step 8.8: Verify PongScene still plays identically with component-based objects.
-* [ ] Milestone Complete: Pong runs on a component-based architecture.
+* [x] Step 8.6: Create `RigidBodyComponent` and `BoxColliderComponent`.
+* [x] Step 8.7: Rebuild all Pong objects (both paddles + ball) using the component system.
+* [x] Step 8.8: Verify PongScene still plays identically with component-based objects.
+* [x] Milestone Complete: Pong runs on a component-based architecture.
 
 ## 🔵 Milestone 9 — Property Reflection & Inspector
 
