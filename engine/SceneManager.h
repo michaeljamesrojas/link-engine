@@ -8,6 +8,7 @@ public:
     static void Update(float deltaTime);
     static void Render();
     static void CleanUp();
+    static Scene* GetActiveScene();
 
 private:
     static std::unique_ptr<Scene> s_CurrentScene;

@@ -224,3 +224,8 @@
 - Verified: Step 10.9 confirmed working.
 - Action: Step 10.10 — Added engine `Color` parameter to `Renderer::DrawText()` with default value `{255, 255, 255, 255}` (white). Renderer converts `Color → SDL_Color` at the rendering boundary, same pattern as `RenderSystem`. Existing callers unchanged (default white). Added `#include "Math.h"` to `Renderer.h` for the `Color` type. No more hardcoded `SDL_Color` in drawing code.
 - Action: Steps 10.11 + 10.12 (combined) — Dead Code Cleanup. Deleted 10 legacy files: `BreakoutScene.h/.cpp`, `BreakoutBall.h/.cpp`, `BreakoutPaddle.h/.cpp`, `Brick.h/.cpp`, `MenuScene.h/.cpp`. Removed all references from `GE.vcxproj`. Cleaned `main.cpp`: removed `#include <imgui.h>`, `#include <iostream>`, and the ImGui version smoke-test print from Step 7.1. Phase 4 (Dead Code Cleanup) is now complete.
+- Decision: Implementing Step 11.1 — Build Hierarchy panel with click-to-select.
+- Action: Added `std::string name` field to `GameObject` (defaults to `"GameObject"`). Added `GetGameObjects()` const accessor to `Scene` so the editor can read the object list without modifying it. Added `SceneManager::GetActiveScene()` to let the editor access the current scene.
+- Action: Updated `Editor` — Hierarchy panel now iterates the active scene's GameObjects and renders each as a selectable `ImGui::TreeNodeEx` leaf node. Added `s_SelectedObject` (`GameObject*`) for selection tracking. Inspector panel shows the selected object's name (property editing deferred to Step 11.2). Added `GetSelectedObject()` accessor.
+- Action: Named all Pong objects in `PongScene.cpp`: "Paddle 1", "Paddle 2", "Ball" — so they display clearly in the Hierarchy panel.
+- Verified: (awaiting user verification)

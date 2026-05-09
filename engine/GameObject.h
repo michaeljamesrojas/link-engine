@@ -3,6 +3,7 @@
 #include <vector>
 #include <array>
 #include <memory>
+#include <string>
 #include <type_traits>
 #include "Component.h"
 #include "ComponentTypeID.h"
@@ -11,6 +12,8 @@
 class GameObject {
 public:
     static constexpr size_t MAX_COMPONENTS = 32;
+
+    std::string name = "GameObject";
 
     GameObject()
     {

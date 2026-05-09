@@ -33,6 +33,10 @@ public:
         m_GameObjects.push_back(std::move(obj));
     }
 
+    const std::vector<std::unique_ptr<GameObject>>& GetGameObjects() const {
+        return m_GameObjects;
+    }
+
 protected:
     virtual void OnUpdate(float deltaTime) {}
     virtual void OnRender() {}

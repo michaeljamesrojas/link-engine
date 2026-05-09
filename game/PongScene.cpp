@@ -21,6 +21,7 @@ void PongScene::OnEnter() {
 
     // Paddle 1
     auto paddle1 = std::make_unique<GameObject>();
+    paddle1->name = "Paddle 1";
     paddle1->GetTransform()->position = Vector2(PADDLE1_X, PADDLE_START_Y);
     paddle1->AddComponent<BoxRendererComponent>(PADDLE_WIDTH, PADDLE_HEIGHT, white);
     pPaddle1Collider = paddle1->AddComponent<BoxColliderComponent>(PADDLE_WIDTH, PADDLE_HEIGHT);
@@ -29,6 +30,7 @@ void PongScene::OnEnter() {
 
     // Paddle 2
     auto paddle2 = std::make_unique<GameObject>();
+    paddle2->name = "Paddle 2";
     paddle2->GetTransform()->position = Vector2(PADDLE2_X, PADDLE_START_Y);
     paddle2->AddComponent<BoxRendererComponent>(PADDLE_WIDTH, PADDLE_HEIGHT, white);
     pPaddle2Collider = paddle2->AddComponent<BoxColliderComponent>(PADDLE_WIDTH, PADDLE_HEIGHT);
@@ -37,6 +39,7 @@ void PongScene::OnEnter() {
 
     // Ball
     auto ball = std::make_unique<GameObject>();
+    ball->name = "Ball";
     ball->GetTransform()->position = Vector2(BALL_START_X, BALL_START_Y);
     ball->AddComponent<BoxRendererComponent>(BALL_SIZE, BALL_SIZE, white);
     pBallCollider = ball->AddComponent<BoxColliderComponent>(BALL_SIZE, BALL_SIZE);

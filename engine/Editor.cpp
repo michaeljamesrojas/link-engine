@@ -1,11 +1,14 @@
 #include "Editor.h"
 #include "Window.h"
 #include "Renderer.h"
+#include "SceneManager.h"
+#include "GameObject.h"
 #include <imgui.h>
 #include <imgui_impl_sdl2.h>
 #include <imgui_impl_sdlrenderer2.h>
 
 EditorMode Editor::s_Mode = EditorMode::Edit;
+GameObject* Editor::s_SelectedObject = nullptr;
 
 bool Editor::Init() {
     IMGUI_CHECKVERSION();
@@ -95,14 +98,46 @@ void Editor::BeginFrame() {
     ImGui::Begin("Hierarchy");
     ImGui::Text("Scene Objects");
     ImGui::Separator();
-    ImGui::TextDisabled("(no objects yet)");
+
+    Scene* activeScene = SceneManager::GetActiveScene();
+    if (activeScene) {
+        const auto& objects = activeScene->GetGameObjects();
+        for (size_t i = 0; i < objects.size(); ++i) {
+            GameObject* obj = objects[i].get();
+            bool isSelected = (s_SelectedObject == obj);
+
+            ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_Leaf
+                                     | ImGuiTreeNodeFlags_NoTreePushOnOpen;
+            if (isSelected) {
+                flags |= ImGuiTreeNodeFlags_Selected;
+            }
+
+            ImGui::TreeNodeEx(
+                reinterpret_cast<void*>(static_cast<intptr_t>(i)),
+                flags,
+                "%s",
+                obj->name.c_str()
+            );
+
+            if (ImGui::IsItemClicked()) {
+                s_SelectedObject = obj;
+            }
+        }
+    } else {
+        ImGui::TextDisabled("(no active scene)");
+    }
+
     ImGui::End();
 
     // --- Inspector Panel ---
     ImGui::Begin("Inspector");
-    ImGui::Text("Properties");
-    ImGui::Separator();
-    ImGui::TextDisabled("(select an object)");
+    if (s_SelectedObject) {
+        ImGui::Text("%s", s_SelectedObject->name.c_str());
+        ImGui::Separator();
+        ImGui::TextDisabled("(properties coming in Step 11.2)");
+    } else {
+        ImGui::TextDisabled("(select an object)");
+    }
     ImGui::End();
 
     // --- Viewport Panel ---
@@ -118,4 +153,8 @@ void Editor::EndFrame() {
 
 bool Editor::IsPlaying() {
     return s_Mode == EditorMode::Play;
+}
+
+GameObject* Editor::GetSelectedObject() {
+    return s_SelectedObject;
 }

@@ -33,3 +33,7 @@ void SceneManager::CleanUp() {
         s_CurrentScene.reset();
     }
 }
+
+Scene* SceneManager::GetActiveScene() {
+    return s_CurrentScene.get();
+}
