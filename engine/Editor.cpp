@@ -129,38 +129,72 @@ void Editor::DrawPlayStopToggle() {
 
 void Editor::DrawHierarchyPanel() {
     ImGui::Begin("Hierarchy");
-    ImGui::Text("Scene Objects");
+
+    DrawHierarchyToolbar();
     ImGui::Separator();
 
     Scene* activeScene = SceneManager::GetActiveScene();
     if (activeScene) {
-        const auto& objects = activeScene->GetGameObjects();
-        for (size_t i = 0; i < objects.size(); ++i) {
-            GameObject* obj = objects[i].get();
-            bool isSelected = (s_SelectedObject == obj);
-
-            ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_Leaf
-                                     | ImGuiTreeNodeFlags_NoTreePushOnOpen;
-            if (isSelected) {
-                flags |= ImGuiTreeNodeFlags_Selected;
-            }
-
-            ImGui::TreeNodeEx(
-                reinterpret_cast<void*>(static_cast<intptr_t>(i)),
-                flags,
-                "%s",
-                obj->name.c_str()
-            );
-
-            if (ImGui::IsItemClicked()) {
-                s_SelectedObject = obj;
-            }
-        }
+        DrawHierarchyObjectList(activeScene);
     } else {
         ImGui::TextDisabled("(no active scene)");
     }
 
     ImGui::End();
+}
+
+void Editor::DrawHierarchyToolbar() {
+    ImGui::Text("Scene Objects");
+    ImGui::SameLine(ImGui::GetWindowWidth() - 30.0f);
+
+    Scene* activeScene = SceneManager::GetActiveScene();
+    if (ImGui::SmallButton("+") && activeScene) {
+        auto obj = std::make_unique<GameObject>();
+        obj->name = GenerateUniqueName(activeScene);
+        s_SelectedObject = obj.get();
+        activeScene->AddGameObject(std::move(obj));
+    }
+}
+
+void Editor::DrawHierarchyObjectList(Scene* scene) {
+    GameObject* objectToDelete = nullptr;
+    const auto& objects = scene->GetGameObjects();
+
+    for (size_t i = 0; i < objects.size(); ++i) {
+        GameObject* obj = objects[i].get();
+        bool isSelected = (s_SelectedObject == obj);
+
+        ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_Leaf
+                                 | ImGuiTreeNodeFlags_NoTreePushOnOpen;
+        if (isSelected) {
+            flags |= ImGuiTreeNodeFlags_Selected;
+        }
+
+        ImGui::TreeNodeEx(
+            reinterpret_cast<void*>(static_cast<intptr_t>(i)),
+            flags,
+            "%s",
+            obj->name.c_str()
+        );
+
+        if (ImGui::IsItemClicked()) {
+            s_SelectedObject = obj;
+        }
+
+        if (ImGui::BeginPopupContextItem()) {
+            if (ImGui::MenuItem("Delete")) {
+                objectToDelete = obj;
+            }
+            ImGui::EndPopup();
+        }
+    }
+
+    if (objectToDelete) {
+        if (s_SelectedObject == objectToDelete) {
+            s_SelectedObject = nullptr;
+        }
+        scene->RemoveGameObject(objectToDelete);
+    }
 }
 
 void Editor::DrawInspectorPanel() {
@@ -223,6 +257,24 @@ void Editor::DrawPropertyWidget(PropertyDescriptor& prop) {
             }
             break;
         }
+    }
+}
+
+std::string Editor::GenerateUniqueName(Scene* scene) {
+    const auto& objects = scene->GetGameObjects();
+    int counter = 1;
+
+    while (true) {
+        std::string candidate = "GameObject (" + std::to_string(counter) + ")";
+        bool taken = false;
+        for (const auto& obj : objects) {
+            if (obj->name == candidate) {
+                taken = true;
+                break;
+            }
+        }
+        if (!taken) return candidate;
+        ++counter;
     }
 }
 

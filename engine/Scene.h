@@ -37,6 +37,15 @@ public:
         return m_GameObjects;
     }
 
+    void RemoveGameObject(GameObject* obj) {
+        for (auto it = m_GameObjects.begin(); it != m_GameObjects.end(); ++it) {
+            if (it->get() == obj) {
+                m_GameObjects.erase(it);
+                return;
+            }
+        }
+    }
+
 protected:
     virtual void OnUpdate(float deltaTime) {}
     virtual void OnRender() {}

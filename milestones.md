@@ -404,9 +404,9 @@ main.cpp
 ## 🔵 Milestone 11 — Editor Object Creation & Inspection
 
 * [x] Step 11.1: Build Hierarchy panel (list GameObjects by name, click to select).
-* [ ] Step 11.2: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
-* [ ] Step 11.3: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
-* [ ] Step 11.4: Add "Create GameObject" and "Delete" buttons in Hierarchy panel.
+* [x] Step 11.2: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
+* [x] Step 11.3: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
+* [x] Step 11.4: Add "Create GameObject" button and right-click "Delete" context menu in Hierarchy panel.
 * [ ] Step 11.5: Add "Add Component" dropdown in Inspector panel.
 * [ ] Milestone Complete: Editor can create, delete, inspect, and live-edit game objects and their components.
 
