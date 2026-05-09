@@ -23,6 +23,24 @@ public:
         };
     }
 
+    // Register an external display name for a component type.
+    // The component itself has no awareness of this name — it's purely external metadata.
+    template <typename T>
+    static void RegisterName(const std::string& name)
+    {
+        s_Names[std::type_index(typeid(T))] = name;
+    }
+
+    // Get the display name for a component instance. Returns "Unknown" if unregistered.
+    static const std::string& GetName(Component* component)
+    {
+        static const std::string unknown = "Unknown";
+        auto it = s_Names.find(std::type_index(typeid(*component)));
+        if (it != s_Names.end())
+            return it->second;
+        return unknown;
+    }
+
     // Query the properties of any component — the component doesn't know this is happening.
     static PropertyList GetProperties(Component* component)
     {
@@ -43,4 +61,5 @@ public:
 
 private:
     static std::unordered_map<std::type_index, PropertyFactory> s_Factories;
+    static std::unordered_map<std::type_index, std::string> s_Names;
 };

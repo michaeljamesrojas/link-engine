@@ -119,7 +119,7 @@
     RenderSystem.h         —   [M10.1] Reads BoxRenderer + Transform, draws to screen
     MovementSystem.h       —   [M10.3] Reads RigidBody + Transform, applies velocity to position
   PropertyDescriptor.h     — [M9] Property metadata types and PROPERTY() macro
-  Reflection.cpp / .h      — [M9] External reflection registry (observes components without them knowing)
+  Reflection.cpp / .h      — [M9] External reflection registry (observes components without them knowing — properties + display names)
   ComponentRegistry.h      — [M12] Type registry for serialization
   ProjectFile.h            — [M12] .linkproject format
 /game
@@ -385,9 +385,11 @@ main.cpp
 
 * [x] Step 10.11 + 10.12: Delete legacy Breakout and Menu files (10 files), remove from `.vcxproj`. Remove ImGui smoke-test print and `#include <imgui.h>` / `<iostream>` from `main.cpp`.
 
-### Phase 5 — Instance-Based Engine Systems
+### Phase 5 — Instance-Based Engine Systems (Deferred to after M11)
 
 > **Why:** Static god-object systems (Renderer, Input, Time, Audio, SceneManager) violate atomic design at the module level. Each is a hardwired singleton that every atom can reach into from anywhere. Converting to instance-based systems makes each module a true atom — ownable, composable, replaceable, testable.
+>
+> **Deferred:** Phase 5 is independent of the editor UI work (M11). The editor can be built and used with the current static systems. Instance-based refactoring will resume after M11 is complete, before M12 (Serialization). This avoids blocking visible editor progress on internal plumbing.
 
 * [ ] Step 10.13: Convert `Time` to instance — `Application` owns a `Time` instance, passes delta time through the update path. Remove all static members.
 * [ ] Step 10.14: Convert `Input` to instance — `Application` owns an `Input` instance, provides access to systems that need it (e.g., game scenes receive it via update parameters or a context object).
@@ -397,7 +399,7 @@ main.cpp
 * [ ] Step 10.18: Create `EngineContext` struct — bundles references to all engine system instances (`Time&`, `Input&`, `Audio&`, `Renderer&`, `SceneManager&`). Passed into `Scene::Update()` and `Scene::Render()` so game code accesses systems through the context, not globals.
 * [ ] Step 10.19: Verify Pong plays identically with all systems instance-based. No static mutable state remains in engine systems.
 
-* [ ] Milestone Complete: Every component is a pure data atom. External systems are the laws. Engine modules are instances, not god objects. Pong plays identically.
+* [ ] Milestone Complete: Every component is a pure data atom. External systems are the laws. Engine modules are instances, not god objects. Pong plays identically. *(Phases 1–4 complete; Phase 5 deferred to after M11.)*
 
 ## 🔵 Milestone 11 — Editor Object Creation & Inspection
 

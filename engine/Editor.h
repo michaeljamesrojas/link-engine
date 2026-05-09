@@ -1,6 +1,7 @@
 #pragma once
 
 class GameObject;
+struct PropertyDescriptor;
 
 enum class EditorMode {
     Edit,
@@ -19,6 +20,16 @@ public:
     static GameObject* GetSelectedObject();
 
 private:
+    static void BeginImGuiFrame();
+    static void DrawDockSpace();
+    static void DrawMenuBar();
+    static void DrawPlayStopToggle();
+    static void DrawHierarchyPanel();
+    static void DrawInspectorPanel();
+    static void DrawComponentInspector(GameObject* object);
+    static void DrawPropertyWidget(PropertyDescriptor& prop);
+    static void DrawViewportPanel();
+
     static EditorMode s_Mode;
     static GameObject* s_SelectedObject;
 };

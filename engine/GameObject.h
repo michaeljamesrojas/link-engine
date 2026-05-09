@@ -51,6 +51,8 @@ public:
         return nullptr;
     }
 
+    const std::vector<std::unique_ptr<Component>>& GetComponents() const { return m_Components; }
+
     bool IsDead() const { return m_Dead; }
     void Destroy() { m_Dead = true; }
 

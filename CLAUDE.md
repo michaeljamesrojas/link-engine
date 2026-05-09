@@ -63,6 +63,43 @@ The universe works because its parts don't know about each other. A quark just *
 
 **The test:** *"If I delete system X entirely, does this atom's code change at all?"* If yes, the atom knows too much.
 
+### 🧹 Clean Code Principle
+*(A direct consequence of the Universal Principle applied at the code level — functions, methods, and control flow.)*
+
+> *"Functions should do one thing. They should do it well. They should do it only."*
+> — Robert C. Martin, *Clean Code*
+
+The Universal Principle says every unit is an atom. This applies not just to classes and modules, but to **every function and method.** A function that sets up a dockspace, draws a menu bar, renders a hierarchy panel, and builds an inspector is not an atom — it is a universe crammed into a single name. The same decomposition that turns a monolithic GameObject into composed Components must turn a monolithic function into composed method calls.
+
+**Non-negotiable rules:**
+
+- **Functions do one thing.** The test: *"Can I extract another function from this with a name that is not merely a restatement of its implementation?"* If yes, extract it. Each logical block of code — each "paragraph" of thought — should be its own method with a name that states its intent.
+- **Functions are small.** Target **4–20 lines**. If a function exceeds 20 lines, look for extraction opportunities. If it exceeds 40 lines, it almost certainly violates "do one thing."
+- **One level of abstraction per function.** Never mix high-level orchestration (`DrawHierarchyPanel()`) with low-level details (`ImGui::TreeNodeEx(...)`) in the same function. High-level functions call mid-level functions, which call low-level functions. Each reads like prose at its own level.
+- **The Step-Down Rule.** Functions are ordered caller-above-callee within a file. The file reads top-down: the public/high-level entry point at the top, the lowest-level helpers at the bottom. Like a newspaper — headline first, details deeper.
+- **Names reveal intent.** Function names are **verb phrases** that say *what* the function does, not *how*: `DrawInspectorPanel()` not `DoStuff()`. Variable names answer why they exist: `elapsedTimeInDays` not `d`. If a name needs a comment to explain it, the name is wrong.
+- **Eliminate comments by writing self-documenting code.** Rename variables and extract methods until the code speaks for itself. Keep comments only for **"why"** decisions that the code cannot express (e.g., *"We use void* here to avoid leaking SDL types into the header"*). Never comment *what* the code does — that is the code's job.
+- **No section comments.** If you feel the need to write `// --- Hierarchy Panel ---` to separate a block, that block should be a function named `DrawHierarchyPanel()`. Section markers are a symptom of a function doing too many things.
+- **DRY at the function level.** If the same logic appears in multiple places, extract it. But do not extract prematurely — wait until duplication actually exists.
+- **Minimal arguments.** 0–2 arguments is ideal. 3 is a warning. 4+ requires justification. Group related parameters into structs.
+- **Command-Query Separation.** A function either *does something* (command) or *answers something* (query), not both.
+
+**The test:** After refactoring, the top-level function should read like **prose** — a sequence of well-named calls that describe the algorithm at one level of abstraction:
+
+```cpp
+void Editor::BeginFrame() {
+    BeginImGuiFrame();
+    DrawDockSpace();
+    DrawHierarchyPanel();
+    DrawInspectorPanel();
+    DrawViewportPanel();
+}
+```
+
+Each called function handles its own level of detail internally. The reader understands the structure without scrolling.
+
+**This is not optional.** Every code change — new code or modified code — must follow these rules. When touching existing code that violates them, refactor it as part of the change. Clean code is not a luxury; it is how atoms are built.
+
 ### 🔌 Platform Adapter Principle
 *(A direct consequence of the Universal Principle applied to platform dependencies.)*
 
@@ -117,6 +154,7 @@ Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when t
 | **Dirty Flag** | Avoid redundant expensive recalculations |
 
 ### Recommended Reading
+- 📖 **Clean Code: A Handbook of Agile Software Craftsmanship** — Robert C. Martin (function design, naming, code organization — the bible of readable code)
 - 📖 **Game Programming Patterns** — Robert Nystrom ([free online](https://gameprogrammingpatterns.com/))
 - 📖 **Game Engine Architecture** — Jason Gregory (layered subsystem design, C++ performance)
 

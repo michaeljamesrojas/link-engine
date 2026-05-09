@@ -6,11 +6,18 @@
 
 // Static storage
 std::unordered_map<std::type_index, Reflection::PropertyFactory> Reflection::s_Factories;
+std::unordered_map<std::type_index, std::string> Reflection::s_Names;
 
 // All reflection bindings live here — external to the components.
 // Components are atoms; they don't know this file exists.
 void Reflection::Init()
 {
+    // External display names — components have no awareness of these
+    RegisterName<TransformComponent>("Transform");
+    RegisterName<BoxRendererComponent>("Box Renderer");
+    RegisterName<RigidBodyComponent>("Rigid Body");
+    RegisterName<BoxColliderComponent>("Box Collider");
+
     Register<TransformComponent>([](TransformComponent* t) {
         PropertyList props;
         PROPERTY(props, Vector2, t->position);
