@@ -1,5 +1,5 @@
-#include "engine/Application.h"
-#include "engine/SceneManager.h"
+#include "engine/app/Application.h"
+#include "engine/ecs/SceneManager.h"
 #include "game/PongScene.h"
 #include <memory>
 

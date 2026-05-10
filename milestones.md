@@ -97,31 +97,35 @@
 
 ```id="proj-structure"
 /engine
-  Application.cpp / .h     — Game loop, SDL init
-  Window.cpp / .h          — SDL_Window ownership, creation/destruction, size queries
-  Renderer.cpp / .h        — SDL_Renderer ownership, drawing primitives, TTF text
-  Input.cpp / .h           — Keyboard state, event polling
-  Time.cpp / .h            — Delta time calculation
-  Math.h                   — Vector2, FRect, AABB collision
-  Audio.cpp / .h           — SDL_mixer wrapper
-  GameObject.h             — Molecule: bag of component atoms with O(1) type-indexed lookup
-  Scene.h                  — Scene base class with Template Method, delegates to external systems
-  SceneManager.cpp / .h    — Scene lifecycle and swapping
-  Editor.cpp / .h          — [M7] Dear ImGui editor UI
-  Component.h              — [M8] Component base class (pure atom — no external system awareness)
-  ComponentTypeID.h         — [M10] Compile-time type ID generator (intrinsic "atomic number" per component type)
-  /components              — Atoms: pure data, no behavior, no system awareness
-    TransformComponent.h   —   position, scale, rotation
-    BoxRendererComponent.h —   width, height, color (rendering data only, no draw calls after M10.2)
-    RigidBodyComponent.h   —   velocity (movement data only, no position update after M10.4)
-    BoxColliderComponent.h —   width, height (collision shape only, no rect-building after M10.5)
-  /systems                 — Laws: external systems that act on atoms through public characteristics
-    RenderSystem.h         —   [M10.1] Reads BoxRenderer + Transform, draws to screen
-    MovementSystem.h       —   [M10.3] Reads RigidBody + Transform, applies velocity to position
-  PropertyDescriptor.h     — [M9] Property metadata types and PROPERTY() macro
-  Reflection.cpp / .h      — [M9] External reflection registry (observes components without them knowing — properties + display names)
-  ComponentRegistry.h      — [M12] Type registry for serialization
-  ProjectFile.h            — [M12] .linkproject format
+  /app                     — Layer 4: Application shell (entry point, editor)
+    Application.cpp / .h   —   Game loop, SDL init, system orchestration
+    Editor.cpp / .h        —   [M7] Dear ImGui editor UI
+  /ecs                     — Layer 2: Entity-Component model
+    Component.h            —   [M8] Component base class (pure atom)
+    ComponentTypeID.h      —   [M10] Compile-time type ID generator
+    GameObject.h           —   Molecule: bag of component atoms with O(1) type-indexed lookup
+    Scene.h                —   Scene base class with Template Method
+    SceneManager.cpp / .h  —   Scene lifecycle and swapping
+    /components            —   Layer 3: Atoms (pure data, no behavior)
+      TransformComponent.h —     position, scale, rotation
+      BoxRendererComponent.h —   width, height, color
+      RigidBodyComponent.h —     velocity
+      BoxColliderComponent.h —   width, height (collision shape)
+    /systems               —   Layer 3: Laws (external systems acting on atoms)
+      RenderSystem.h       —     [M10.1] Reads BoxRenderer + Transform, draws to screen
+      MovementSystem.h     —     [M10.3] Reads RigidBody + Transform, applies velocity
+  /platform                — Layer 2: OS/SDL boundary
+    Window.cpp / .h        —   SDL_Window ownership, creation/destruction
+    Input.cpp / .h         —   Keyboard state wrapper
+    Audio.cpp / .h         —   SDL_mixer wrapper
+  /reflection              — Layer 3: Introspection
+    Reflection.cpp / .h    —   [M9] External reflection registry
+  /rendering               — Layer 3: Draw backend
+    Renderer.cpp / .h      —   SDL_Renderer ownership, drawing primitives, TTF text
+  /shared                  — Layer 1: Foundation (depends on nothing)
+    Math.h                 —   Vector2, FRect, Color, KeyCode, AABB collision
+    Time.cpp / .h          —   Delta time calculation
+    PropertyDescriptor.h   —   [M9] Property metadata types and PROPERTY() macro
 /game
   PongScene.cpp / .h       — Pong game scene (game logic as external law over components)
 /third_party
@@ -133,6 +137,10 @@
 /assets
   font.ttf, bounce.wav, score.wav
 main.cpp
+
+Directory sort order (alphabetical = dependency order, top-down):
+  app/ → ecs/ → platform/ → reflection/ → rendering/ → shared/
+  Entry point first, foundation last.
 ```
 
 ---

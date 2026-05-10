@@ -1,8 +1,8 @@
 #pragma once
-#include "../engine/Scene.h"
-#include "../engine/components/TransformComponent.h"
-#include "../engine/components/RigidBodyComponent.h"
-#include "../engine/components/BoxColliderComponent.h"
+#include "../engine/ecs/Scene.h"
+#include "../engine/ecs/components/TransformComponent.h"
+#include "../engine/ecs/components/RigidBodyComponent.h"
+#include "../engine/ecs/components/BoxColliderComponent.h"
 
 class PongScene : public Scene {
 public:

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../Component.h"
-#include "../Math.h"
+#include "../../shared/Math.h"
 
 class BoxRendererComponent : public Component {
 public:

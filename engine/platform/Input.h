@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Math.h"
+#include "../shared/Math.h"
 
 class Input {
 public:

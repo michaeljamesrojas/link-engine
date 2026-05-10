@@ -1,12 +1,12 @@
 #include "Application.h"
-#include "Window.h"
-#include "Renderer.h"
-#include "Time.h"
-#include "Input.h"
-#include "Audio.h"
+#include "../platform/Window.h"
+#include "../rendering/Renderer.h"
+#include "../shared/Time.h"
+#include "../platform/Input.h"
+#include "../platform/Audio.h"
 #include "Editor.h"
-#include "Reflection.h"
-#include "SceneManager.h"
+#include "../reflection/Reflection.h"
+#include "../ecs/SceneManager.h"
 #include <iostream>
 #include <SDL.h>
 

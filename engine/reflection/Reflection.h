@@ -4,8 +4,8 @@
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
-#include "PropertyDescriptor.h"
-#include "Component.h"
+#include "../shared/PropertyDescriptor.h"
+#include "../ecs/Component.h"
 
 class GameObject;
 

@@ -1,10 +1,10 @@
 #include "Editor.h"
-#include "Window.h"
-#include "Renderer.h"
-#include "SceneManager.h"
-#include "GameObject.h"
-#include "Reflection.h"
-#include "Math.h"
+#include "../platform/Window.h"
+#include "../rendering/Renderer.h"
+#include "../ecs/SceneManager.h"
+#include "../ecs/GameObject.h"
+#include "../reflection/Reflection.h"
+#include "../shared/Math.h"
 #include <imgui.h>
 #include <imgui_impl_sdl2.h>
 #include <imgui_impl_sdlrenderer2.h>

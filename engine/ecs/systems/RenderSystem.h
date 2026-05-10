@@ -3,7 +3,7 @@
 #include <vector>
 #include <memory>
 #include "../GameObject.h"
-#include "../Renderer.h"
+#include "../../rendering/Renderer.h"
 #include "../components/TransformComponent.h"
 #include "../components/BoxRendererComponent.h"
 

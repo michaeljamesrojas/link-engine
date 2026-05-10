@@ -1,5 +1,5 @@
 #include "Renderer.h"
-#include "Window.h"
+#include "../platform/Window.h"
 #include <iostream>
 
 SDL_Renderer* Renderer::s_Renderer = nullptr;

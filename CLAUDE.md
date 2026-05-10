@@ -62,6 +62,8 @@ The universe works because its parts don't know about each other. A quark just *
 - **Characteristics are intrinsic, not injected.** A field belongs on a class because it's an intrinsic characteristic of that atom — not because some external system needs it there. If a field only exists to serve an external system, it doesn't belong on the atom.
 - **This applies at every scale — there is no special level.** Quark → nucleon → atom → molecule → cell → organism → ecosystem. Field → class → component → module → subsystem → engine. The principle is identical at every level because no level is more "fundamental" than another. A component is composed of fields the same way an atom is composed of subatomic particles. Neither is a hard object — both are compositions under external laws. No exceptions.
 
+- **Atoms are small.** If a class has many fields or many methods, it is likely not an atom — it is a molecule masquerading as one. A true atom has only the few intrinsic characteristics that define *what it is*. Multiple fields doing different jobs, or multiple methods serving different concerns, are a signal to decompose further. The test: *"Does every field and method on this class describe a single, cohesive aspect of what this thing intrinsically is?"* If not, split it into smaller atoms composed externally.
+
 **The test:** *"If I delete system X entirely, does this atom's code change at all?"* If yes, the atom knows too much.
 
 ### 🧹 Clean Code Principle

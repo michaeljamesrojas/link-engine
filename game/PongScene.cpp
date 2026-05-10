@@ -1,10 +1,10 @@
 #include "PongScene.h"
-#include "../engine/GameObject.h"
-#include "../engine/Renderer.h"
-#include "../engine/Input.h"
-#include "../engine/Math.h"
-#include "../engine/Audio.h"
-#include "../engine/components/BoxRendererComponent.h"
+#include "../engine/ecs/GameObject.h"
+#include "../engine/rendering/Renderer.h"
+#include "../engine/platform/Input.h"
+#include "../engine/shared/Math.h"
+#include "../engine/platform/Audio.h"
+#include "../engine/ecs/components/BoxRendererComponent.h"
 #include <string>
 
 PongScene::PongScene() {

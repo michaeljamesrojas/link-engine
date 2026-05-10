@@ -1,9 +1,9 @@
 #include "Reflection.h"
-#include "GameObject.h"
-#include "components/TransformComponent.h"
-#include "components/BoxRendererComponent.h"
-#include "components/RigidBodyComponent.h"
-#include "components/BoxColliderComponent.h"
+#include "../ecs/GameObject.h"
+#include "../ecs/components/TransformComponent.h"
+#include "../ecs/components/BoxRendererComponent.h"
+#include "../ecs/components/RigidBodyComponent.h"
+#include "../ecs/components/BoxColliderComponent.h"
 
 // Static storage
 std::unordered_map<std::type_index, Reflection::PropertyFactory> Reflection::s_Factories;

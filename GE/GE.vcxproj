@@ -147,15 +147,15 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\engine\Application.cpp" />
-    <ClCompile Include="..\engine\Audio.cpp" />
-    <ClCompile Include="..\engine\Editor.cpp" />
-    <ClCompile Include="..\engine\Input.cpp" />
-    <ClCompile Include="..\engine\Reflection.cpp" />
-    <ClCompile Include="..\engine\Renderer.cpp" />
-    <ClCompile Include="..\engine\SceneManager.cpp" />
-    <ClCompile Include="..\engine\Time.cpp" />
-    <ClCompile Include="..\engine\Window.cpp" />
+    <ClCompile Include="..\engine\app\Application.cpp" />
+    <ClCompile Include="..\engine\platform\Audio.cpp" />
+    <ClCompile Include="..\engine\app\Editor.cpp" />
+    <ClCompile Include="..\engine\platform\Input.cpp" />
+    <ClCompile Include="..\engine\reflection\Reflection.cpp" />
+    <ClCompile Include="..\engine\rendering\Renderer.cpp" />
+    <ClCompile Include="..\engine\ecs\SceneManager.cpp" />
+    <ClCompile Include="..\engine\shared\Time.cpp" />
+    <ClCompile Include="..\engine\platform\Window.cpp" />
     <ClCompile Include="..\game\PongScene.cpp" />
     <ClCompile Include="..\main.cpp" />
     <!-- Dear ImGui core -->
@@ -169,26 +169,27 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClCompile Include="..\third_party\imgui\backends\imgui_impl_sdlrenderer2.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\engine\Application.h" />
-    <ClInclude Include="..\engine\Audio.h" />
-    <ClInclude Include="..\engine\Component.h" />
-    <ClInclude Include="..\engine\ComponentTypeID.h" />
-    <ClInclude Include="..\engine\components\BoxRendererComponent.h" />
-    <ClInclude Include="..\engine\components\RigidBodyComponent.h" />
-    <ClInclude Include="..\engine\components\BoxColliderComponent.h" />
-    <ClInclude Include="..\engine\components\TransformComponent.h" />
-    <ClInclude Include="..\engine\Editor.h" />
-    <ClInclude Include="..\engine\GameObject.h" />
-    <ClInclude Include="..\engine\Input.h" />
-    <ClInclude Include="..\engine\Math.h" />
-    <ClInclude Include="..\engine\PropertyDescriptor.h" />
-    <ClInclude Include="..\engine\Reflection.h" />
-    <ClInclude Include="..\engine\Renderer.h" />
-    <ClInclude Include="..\engine\Scene.h" />
-    <ClInclude Include="..\engine\systems\RenderSystem.h" />
-    <ClInclude Include="..\engine\SceneManager.h" />
-    <ClInclude Include="..\engine\Time.h" />
-    <ClInclude Include="..\engine\Window.h" />
+    <ClInclude Include="..\engine\app\Application.h" />
+    <ClInclude Include="..\engine\platform\Audio.h" />
+    <ClInclude Include="..\engine\ecs\Component.h" />
+    <ClInclude Include="..\engine\ecs\ComponentTypeID.h" />
+    <ClInclude Include="..\engine\ecs\components\BoxRendererComponent.h" />
+    <ClInclude Include="..\engine\ecs\components\RigidBodyComponent.h" />
+    <ClInclude Include="..\engine\ecs\components\BoxColliderComponent.h" />
+    <ClInclude Include="..\engine\ecs\components\TransformComponent.h" />
+    <ClInclude Include="..\engine\app\Editor.h" />
+    <ClInclude Include="..\engine\ecs\GameObject.h" />
+    <ClInclude Include="..\engine\platform\Input.h" />
+    <ClInclude Include="..\engine\shared\Math.h" />
+    <ClInclude Include="..\engine\shared\PropertyDescriptor.h" />
+    <ClInclude Include="..\engine\reflection\Reflection.h" />
+    <ClInclude Include="..\engine\rendering\Renderer.h" />
+    <ClInclude Include="..\engine\ecs\Scene.h" />
+    <ClInclude Include="..\engine\ecs\systems\RenderSystem.h" />
+    <ClInclude Include="..\engine\ecs\systems\MovementSystem.h" />
+    <ClInclude Include="..\engine\ecs\SceneManager.h" />
+    <ClInclude Include="..\engine\shared\Time.h" />
+    <ClInclude Include="..\engine\platform\Window.h" />
     <ClInclude Include="..\game\PongScene.h" />
     <!-- Dear ImGui headers -->
     <ClInclude Include="..\third_party\imgui\imgui.h" />
