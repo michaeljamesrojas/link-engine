@@ -75,7 +75,7 @@ The Universal Principle says every unit is an atom. This applies not just to cla
 **Non-negotiable rules:**
 
 - **Functions do one thing.** The test: *"Can I extract another function from this with a name that is not merely a restatement of its implementation?"* If yes, extract it. Each logical block of code — each "paragraph" of thought — should be its own method with a name that states its intent.
-- **Functions are small.** Target **4–20 lines**. If a function exceeds 20 lines, look for extraction opportunities. If it exceeds 40 lines, it almost certainly violates "do one thing."
+- **Functions are as small as possible.** Target **1–10 lines**. The ideal function is 3–5 lines of meaningful work. If a function exceeds 10 lines, extract aggressively. If it exceeds 20 lines, it almost certainly violates "do one thing." A function with fewer lines is *always* preferred over a longer one, as long as the extracted pieces have meaningful names.
 - **One level of abstraction per function.** Never mix high-level orchestration (`DrawHierarchyPanel()`) with low-level details (`ImGui::TreeNodeEx(...)`) in the same function. High-level functions call mid-level functions, which call low-level functions. Each reads like prose at its own level.
 - **The Step-Down Rule.** Functions are ordered caller-above-callee within a file. The file reads top-down: the public/high-level entry point at the top, the lowest-level helpers at the bottom. Like a newspaper — headline first, details deeper.
 - **Names reveal intent.** Function names are **verb phrases** that say *what* the function does, not *how*: `DrawInspectorPanel()` not `DoStuff()`. Variable names answer why they exist: `elapsedTimeInDays` not `d`. If a name needs a comment to explain it, the name is wrong.

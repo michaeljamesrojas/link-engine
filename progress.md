@@ -254,3 +254,5 @@
 - Action: Created `ARCHITECTURE.md` — system diagram, module dependency graph, platform boundary table, file classification (atom/law/infrastructure), key design decisions, and data flow for one frame.
 - Verified: Step 11.5 confirmed working. "Add Component" button shows popup with all registered types, grays out already-present ones, successfully adds components.
 - Milestone 11 (Editor Object Creation & Inspection) is now complete.
+- Decision: Updated Clean Code target from 4–20 lines to **1–10 lines** per function. Ideal is 3–5 lines. Extract aggressively — a function with fewer lines is always preferred.
+- Action: Step 11.5.2 — Audited `engine/Application.cpp`. Extracted 5 private methods from constructor/destructor/Run: `InitializeSystems()`, `ShutdownSystems()`, `PollEvents()`, `UpdateSystems()`, `RenderFrame()`. Constructor is now 2 lines, `Run()` is 5 lines, every method does one thing. Removed the "what" comment. Updated `Application.h` with new private method declarations.

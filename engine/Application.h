@@ -7,9 +7,13 @@ public:
 
     void Run();
 
-
-
 private:
+    bool InitializeSystems();
+    void ShutdownSystems();
+    void PollEvents();
+    void UpdateSystems();
+    void RenderFrame();
+
     bool m_Running;
     const char* m_Title;
     int m_Width;

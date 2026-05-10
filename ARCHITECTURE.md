@@ -8,7 +8,7 @@
 
 `main.cpp` creates an `Application` and calls `Run()`. That's it — main is just the entry point.
 
-The `Application` constructor boots every engine system in order. Order matters because some depend on earlier ones:
+The `Application` constructor calls `InitializeSystems()`, which boots every engine system in dependency order:
 
 1. **SDL_Init** — initializes the SDL library (video + audio subsystems).
 2. **Window::Init** — creates the SDL_Window (the OS window you see on screen).
@@ -19,34 +19,30 @@ The `Application` constructor boots every engine system in order. Order matters 
 7. **Editor::Init** — creates the ImGui context, enables docking, and hooks ImGui into the SDL window and renderer.
 8. **Reflection::Init** — registers every component type's properties, display names, and factories into the reflection registry. This is the only place that knows about all component types — it's the "dictionary" the editor reads from.
 
-After all that, `Application` loads the game scene. `main.cpp` calls `SceneManager::LoadScene<PongScene>()` to make Pong the active scene.
+If any system fails to initialize, `InitializeSystems()` returns false and the application won't run.
+
+After construction, `main.cpp` calls `SceneManager::LoadScene<PongScene>()` to make Pong the active scene.
 
 ---
 
 ## What happens during one frame?
 
-`Application::Run()` is a while-loop. Each iteration is one frame:
+`Application::Run()` is a while-loop. Each iteration is one frame. The loop body calls three methods — `PollEvents()`, `UpdateSystems()`, `RenderFrame()` — each handling one phase:
 
-**1. Poll events.** SDL collects OS events (keyboard, mouse, window close). Application loops through them and does two things with each event:
+**1. PollEvents().** SDL collects OS events (keyboard, mouse, window close). This method loops through them and does two things with each event:
 - Passes it to `Editor::ProcessEvent()` so ImGui can track mouse clicks and keyboard input for its UI.
 - Checks if it's `SDL_QUIT` (user clicked the X button) to stop the loop.
 
-**2. Refresh input and time.** `Input::Update()` snapshots the current keyboard state. `Time::Update()` calculates how many seconds passed since last frame (delta time).
-
-**3. Update game logic (only in Play mode).** If the editor's Play button has been pressed, `SceneManager::Update(deltaTime)` runs. This calls the active scene's `Update()` method, which does three things in order:
+**2. UpdateSystems().** `Input::Update()` snapshots the current keyboard state. `Time::Update()` calculates how many seconds passed since last frame (delta time). If the editor is in Play mode, `SceneManager::Update(deltaTime)` runs. This calls the active scene's `Update()` method, which does three things in order:
 - Removes any GameObjects that were marked dead (`.Destroy()` was called last frame).
 - Runs `MovementSystem::Update()` — the system that finds every GameObject with a RigidBody + Transform and applies `position += velocity * deltaTime`. This is why the ball moves.
 - Calls the scene's `OnUpdate()` — this is where PongScene handles paddle input, wall bounces, paddle collisions, and scoring.
 
-**4. Clear the screen.** `Renderer::Clear()` fills the window with black.
-
-**5. Render the game.** `SceneManager::Render()` calls the active scene's `Render()`, which does:
-- `RenderSystem::Render()` — finds every GameObject with a BoxRenderer + Transform and draws a colored rectangle at that position. This draws the paddles and ball.
-- `OnRender()` — PongScene uses this to draw the score text on top.
-
-**6. Render the editor.** `Editor::BeginFrame()` draws all ImGui panels (Hierarchy, Inspector, Viewport). `Editor::EndFrame()` tells ImGui to finalize and draw its UI over everything.
-
-**7. Present.** `Renderer::Present()` flips the backbuffer to the screen. You see the frame.
+**3. RenderFrame().** Handles the entire draw phase in order:
+- `Renderer::Clear()` fills the window with black.
+- `SceneManager::Render()` calls the active scene's `Render()`, which runs `RenderSystem::Render()` (draws all BoxRenderer + Transform objects) and then `OnRender()` (PongScene draws score text here).
+- `Editor::BeginFrame()` / `EndFrame()` draws all ImGui panels (Hierarchy, Inspector, Viewport) over the game.
+- `Renderer::Present()` flips the backbuffer to the screen. You see the frame.
 
 ---
 

@@ -414,8 +414,8 @@ main.cpp
 
 > **Why now:** Before diving into serialization (M12), ensure the entire codebase follows Clean Code principles and is easy to understand at a glance. This is also the right time to document the architecture — the system is stable and complete enough to map, but small enough to fit in one clear diagram.
 
-* [ ] Step 11.5.1: Create `ARCHITECTURE.md` — system overview, module dependency graph (text-based), data flow, atom/law classification of every file.
-* [ ] Step 11.5.2: Audit `engine/Application.cpp` — extract any functions > 20 lines, ensure one level of abstraction per function.
+* [x] Step 11.5.1: Create `ARCHITECTURE.md` — system overview, module dependency graph (text-based), data flow, atom/law classification of every file.
+* [x] Step 11.5.2: Audit `engine/Application.cpp` — extracted `InitializeSystems()`, `ShutdownSystems()`, `PollEvents()`, `UpdateSystems()`, `RenderFrame()`. All functions 2–8 lines.
 * [ ] Step 11.5.3: Audit `engine/Scene.h` — verify template method pattern is clean, functions are small and named well.
 * [ ] Step 11.5.4: Audit `game/PongScene.cpp` — extract collision logic, input handling, and serve logic into focused helper methods.
 * [ ] Step 11.5.5: Audit all remaining engine files (`Renderer`, `Input`, `Time`, `Audio`, `Window`, `SceneManager`) — verify each is clean and small.
