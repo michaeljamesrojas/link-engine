@@ -32,6 +32,7 @@ private:
     static void DrawHierarchyObjectList(Scene* scene);
     static void DrawInspectorPanel();
     static void DrawComponentInspector(GameObject* object);
+    static void DrawAddComponentButton(GameObject* object);
     static void DrawPropertyWidget(PropertyDescriptor& prop);
     static void DrawViewportPanel();
     static std::string GenerateUniqueName(Scene* scene);

@@ -1,0 +1,155 @@
+# Link Engine — How It All Works
+
+> This document walks through the engine by answering "what happens when...?" for each major scenario. Read it top-to-bottom to understand the full system, or jump to a specific scenario when you need a refresher.
+
+---
+
+## What happens when the application starts?
+
+`main.cpp` creates an `Application` and calls `Run()`. That's it — main is just the entry point.
+
+The `Application` constructor boots every engine system in order. Order matters because some depend on earlier ones:
+
+1. **SDL_Init** — initializes the SDL library (video + audio subsystems).
+2. **Window::Init** — creates the SDL_Window (the OS window you see on screen).
+3. **Renderer::Init** — creates the SDL_Renderer attached to that window (the thing that actually draws pixels).
+4. **Time::Init** — records the initial tick count so delta time starts at zero.
+5. **Input::Init** — grabs a pointer to SDL's keyboard state array.
+6. **Audio::Initialize** — opens the audio device via SDL_mixer.
+7. **Editor::Init** — creates the ImGui context, enables docking, and hooks ImGui into the SDL window and renderer.
+8. **Reflection::Init** — registers every component type's properties, display names, and factories into the reflection registry. This is the only place that knows about all component types — it's the "dictionary" the editor reads from.
+
+After all that, `Application` loads the game scene. `main.cpp` calls `SceneManager::LoadScene<PongScene>()` to make Pong the active scene.
+
+---
+
+## What happens during one frame?
+
+`Application::Run()` is a while-loop. Each iteration is one frame:
+
+**1. Poll events.** SDL collects OS events (keyboard, mouse, window close). Application loops through them and does two things with each event:
+- Passes it to `Editor::ProcessEvent()` so ImGui can track mouse clicks and keyboard input for its UI.
+- Checks if it's `SDL_QUIT` (user clicked the X button) to stop the loop.
+
+**2. Refresh input and time.** `Input::Update()` snapshots the current keyboard state. `Time::Update()` calculates how many seconds passed since last frame (delta time).
+
+**3. Update game logic (only in Play mode).** If the editor's Play button has been pressed, `SceneManager::Update(deltaTime)` runs. This calls the active scene's `Update()` method, which does three things in order:
+- Removes any GameObjects that were marked dead (`.Destroy()` was called last frame).
+- Runs `MovementSystem::Update()` — the system that finds every GameObject with a RigidBody + Transform and applies `position += velocity * deltaTime`. This is why the ball moves.
+- Calls the scene's `OnUpdate()` — this is where PongScene handles paddle input, wall bounces, paddle collisions, and scoring.
+
+**4. Clear the screen.** `Renderer::Clear()` fills the window with black.
+
+**5. Render the game.** `SceneManager::Render()` calls the active scene's `Render()`, which does:
+- `RenderSystem::Render()` — finds every GameObject with a BoxRenderer + Transform and draws a colored rectangle at that position. This draws the paddles and ball.
+- `OnRender()` — PongScene uses this to draw the score text on top.
+
+**6. Render the editor.** `Editor::BeginFrame()` draws all ImGui panels (Hierarchy, Inspector, Viewport). `Editor::EndFrame()` tells ImGui to finalize and draw its UI over everything.
+
+**7. Present.** `Renderer::Present()` flips the backbuffer to the screen. You see the frame.
+
+---
+
+## What happens when you click Play / Stop?
+
+The editor has a `Play` / `Stop` button in the menu bar. Clicking it toggles `Editor::s_Mode` between `Edit` and `Play`.
+
+In `Application::Run()`, the game update is guarded by `if (Editor::IsPlaying())`. So:
+- **Edit mode:** The scene renders (you see paddles and ball) but nothing moves. Input doesn't affect the game. You can click objects and edit properties.
+- **Play mode:** `SceneManager::Update()` runs every frame. The ball moves, paddles respond to keyboard input, collisions happen.
+
+Rendering always happens regardless of mode — you always see the scene.
+
+---
+
+## What happens when a GameObject is created in the editor?
+
+You click the "+" button in the Hierarchy panel. Here's the chain:
+
+1. `DrawHierarchyToolbar()` detects the button click.
+2. It creates a `std::make_unique<GameObject>()`. The GameObject constructor automatically adds a `TransformComponent` (every object has a position).
+3. It generates a unique name ("GameObject (1)", "GameObject (2)", etc.) so there are no duplicates.
+4. It auto-selects the new object (so the Inspector immediately shows its properties).
+5. It calls `scene->AddGameObject(std::move(obj))` — the scene takes ownership.
+
+The new object is now in the scene's list. Next frame, `RenderSystem` will try to draw it — but since it has no `BoxRendererComponent`, nothing renders. It exists but is invisible until you add a renderer.
+
+---
+
+## What happens when you add a component?
+
+You click "Add Component" in the Inspector. A popup lists all registered component types (Box Renderer, Rigid Body, Box Collider). You click one.
+
+1. `DrawAddComponentButton()` gets the list from `Reflection::GetComponentFactories()`. Each factory is a struct with a name, a create function, and an exists-check function.
+2. When you click a factory's name, it calls `factory.create(object)`.
+3. That lambda calls `object->AddComponent<BoxRendererComponent>()` (or whichever type).
+4. Inside `AddComponent<T>()`: a new component is heap-allocated, its owner is set to this GameObject, `Init()` is called, and it's stored in two places:
+   - The ownership vector (`m_Components`) — keeps it alive.
+   - The type-indexed array (`m_ByType[typeID]`) — enables O(1) lookup later.
+5. The component now exists on the object. Next frame, if it's a BoxRenderer, the RenderSystem will find it and draw a rectangle.
+
+Components that already exist are shown grayed out — the architecture only supports one of each type per GameObject (single slot per type ID).
+
+---
+
+## What happens when you edit a property in the Inspector?
+
+You drag a slider to change a paddle's X position. Here's how that works:
+
+1. `DrawComponentInspector()` iterates the selected object's components.
+2. For each component, it calls `Reflection::GetProperties(comp)`. This returns a list of `PropertyDescriptor` structs — each one has a name, a type (Float, Int, Vector2, Color), and a `void*` pointer directly to the data inside the component.
+3. `DrawPropertyWidget()` renders the appropriate ImGui widget (DragFloat for floats, ColorEdit4 for colors, etc.).
+4. When you drag the slider, ImGui writes the new value through that `void*` pointer — **directly into the component's memory**. There's no setter, no event, no notification. The data just changes.
+5. Next frame, when `RenderSystem::Render()` reads that component's position to draw it, it reads the new value. The paddle appears at the new position.
+
+This is why editing is "live" — there's no apply button. The pointer goes straight into the data, and systems read that data every frame.
+
+---
+
+## What happens when the ball hits a paddle?
+
+This is game logic in `PongScene::OnUpdate()`:
+
+1. The scene builds collision rectangles from each object's Transform position + BoxCollider dimensions. It reads the atoms' intrinsic data to construct the rects — the components themselves don't know they're being collided.
+2. It calls `Math::CheckCollision(ballRect, paddleRect)` — a simple AABB overlap test.
+3. If they overlap: snap the ball's position to the paddle's edge (prevents tunneling), reverse the ball's X velocity (bounce), and play the "bounce" sound.
+
+The ball doesn't know about paddles. The paddles don't know about the ball. PongScene is the "law of physics" that reads their positions and velocities and decides what happens.
+
+---
+
+## What happens when a scene is loaded?
+
+`SceneManager::LoadScene<PongScene>()`:
+
+1. If there's a current scene, calls `OnExit()` on it and destroys it.
+2. Creates a new `PongScene` instance.
+3. Calls `OnEnter()` on it — this is where Pong creates its GameObjects (two paddles + ball), loads the font and audio, and stashes pointers to the components it needs for game logic.
+4. The scene is now active. Next frame, the game loop processes it.
+
+---
+
+## How does the Reflection system work without components knowing?
+
+This is the key architectural trick. Components are "atoms" — they just hold data. They don't include `Reflection.h`, don't implement any reflection interface, don't even know reflection exists.
+
+`Reflection::Init()` (in `Reflection.cpp`) is the one file that includes all component headers. For each component type, it registers:
+- **Properties:** A lambda that takes a `Component*`, casts it to the concrete type, and builds a list of `PropertyDescriptor` structs pointing at its fields.
+- **Display name:** "Transform", "Box Renderer", etc.
+- **Factory:** A lambda that can create an instance and add it to a GameObject.
+
+When the editor needs to inspect a component, it calls `Reflection::GetProperties(comp)`. The reflection system uses `typeid(*comp)` to find the right lambda, calls it, and returns the property list. The component was never modified — reflection just reads its public fields from outside.
+
+**The test:** If you delete `Reflection.cpp` entirely, no component's code changes. They compile fine without it.
+
+---
+
+## What's the difference between a System and a Scene's OnUpdate?
+
+Both are "external laws" that act on components. The difference is scope:
+
+- **Systems** (RenderSystem, MovementSystem) are generic — they operate on ALL GameObjects in ANY scene. MovementSystem applies velocity to position for every RigidBody, regardless of whether it's Pong or Breakout or anything else. They're engine-level laws.
+
+- **OnUpdate** in a scene is game-specific law. PongScene's OnUpdate handles paddle input, collision response, and scoring — logic that only makes sense for Pong. A different game would have completely different OnUpdate logic but the same Systems.
+
+Think of it as: Systems are physics (gravity applies everywhere), OnUpdate is the rules of a specific sport.

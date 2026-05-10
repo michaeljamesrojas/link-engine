@@ -8,6 +8,11 @@ public:
     int width;
     int height;
 
+    BoxColliderComponent()
+        : width(0)
+        , height(0)
+    {}
+
     BoxColliderComponent(int w, int h)
         : width(w)
         , height(h)

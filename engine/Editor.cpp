@@ -204,6 +204,8 @@ void Editor::DrawInspectorPanel() {
         ImGui::Text("%s", s_SelectedObject->name.c_str());
         ImGui::Separator();
         DrawComponentInspector(s_SelectedObject);
+        ImGui::Spacing();
+        DrawAddComponentButton(s_SelectedObject);
     } else {
         ImGui::TextDisabled("(select an object)");
     }
@@ -225,6 +227,37 @@ void Editor::DrawComponentInspector(GameObject* object) {
             }
         }
         ImGui::PopID();
+    }
+}
+
+void Editor::DrawAddComponentButton(GameObject* object) {
+    float buttonWidth = ImGui::GetContentRegionAvail().x;
+    if (ImGui::Button("Add Component", ImVec2(buttonWidth, 0))) {
+        ImGui::OpenPopup("AddComponentPopup");
+    }
+
+    if (ImGui::BeginPopup("AddComponentPopup")) {
+        const auto& factories = Reflection::GetComponentFactories();
+        for (const auto& factory : factories) {
+            bool alreadyExists = factory.exists(object);
+            if (alreadyExists) {
+                ImGui::BeginDisabled();
+            }
+
+            if (ImGui::MenuItem(factory.name.c_str())) {
+                factory.create(object);
+            }
+
+            if (alreadyExists) {
+                ImGui::EndDisabled();
+            }
+        }
+
+        if (factories.empty()) {
+            ImGui::TextDisabled("(no component types registered)");
+        }
+
+        ImGui::EndPopup();
     }
 }
 

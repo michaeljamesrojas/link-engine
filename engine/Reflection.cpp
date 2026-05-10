@@ -1,4 +1,5 @@
 #include "Reflection.h"
+#include "GameObject.h"
 #include "components/TransformComponent.h"
 #include "components/BoxRendererComponent.h"
 #include "components/RigidBodyComponent.h"
@@ -7,6 +8,7 @@
 // Static storage
 std::unordered_map<std::type_index, Reflection::PropertyFactory> Reflection::s_Factories;
 std::unordered_map<std::type_index, std::string> Reflection::s_Names;
+std::vector<ComponentFactory> Reflection::s_ComponentFactories;
 
 // All reflection bindings live here — external to the components.
 // Components are atoms; they don't know this file exists.
@@ -45,5 +47,25 @@ void Reflection::Init()
         PROPERTY(props, Int, bc->width);
         PROPERTY(props, Int, bc->height);
         return props;
+    });
+
+    // Component factories — used by the editor's "Add Component" dropdown.
+    // TransformComponent is excluded (auto-added to every GameObject).
+    s_ComponentFactories.push_back({
+        "Box Renderer",
+        [](GameObject* obj) { obj->AddComponent<BoxRendererComponent>(); },
+        [](const GameObject* obj) { return obj->GetComponent<BoxRendererComponent>() != nullptr; }
+    });
+
+    s_ComponentFactories.push_back({
+        "Rigid Body",
+        [](GameObject* obj) { obj->AddComponent<RigidBodyComponent>(); },
+        [](const GameObject* obj) { return obj->GetComponent<RigidBodyComponent>() != nullptr; }
+    });
+
+    s_ComponentFactories.push_back({
+        "Box Collider",
+        [](GameObject* obj) { obj->AddComponent<BoxColliderComponent>(); },
+        [](const GameObject* obj) { return obj->GetComponent<BoxColliderComponent>() != nullptr; }
     });
 }

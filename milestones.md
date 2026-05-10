@@ -407,8 +407,20 @@ main.cpp
 * [x] Step 11.2: Build Inspector panel (iterate components → iterate properties → render ImGui widgets).
 * [x] Step 11.3: Verify live editing: change a paddle's color/position in Inspector, see it update in viewport.
 * [x] Step 11.4: Add "Create GameObject" button and right-click "Delete" context menu in Hierarchy panel.
-* [ ] Step 11.5: Add "Add Component" dropdown in Inspector panel.
-* [ ] Milestone Complete: Editor can create, delete, inspect, and live-edit game objects and their components.
+* [x] Step 11.5: Add "Add Component" dropdown in Inspector panel.
+* [x] Milestone Complete: Editor can create, delete, inspect, and live-edit game objects and their components.
+
+## 🔵 Milestone 11.5 — Clean Code Audit & Architecture Documentation
+
+> **Why now:** Before diving into serialization (M12), ensure the entire codebase follows Clean Code principles and is easy to understand at a glance. This is also the right time to document the architecture — the system is stable and complete enough to map, but small enough to fit in one clear diagram.
+
+* [ ] Step 11.5.1: Create `ARCHITECTURE.md` — system overview, module dependency graph (text-based), data flow, atom/law classification of every file.
+* [ ] Step 11.5.2: Audit `engine/Application.cpp` — extract any functions > 20 lines, ensure one level of abstraction per function.
+* [ ] Step 11.5.3: Audit `engine/Scene.h` — verify template method pattern is clean, functions are small and named well.
+* [ ] Step 11.5.4: Audit `game/PongScene.cpp` — extract collision logic, input handling, and serve logic into focused helper methods.
+* [ ] Step 11.5.5: Audit all remaining engine files (`Renderer`, `Input`, `Time`, `Audio`, `Window`, `SceneManager`) — verify each is clean and small.
+* [ ] Step 11.5.6: Final review pass — read the entire codebase top-to-bottom, confirm every file reads like prose.
+* [ ] Milestone Complete: Every file follows Clean Code, architecture is documented, codebase is easy to re-internalize.
 
 ## 🔵 Milestone 12 — Scene Serialization & Project System
 
@@ -465,7 +477,7 @@ One scene active  →   Scene streaming basics     → Seamless open world (chun
 ## After Editor Foundation (M13+)
 
 * [ ] **M13 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
-* [ ] **M14 — ECS Hybrid:** Migrate component storage from `vector<unique_ptr<Component>>` to contiguous typed arrays. Formalize System classes. Evaluate EnTT/Flecs integration. Keep OOP convenience API (`AddComponent`/`GetComponent`) as a wrapper.
+* [ ] **M14 — ECS Hybrid:** Migrate component storage from `vector<unique_ptr<Component>>` to contiguous typed arrays. Formalize System classes. Evaluate EnTT/Flecs integration. Keep OOP convenience API (`AddComponent`/`GetComponent`) as a wrapper. Support multiple components of the same type (storage swap from single-slot array to vector per type ID — trivial refactor, localized to `GameObject.h`).
 * [ ] **M15 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
 * [ ] **M16 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks. Evaluate PhysX/Bullet/Jolt or custom broadphase.
 * [ ] **M17 — Binary Export:** "Build" button that exports scene JSON to optimized binary for production runtime.

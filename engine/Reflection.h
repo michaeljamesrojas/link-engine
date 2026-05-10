@@ -3,8 +3,19 @@
 #include <functional>
 #include <typeindex>
 #include <unordered_map>
+#include <vector>
 #include "PropertyDescriptor.h"
 #include "Component.h"
+
+class GameObject;
+
+// Describes how to create a component type and check if it already exists on an object.
+// Used by the editor to populate the "Add Component" dropdown without knowing concrete types.
+struct ComponentFactory {
+    std::string name;
+    std::function<void(GameObject*)> create;
+    std::function<bool(const GameObject*)> exists;
+};
 
 // External reflection system — observes components without them knowing.
 // Components are atoms; this is the "universal law" that describes their properties
@@ -56,10 +67,14 @@ public:
         return s_Factories.find(std::type_index(typeid(*component))) != s_Factories.end();
     }
 
+    // Get all registered component factories (for "Add Component" UI).
+    static const std::vector<ComponentFactory>& GetComponentFactories() { return s_ComponentFactories; }
+
     // Initialize all reflection bindings. Called once at startup.
     static void Init();
 
 private:
     static std::unordered_map<std::type_index, PropertyFactory> s_Factories;
     static std::unordered_map<std::type_index, std::string> s_Names;
+    static std::vector<ComponentFactory> s_ComponentFactories;
 };

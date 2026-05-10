@@ -1,10 +1,11 @@
 # Link Engine — Project Instructions
 
-> **Always read `milestones.md` and `progress.md` at the start of every session.**
+> **Always read `milestones.md`, `progress.md`, and `ARCHITECTURE.md` at the start of every session.**
 > - `milestones.md` — active roadmap, milestones, project structure, and tech stack
 > - `progress.md` — full log of every decision, verification, and architectural choice made so far
+> - `ARCHITECTURE.md` — narrative walkthrough of how the entire system works ("what happens when...?" for each major scenario)
 >
-> **"md files"** = `CLAUDE.md`, `milestones.md`, and `progress.md`. When the user says "update md files," update whichever of these three are applicable to the change.
+> **"md files"** = `CLAUDE.md`, `milestones.md`, `progress.md`, and `ARCHITECTURE.md`. When the user says "update md files," update whichever of these four are applicable to the change.
 
 ---
 
