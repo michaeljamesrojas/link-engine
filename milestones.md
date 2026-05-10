@@ -426,10 +426,10 @@ Directory sort order (alphabetical = dependency order, top-down):
 * [x] Step 11.5.2: Audit `engine/Application.cpp` — extracted `InitializeSystems()`, `ShutdownSystems()`, `PollEvents()`, `UpdateSystems()`, `RenderFrame()`. All functions 2–8 lines.
 * [x] Step 11.5.3: Audit `engine/Scene.h` — extracted `RemoveDeadObjects()`, idiomatic `RemoveGameObject()`, `Update()` reads as prose.
 * [x] Step 11.5.3.5: Viewport render-to-texture — scene renders into `SDL_Texture`, displayed in ImGui Viewport panel via `ImGui::Image()` with aspect-ratio scaling and centering.
-* [ ] Step 11.5.4: Audit `game/PongScene.cpp` — extract collision logic, input handling, and serve logic into focused helper methods.
-* [ ] Step 11.5.5: Audit all remaining engine files (`Renderer`, `Input`, `Time`, `Audio`, `Window`, `SceneManager`) — verify each is clean and small.
-* [ ] Step 11.5.6: Final review pass — read the entire codebase top-to-bottom, confirm every file reads like prose.
-* [ ] Milestone Complete: Every file follows Clean Code, architecture is documented, codebase is easy to re-internalize.
+* [x] ~~Step 11.5.4~~: Skipped — PongScene is temporary game code that will be replaced when games are built through the editor (M12).
+* [x] Step 11.5.5: Audit all remaining engine files — removed "what" comments from Audio, replaced `Uint8` with `uint8_t` in Renderer, extracted `InitTTF()` from `Renderer::Init()`. Input, Time, Window, SceneManager already clean.
+* [x] Step 11.5.6: Final review pass — read the entire codebase top-to-bottom, confirm every file reads like prose.
+* [x] Milestone Complete: Every file follows Clean Code, architecture is documented, codebase is easy to re-internalize.
 
 ## 🔵 Milestone 12 — Scene Serialization & Project System
 

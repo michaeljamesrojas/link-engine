@@ -14,12 +14,14 @@ bool Renderer::Init() {
         std::cout << "Renderer could not be created! SDL_Error: " << SDL_GetError() << std::endl;
         return false;
     }
+    return InitTTF();
+}
 
+bool Renderer::InitTTF() {
     if (TTF_Init() == -1) {
         std::cout << "SDL_ttf could not initialize! TTF_Error: " << TTF_GetError() << std::endl;
         return false;
     }
-
     return true;
 }
 
@@ -41,7 +43,7 @@ void Renderer::Shutdown() {
     }
 }
 
-void Renderer::SetDrawColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a) {
+void Renderer::SetDrawColor(uint8_t r, uint8_t g, uint8_t b, uint8_t a) {
     SDL_SetRenderDrawColor(s_Renderer, r, g, b, a);
 }
 
