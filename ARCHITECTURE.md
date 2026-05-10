@@ -172,6 +172,27 @@ The Serializer is itself built atomically — each function does one thing at on
 
 **The test:** If you delete `Serializer.cpp`, no component's code changes. No Scene code changes. Components and Scenes don't know they can be serialized.
 
+## How does the Project system work?
+
+A **project** is a directory with a `.linkproject` JSON file at its root. The `Project` class (`engine/app/Project.h`) is a pure data atom — it stores the project's name, directory path, and default scene path. It has no file I/O logic and no awareness of who reads or writes it.
+
+The `.linkproject` file format:
+```json
+{
+  "name": "MyGame",
+  "engineVersion": "1.0",
+  "defaultScene": "scenes/main.json"
+}
+```
+
+**Creating a project:** `Serializer::CreateProject(directory, name)` creates a `scenes/` subfolder, sets the Project state, and writes the `.linkproject` file.
+
+**Opening a project:** `Serializer::LoadProject(filePath)` reads the `.linkproject` JSON, sets the Project state (name, directory, defaultScene).
+
+**Editor integration:** File → New Project uses a folder picker + name input dialog. File → Open Project uses a native file dialog with `.linkproject` filter. When a project is open, scene Save/Open dialogs default to `<project>/scenes/`. The window title bar shows "Link Engine - ProjectName".
+
+**The test:** If you delete `Project.h`, no component, no scene, and no serializer code changes (only `Editor.cpp` and `Serializer.cpp` reference it). The Project is a pure atom observed by external laws.
+
 ---
 
 ## What's the difference between a System and a Scene's OnUpdate?

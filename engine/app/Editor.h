@@ -30,9 +30,12 @@ private:
     static void DrawFileMenu();
     static void DrawPlayStopToggle();
 
+    static void NewProject();
+    static void OpenProject();
     static void NewScene();
     static void SaveScene();
     static void OpenScene();
+    static void UpdateWindowTitle();
     static void DrawHierarchyPanel();
     static void DrawHierarchyToolbar();
     static void DrawHierarchyObjectList(Scene* scene);

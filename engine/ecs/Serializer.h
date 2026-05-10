@@ -20,4 +20,8 @@ public:
 
     static bool SaveScene(Scene* scene, const std::string& filePath);
     static bool LoadScene(Scene* scene, const std::string& filePath);
+
+    static bool CreateProject(const std::string& directory, const std::string& name);
+    static bool SaveProject();
+    static bool LoadProject(const std::string& filePath);
 };

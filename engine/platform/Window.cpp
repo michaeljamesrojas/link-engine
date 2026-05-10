@@ -18,6 +18,11 @@ bool Window::Init(const char* title, int width, int height) {
     return true;
 }
 
+void Window::SetTitle(const char* title) {
+    if (s_Window)
+        SDL_SetWindowTitle(s_Window, title);
+}
+
 void Window::Shutdown() {
     if (s_Window) {
         SDL_DestroyWindow(s_Window);

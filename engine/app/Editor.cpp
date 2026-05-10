@@ -1,4 +1,5 @@
 #include "Editor.h"
+#include "Project.h"
 #include "../platform/Window.h"
 #include "../rendering/Renderer.h"
 #include "../ecs/SceneManager.h"
@@ -10,6 +11,7 @@
 #include <imgui_impl_sdl2.h>
 #include <imgui_impl_sdlrenderer2.h>
 #include <tinyfiledialogs.h>
+#include <filesystem>
 
 EditorMode Editor::s_Mode = EditorMode::Edit;
 GameObject* Editor::s_SelectedObject = nullptr;
@@ -112,6 +114,9 @@ void Editor::DrawMenuBar() {
 void Editor::DrawFileMenu() {
     if (!ImGui::BeginMenu("File")) return;
 
+    if (ImGui::MenuItem("New Project"))  NewProject();
+    if (ImGui::MenuItem("Open Project")) OpenProject();
+    ImGui::Separator();
     if (ImGui::MenuItem("New Scene"))  NewScene();
     if (ImGui::MenuItem("Open Scene")) OpenScene();
     if (ImGui::MenuItem("Save Scene")) SaveScene();
@@ -119,6 +124,39 @@ void Editor::DrawFileMenu() {
     if (ImGui::MenuItem("Exit")) { /* TODO: application quit */ }
 
     ImGui::EndMenu();
+}
+
+void Editor::NewProject() {
+    const char* folder = tinyfd_selectFolderDialog("Select Project Folder", "");
+    if (!folder) return;
+
+    const char* name = tinyfd_inputBox("Project Name", "Enter a name for your project:", "NewProject");
+    if (!name) return;
+
+    Serializer::CreateProject(folder, name);
+    NewScene();
+    UpdateWindowTitle();
+}
+
+void Editor::OpenProject() {
+    const char* filters[] = { "*.linkproject" };
+    const char* path = tinyfd_openFileDialog(
+        "Open Project", "", 1, filters, "Link Engine Project (*.linkproject)", 0);
+
+    if (!path) return;
+
+    Serializer::LoadProject(path);
+    NewScene();
+    UpdateWindowTitle();
+}
+
+void Editor::UpdateWindowTitle() {
+    if (Project::IsOpen()) {
+        std::string title = "Link Engine - " + Project::GetName();
+        Window::SetTitle(title.c_str());
+    } else {
+        Window::SetTitle("Link Engine");
+    }
 }
 
 void Editor::NewScene() {
@@ -133,9 +171,13 @@ void Editor::SaveScene() {
     Scene* scene = SceneManager::GetActiveScene();
     if (!scene) return;
 
+    std::string defaultPath = "scene.json";
+    if (Project::IsOpen())
+        defaultPath = Project::GetScenesDirectory() + "/scene.json";
+
     const char* filters[] = { "*.json" };
     const char* path = tinyfd_saveFileDialog(
-        "Save Scene", "scene.json", 1, filters, "Scene Files (*.json)");
+        "Save Scene", defaultPath.c_str(), 1, filters, "Scene Files (*.json)");
 
     if (path)
         Serializer::SaveScene(scene, path);
@@ -145,9 +187,13 @@ void Editor::OpenScene() {
     Scene* scene = SceneManager::GetActiveScene();
     if (!scene) return;
 
+    std::string defaultPath = "";
+    if (Project::IsOpen())
+        defaultPath = Project::GetScenesDirectory() + "/";
+
     const char* filters[] = { "*.json" };
     const char* path = tinyfd_openFileDialog(
-        "Open Scene", "", 1, filters, "Scene Files (*.json)", 0);
+        "Open Scene", defaultPath.c_str(), 1, filters, "Scene Files (*.json)", 0);
 
     if (!path) return;
 

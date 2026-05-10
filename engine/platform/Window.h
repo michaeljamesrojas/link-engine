@@ -7,6 +7,7 @@ public:
     static bool Init(const char* title, int width, int height);
     static void Shutdown();
 
+    static void SetTitle(const char* title);
     static int GetWidth() { return s_Width; }
     static int GetHeight() { return s_Height; }
 

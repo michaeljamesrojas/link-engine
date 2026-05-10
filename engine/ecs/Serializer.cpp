@@ -3,10 +3,12 @@
 #include "GameObject.h"
 #include "Scene.h"
 #include "ComponentRegistry.h"
+#include "../app/Project.h"
 #include "../reflection/Reflection.h"
 #include "../shared/Math.h"
 
 #include <fstream>
+#include <filesystem>
 
 using json = nlohmann::json;
 
@@ -159,5 +161,64 @@ bool Serializer::LoadScene(Scene* scene, const std::string& filePath)
         return false;
 
     DeserializeScene(j, scene);
+    return true;
+}
+
+bool Serializer::CreateProject(const std::string& directory, const std::string& name)
+{
+    namespace fs = std::filesystem;
+
+    fs::path scenesDir = fs::path(directory) / "scenes";
+    if (!fs::exists(scenesDir))
+        fs::create_directories(scenesDir);
+
+    Project::SetName(name);
+    Project::SetDirectory(directory);
+    Project::SetDefaultScene("");
+
+    return SaveProject();
+}
+
+bool Serializer::SaveProject()
+{
+    if (!Project::IsOpen())
+        return false;
+
+    json j;
+    j["name"] = Project::GetName();
+    j["engineVersion"] = "1.0";
+    j["defaultScene"] = Project::GetDefaultScene();
+
+    std::string filePath = Project::GetDirectory() + "/" + Project::GetName() + ".linkproject";
+    std::ofstream file(filePath);
+    if (!file.is_open())
+        return false;
+
+    file << j.dump(2);
+    return true;
+}
+
+bool Serializer::LoadProject(const std::string& filePath)
+{
+    namespace fs = std::filesystem;
+
+    std::ifstream file(filePath);
+    if (!file.is_open())
+        return false;
+
+    json j = json::parse(file, nullptr, false);
+    if (j.is_discarded())
+        return false;
+
+    if (!j.contains("name"))
+        return false;
+
+    fs::path projectDir = fs::path(filePath).parent_path();
+    Project::SetDirectory(projectDir.string());
+    Project::SetName(j["name"].get<std::string>());
+
+    if (j.contains("defaultScene"))
+        Project::SetDefaultScene(j["defaultScene"].get<std::string>());
+
     return true;
 }

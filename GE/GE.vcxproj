@@ -148,6 +148,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\engine\app\Application.cpp" />
+    <ClCompile Include="..\engine\app\Project.cpp" />
     <ClCompile Include="..\engine\platform\Audio.cpp" />
     <ClCompile Include="..\engine\app\Editor.cpp" />
     <ClCompile Include="..\engine\platform\Input.cpp" />
@@ -174,6 +175,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\engine\app\Application.h" />
+    <ClInclude Include="..\engine\app\Project.h" />
     <ClInclude Include="..\engine\platform\Audio.h" />
     <ClInclude Include="..\engine\ecs\Component.h" />
     <ClInclude Include="..\engine\ecs\ComponentTypeID.h" />

@@ -101,6 +101,7 @@
   /app                     — Layer 4: Application shell (entry point, editor)
     Application.cpp / .h   —   Game loop, SDL init, system orchestration
     Editor.cpp / .h        —   [M7] Dear ImGui editor UI
+    Project.cpp / .h       —   [M12] Project state atom (name, directory, defaultScene)
   /ecs                     — Layer 2: Entity-Component model
     Component.h            —   [M8] Component base class (pure atom)
     ComponentTypeID.h      —   [M10] Compile-time type ID generator
@@ -442,7 +443,7 @@ Directory sort order (alphabetical = dependency order, top-down):
 * [x] Step 12.3: Create external `Serializer` — generic serialize/deserialize driven by Reflection properties. Components unchanged.
 * [x] Step 12.4: Add `Serializer::SaveScene()` / `LoadScene()` — scene-level serialize/deserialize + file I/O. Scene stays a pure atom (no serialization awareness).
 * [x] Step 12.5: Wire File → Save Scene / Load Scene in editor menu. Integrated `tinyfiledialogs` (cross-platform native file dialogs). New Scene clears all objects, Save/Open use native Windows file picker (`.json` filter). Added `Scene::Clear()` method.
-* [ ] Step 12.6: Create `.linkproject` file format and File → New/Open Project.
+* [x] Step 12.6: Create `.linkproject` file format and File → New/Open Project. `Project` class holds name/directory/defaultScene. `Serializer` handles create/save/load. Editor menu: New Project (folder picker + name input), Open Project (`.linkproject` filter). Title bar shows project name. Scene dialogs default to `<project>/scenes/`.
 * [ ] Step 12.7: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
 * [ ] Milestone Complete: Link Engine is a fully functional visual editor capable of creating games.
 
