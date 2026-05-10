@@ -71,11 +71,11 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\nlohmann;$(IncludePath)</IncludePath>
+    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\nlohmann;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\tinyfiledialogs;$(IncludePath)</IncludePath>
     <LibraryPath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\nlohmann;$(IncludePath)</IncludePath>
+    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\nlohmann;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\tinyfiledialogs;$(IncludePath)</IncludePath>
     <LibraryPath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -169,6 +169,8 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <!-- Dear ImGui SDL2 + SDL_Renderer backends -->
     <ClCompile Include="..\third_party\imgui\backends\imgui_impl_sdl2.cpp" />
     <ClCompile Include="..\third_party\imgui\backends\imgui_impl_sdlrenderer2.cpp" />
+    <!-- tinyfiledialogs (cross-platform native file dialogs) -->
+    <ClCompile Include="..\third_party\tinyfiledialogs\tinyfiledialogs.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\engine\app\Application.h" />
@@ -201,6 +203,8 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\third_party\imgui\imgui_internal.h" />
     <ClInclude Include="..\third_party\imgui\backends\imgui_impl_sdl2.h" />
     <ClInclude Include="..\third_party\imgui\backends\imgui_impl_sdlrenderer2.h" />
+    <!-- tinyfiledialogs -->
+    <ClInclude Include="..\third_party\tinyfiledialogs\tinyfiledialogs.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

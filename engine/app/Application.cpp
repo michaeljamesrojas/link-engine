@@ -67,6 +67,7 @@ void Application::PollEvents() {
 void Application::UpdateSystems() {
     Input::Update();
     Time::Update();
+    SceneManager::ProcessPendingSceneChange();
 
     if (Editor::IsPlaying())
         SceneManager::Update(Time::GetDeltaTime());

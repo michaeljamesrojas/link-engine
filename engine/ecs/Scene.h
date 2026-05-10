@@ -39,6 +39,10 @@ public:
             m_GameObjects.erase(it);
     }
 
+    void Clear() {
+        m_GameObjects.clear();
+    }
+
 protected:
     virtual void OnUpdate(float deltaTime) {}
     virtual void OnRender() {}

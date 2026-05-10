@@ -198,3 +198,30 @@ Key patterns from Robert Nystrom's *Game Programming Patterns* to apply **when t
 - **No Large Scopes:** If a task feels too big, break it down further.
 - **Explain the Code:** After making code changes or proposing minor steps, always explain *why* those changes are needed — what the new code does, why it is there, and why specific parameters or functions were used, so the user can fully understand the implementation.
 - **Present Alternatives:** When proposing a solution, always present multiple options/approaches with their trade-offs. Let the user choose the direction rather than committing to a single approach. Even for small steps, briefly mention alternative ways to accomplish the task.
+
+### 📋 Output Formats
+
+**When proposing the next step (before implementation):**
+- Present options in a table format with columns for key differences (e.g., name, pros, cons, platform support, type).
+- Each option gets a short description and trade-off summary below the table.
+- End with a clear **Recommendation** stating which option best satisfies both the Universal Principle and performance, and why.
+
+**When reporting completed work (after implementation):**
+Use this structure:
+```
+## Step X.Y — What was done
+
+### Code changes
+1. **`path/to/file`** — one-line description of what changed and why.
+2. **`path/to/file`** — ...
+(list every file touched, grouped logically)
+
+### MD file updates
+- **`milestones.md`** — what was marked/added/renumbered.
+- **`progress.md`** — what was logged.
+- **`ARCHITECTURE.md`** — what was added (if applicable).
+
+### What to verify
+1. Step-by-step instructions for the user to test the change.
+```
+This format gives a scannable summary of the work, makes it easy to review before committing, and clearly tells the user what to test next.

@@ -75,6 +75,7 @@
 * [ ] Focus on understanding first, scale later
 * [ ] The engine must support **2D and 3D games**, **open world action-adventure** (Crimson Desert–style), **and MMOs** (BDO-style) — the architecture must be genre-flexible, not locked to one game type or dimension
 * [ ] Currently 2D (Vector2, flat transforms, SDL2). The 2D→3D transition should be a **data type swap** (Vector2→Vector3, float rotation→Quaternion), not a structural rewrite. The component/system architecture doesn't care about dimensionality.
+* [ ] The engine must be **cross-platform** (Windows, Linux, macOS). All library choices (SDL2, ImGui, nlohmann/json, tinyfiledialogs) are already cross-platform. The main blocker is the build system (`.vcxproj` → CMake). A dedicated cross-platform milestone (M13) will formalize this.
 * [ ] Current OOP component system is a stepping stone; it will evolve toward a **hybrid ECS** (data-oriented for performance-critical paths, OOP for convenience where it doesn't matter)
 * [ ] **ECS transition must be smooth, not a rewrite.** Current code should follow patterns that map cleanly onto ECS later:
   * Components = **data containers** (minimal logic, no cross-component calls in Update)
@@ -136,6 +137,7 @@
   /SDL2_mixer-2.8.0
   /imgui                   — [M7] Dear ImGui (docking branch)
   /nlohmann                — [M12] JSON library (header-only)
+  /tinyfiledialogs         — [M12] Cross-platform native file dialogs (single .c/.h)
 /assets
   font.ttf, bounce.wav, score.wav
 main.cpp
@@ -439,7 +441,7 @@ Directory sort order (alphabetical = dependency order, top-down):
 * [x] Step 12.2: Create `ComponentRegistry` (type name → factory function map).
 * [x] Step 12.3: Create external `Serializer` — generic serialize/deserialize driven by Reflection properties. Components unchanged.
 * [x] Step 12.4: Add `Serializer::SaveScene()` / `LoadScene()` — scene-level serialize/deserialize + file I/O. Scene stays a pure atom (no serialization awareness).
-* [ ] Step 12.5: Wire File → Save Scene / Load Scene in editor menu.
+* [x] Step 12.5: Wire File → Save Scene / Load Scene in editor menu. Integrated `tinyfiledialogs` (cross-platform native file dialogs). New Scene clears all objects, Save/Open use native Windows file picker (`.json` filter). Added `Scene::Clear()` method.
 * [ ] Step 12.6: Create `.linkproject` file format and File → New/Open Project.
 * [ ] Step 12.7: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
 * [ ] Milestone Complete: Link Engine is a fully functional visual editor capable of creating games.
@@ -467,12 +469,13 @@ The target is a **genre-flexible engine** capable of both open world action-adve
 - `AddComponent<T>()` / `GetComponent<T>()` stay as the user-facing API
 - Components stay as data containers (position, velocity, color — not behavior)
 - Game logic already lives in Scene-level code that reads/writes components externally → these naturally become ECS Systems
-- When M14 arrives, we swap the storage (`vector<unique_ptr<Component>>` → contiguous typed arrays) and formalize Systems, but game code and editor code barely change
+- When M15 arrives, we swap the storage (`vector<unique_ptr<Component>>` → contiguous typed arrays) and formalize Systems, but game code and editor code barely change
 - **M10 accelerates this:** By M10's end, components are already pure data and external Systems already exist — the ECS migration becomes purely a storage optimization, not an architectural shift
 
 ```
-Current (M9)          Near-term (M13-M17)         Long-term (M18+)
+Current (M9)          Near-term (M13-M18)         Long-term (M19+)
 ─────────────         ───────────────────         ─────────────────
+VS-only build     →   CMake cross-platform      → CI on Windows + Linux + macOS
 OOP Components    →   Hybrid ECS                → Full data-oriented ECS
 2D (Vector2)      →   2D + 3D math types        → Seamless 2D/3D game support
 SDL2 Renderer     →   GPU API (DirectX/Vulkan)  → Custom render pipeline (PBR, shadows, post-FX)
@@ -487,23 +490,24 @@ One scene active  →   Scene streaming basics     → Seamless open world (chun
 
 ## After Editor Foundation (M13+)
 
-* [ ] **M13 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
-* [ ] **M14 — ECS Hybrid:** Migrate component storage from `vector<unique_ptr<Component>>` to contiguous typed arrays. Formalize System classes. Evaluate EnTT/Flecs integration. Keep OOP convenience API (`AddComponent`/`GetComponent`) as a wrapper. Support multiple components of the same type (storage swap from single-slot array to vector per type ID — trivial refactor, localized to `GameObject.h`).
-* [ ] **M15 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
-* [ ] **M16 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks. Evaluate PhysX/Bullet/Jolt or custom broadphase.
-* [ ] **M17 — Binary Export:** "Build" button that exports scene JSON to optimized binary for production runtime.
+* [ ] **M13 — Cross-Platform Build System:** Migrate from `.vcxproj` to CMake as the source of truth. Verify build on Windows (MSVC) and at least one other platform (Linux GCC/Clang or macOS). Audit code for platform-specific assumptions (paths, types). Set up CI (GitHub Actions) for multi-platform builds.
+* [ ] **M14 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
+* [ ] **M15 — ECS Hybrid:** Migrate component storage from `vector<unique_ptr<Component>>` to contiguous typed arrays. Formalize System classes. Evaluate EnTT/Flecs integration. Keep OOP convenience API (`AddComponent`/`GetComponent`) as a wrapper. Support multiple components of the same type (storage swap from single-slot array to vector per type ID — trivial refactor, localized to `GameObject.h`).
+* [ ] **M16 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
+* [ ] **M17 — Physics System:** Proper physics with collision callbacks, replacing manual AABB checks. Evaluate PhysX/Bullet/Jolt or custom broadphase.
+* [ ] **M18 — Binary Export:** "Build" button that exports scene JSON to optimized binary for production runtime.
 * [ ] Rebuild Breakout through the editor (after M12 is complete)
 * [ ] Build third game (Snake / Shooter) to stress-test the editor workflow
 
 ## Horizon (M18+) — Open World & MMO Readiness
 
-* [ ] **M18 — GPU Rendering:** Migrate from SDL2 Renderer to DirectX 11/12 or Vulkan. Shader pipeline, materials, basic lighting.
-* [ ] **M19 — Memory & Performance:** Custom allocators (pool, arena, frame). Object pools for frequently spawned entities. Data locality optimizations.
-* [ ] **M20 — Multi-threading:** Job system / task scheduler. Separate render and game threads. Thread-safe entity access patterns.
-* [ ] **M21 — World Streaming:** Chunked world loading/unloading. Spatial partitioning (grid/octree). Level-of-detail (LOD) system.
-* [ ] **M22 — Networking Foundation:** Client-server architecture. Entity replication. State synchronization. Server-authoritative model.
-* [ ] **M23 — Open World Game:** Build a small open world game to stress-test streaming, LOD, and performance at scale.
-* [ ] **M24 — MMO Prototype:** Multiplayer test with server authoritative movement, entity interpolation, and basic MMO systems.
+* [ ] **M19 — GPU Rendering:** Migrate from SDL2 Renderer to DirectX 11/12 or Vulkan. Shader pipeline, materials, basic lighting.
+* [ ] **M20 — Memory & Performance:** Custom allocators (pool, arena, frame). Object pools for frequently spawned entities. Data locality optimizations.
+* [ ] **M21 — Multi-threading:** Job system / task scheduler. Separate render and game threads. Thread-safe entity access patterns.
+* [ ] **M22 — World Streaming:** Chunked world loading/unloading. Spatial partitioning (grid/octree). Level-of-detail (LOD) system.
+* [ ] **M23 — Networking Foundation:** Client-server architecture. Entity replication. State synchronization. Server-authoritative model.
+* [ ] **M24 — Open World Game:** Build a small open world game to stress-test streaming, LOD, and performance at scale.
+* [ ] **M25 — MMO Prototype:** Multiplayer test with server authoritative movement, entity interpolation, and basic MMO systems.
 
 ---
 

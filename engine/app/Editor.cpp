@@ -3,11 +3,13 @@
 #include "../rendering/Renderer.h"
 #include "../ecs/SceneManager.h"
 #include "../ecs/GameObject.h"
+#include "../ecs/Serializer.h"
 #include "../reflection/Reflection.h"
 #include "../shared/Math.h"
 #include <imgui.h>
 #include <imgui_impl_sdl2.h>
 #include <imgui_impl_sdlrenderer2.h>
+#include <tinyfiledialogs.h>
 
 EditorMode Editor::s_Mode = EditorMode::Edit;
 GameObject* Editor::s_SelectedObject = nullptr;
@@ -100,19 +102,58 @@ void Editor::DrawDockSpace() {
 void Editor::DrawMenuBar() {
     if (!ImGui::BeginMenuBar()) return;
 
-    if (ImGui::BeginMenu("File")) {
-        if (ImGui::MenuItem("New Scene")) { /* TODO */ }
-        if (ImGui::MenuItem("Open Scene")) { /* TODO */ }
-        if (ImGui::MenuItem("Save Scene")) { /* TODO */ }
-        ImGui::Separator();
-        if (ImGui::MenuItem("Exit")) { /* TODO */ }
-        ImGui::EndMenu();
-    }
-
+    DrawFileMenu();
     ImGui::Separator();
     DrawPlayStopToggle();
 
     ImGui::EndMenuBar();
+}
+
+void Editor::DrawFileMenu() {
+    if (!ImGui::BeginMenu("File")) return;
+
+    if (ImGui::MenuItem("New Scene"))  NewScene();
+    if (ImGui::MenuItem("Open Scene")) OpenScene();
+    if (ImGui::MenuItem("Save Scene")) SaveScene();
+    ImGui::Separator();
+    if (ImGui::MenuItem("Exit")) { /* TODO: application quit */ }
+
+    ImGui::EndMenu();
+}
+
+void Editor::NewScene() {
+    Scene* scene = SceneManager::GetActiveScene();
+    if (!scene) return;
+
+    s_SelectedObject = nullptr;
+    scene->Clear();
+}
+
+void Editor::SaveScene() {
+    Scene* scene = SceneManager::GetActiveScene();
+    if (!scene) return;
+
+    const char* filters[] = { "*.json" };
+    const char* path = tinyfd_saveFileDialog(
+        "Save Scene", "scene.json", 1, filters, "Scene Files (*.json)");
+
+    if (path)
+        Serializer::SaveScene(scene, path);
+}
+
+void Editor::OpenScene() {
+    Scene* scene = SceneManager::GetActiveScene();
+    if (!scene) return;
+
+    const char* filters[] = { "*.json" };
+    const char* path = tinyfd_openFileDialog(
+        "Open Scene", "", 1, filters, "Scene Files (*.json)", 0);
+
+    if (!path) return;
+
+    s_SelectedObject = nullptr;
+    scene->Clear();
+    Serializer::LoadScene(scene, path);
 }
 
 void Editor::DrawPlayStopToggle() {

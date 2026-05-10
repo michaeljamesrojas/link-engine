@@ -166,6 +166,8 @@ The flow: iterate the object's components → for each, get its type name from `
 
 **Saving/loading a scene:** `Serializer::SaveScene(scene, filePath)` iterates the scene's GameObjects, serializes each one, and writes the resulting JSON array to a file. `Serializer::LoadScene(scene, filePath)` reads that file, creates new GameObjects, deserializes their components, and adds them to the scene. The Scene never includes `Serializer.h` — it's observed and populated from outside, same as how the Reflection system observes components.
 
+**Editor File menu:** The editor's File menu (New Scene, Save Scene, Open Scene) uses `tinyfiledialogs` to show native OS file dialogs. **New Scene** calls `Scene::Clear()` to remove all GameObjects. **Save Scene** opens a save dialog, then calls `Serializer::SaveScene()`. **Open Scene** opens an open dialog, clears the scene, then calls `Serializer::LoadScene()`. The editor clears its selection pointer before clearing/loading to avoid dangling references. `tinyfiledialogs` is cross-platform (Windows/macOS/Linux native dialogs) — no platform-specific code in the Editor.
+
 The Serializer is itself built atomically — each function does one thing at one level of abstraction: `SaveScene` calls `SerializeScene` then writes to disk. `SerializeScene` loops and calls `SerializeGameObject`. `SerializeGameObject` loops and calls `SerializeComponent`. Laws are atoms too.
 
 **The test:** If you delete `Serializer.cpp`, no component's code changes. No Scene code changes. Components and Scenes don't know they can be serialized.

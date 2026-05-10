@@ -27,7 +27,12 @@ private:
     static void BeginImGuiFrame();
     static void DrawDockSpace();
     static void DrawMenuBar();
+    static void DrawFileMenu();
     static void DrawPlayStopToggle();
+
+    static void NewScene();
+    static void SaveScene();
+    static void OpenScene();
     static void DrawHierarchyPanel();
     static void DrawHierarchyToolbar();
     static void DrawHierarchyObjectList(Scene* scene);

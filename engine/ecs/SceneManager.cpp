@@ -7,18 +7,19 @@ void SceneManager::ChangeScene(std::unique_ptr<Scene> newScene) {
     s_NextScene = std::move(newScene);
 }
 
-void SceneManager::Update(float deltaTime) {
-    if (s_NextScene) {
-        if (s_CurrentScene) {
-            s_CurrentScene->OnExit();
-        }
-        s_CurrentScene = std::move(s_NextScene);
-        s_CurrentScene->OnEnter();
-    }
+void SceneManager::ProcessPendingSceneChange() {
+    if (!s_NextScene) return;
 
-    if (s_CurrentScene) {
+    if (s_CurrentScene)
+        s_CurrentScene->OnExit();
+
+    s_CurrentScene = std::move(s_NextScene);
+    s_CurrentScene->OnEnter();
+}
+
+void SceneManager::Update(float deltaTime) {
+    if (s_CurrentScene)
         s_CurrentScene->Update(deltaTime);
-    }
 }
 
 void SceneManager::Render() {
