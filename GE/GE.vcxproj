@@ -71,11 +71,11 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;$(IncludePath)</IncludePath>
+    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\nlohmann;$(IncludePath)</IncludePath>
     <LibraryPath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;$(IncludePath)</IncludePath>
+    <IncludePath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\include;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\imgui\backends;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\nlohmann;$(IncludePath)</IncludePath>
     <LibraryPath>D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2-2.30.11\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_ttf-2.22.0\lib\x64;D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">

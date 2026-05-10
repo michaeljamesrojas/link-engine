@@ -433,7 +433,7 @@ Directory sort order (alphabetical = dependency order, top-down):
 
 ## 🔵 Milestone 12 — Scene Serialization & Project System
 
-* [ ] Step 12.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
+* [x] Step 12.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
 * [ ] Step 12.2: Create `ComponentRegistry` (type name → factory function map).
 * [ ] Step 12.3: Implement `Serialize()` / `Deserialize()` on all components.
 * [ ] Step 12.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
