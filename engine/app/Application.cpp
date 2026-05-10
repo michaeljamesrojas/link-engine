@@ -7,6 +7,7 @@
 #include "Editor.h"
 #include "../reflection/Reflection.h"
 #include "../ecs/SceneManager.h"
+#include "../ecs/ComponentRegistry.h"
 #include <iostream>
 #include <SDL.h>
 
@@ -40,6 +41,7 @@ bool Application::InitializeSystems() {
     if (!Audio::Initialize()) return false;
     if (!Editor::Init()) return false;
     Reflection::Init();
+    ComponentRegistry::Init();
     if (!Renderer::CreateSceneTarget(800, 600)) return false;
     return true;
 }

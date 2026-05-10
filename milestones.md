@@ -103,6 +103,7 @@
   /ecs                     — Layer 2: Entity-Component model
     Component.h            —   [M8] Component base class (pure atom)
     ComponentTypeID.h      —   [M10] Compile-time type ID generator
+    ComponentRegistry.cpp / .h — [M12] Type name → factory map for serialization
     GameObject.h           —   Molecule: bag of component atoms with O(1) type-indexed lookup
     Scene.h                —   Scene base class with Template Method
     SceneManager.cpp / .h  —   Scene lifecycle and swapping
@@ -434,7 +435,7 @@ Directory sort order (alphabetical = dependency order, top-down):
 ## 🔵 Milestone 12 — Scene Serialization & Project System
 
 * [x] Step 12.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
-* [ ] Step 12.2: Create `ComponentRegistry` (type name → factory function map).
+* [x] Step 12.2: Create `ComponentRegistry` (type name → factory function map).
 * [ ] Step 12.3: Implement `Serialize()` / `Deserialize()` on all components.
 * [ ] Step 12.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
 * [ ] Step 12.5: Wire File → Save Scene / Load Scene in editor menu.
