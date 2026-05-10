@@ -153,6 +153,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClCompile Include="..\engine\platform\Input.cpp" />
     <ClCompile Include="..\engine\reflection\Reflection.cpp" />
     <ClCompile Include="..\engine\ecs\ComponentRegistry.cpp" />
+    <ClCompile Include="..\engine\ecs\Serializer.cpp" />
     <ClCompile Include="..\engine\rendering\Renderer.cpp" />
     <ClCompile Include="..\engine\ecs\SceneManager.cpp" />
     <ClCompile Include="..\engine\shared\Time.cpp" />
@@ -175,6 +176,7 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\engine\ecs\Component.h" />
     <ClInclude Include="..\engine\ecs\ComponentTypeID.h" />
     <ClInclude Include="..\engine\ecs\ComponentRegistry.h" />
+    <ClInclude Include="..\engine\ecs\Serializer.h" />
     <ClInclude Include="..\engine\ecs\components\BoxRendererComponent.h" />
     <ClInclude Include="..\engine\ecs\components\RigidBodyComponent.h" />
     <ClInclude Include="..\engine\ecs\components\BoxColliderComponent.h" />

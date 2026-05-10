@@ -139,6 +139,35 @@ When the editor needs to inspect a component, it calls `Reflection::GetPropertie
 
 ---
 
+## How does serialization work?
+
+Serialization is another external law — it reads and writes component data without components knowing. The `Serializer` class (`engine/ecs/Serializer.h`) uses the same Reflection property descriptors that the editor Inspector uses.
+
+**Serializing a GameObject:** `Serializer::SerializeGameObject(obj)` produces JSON like:
+```json
+{
+  "name": "Paddle 1",
+  "components": [
+    {
+      "type": "TransformComponent",
+      "properties": { "position": {"x": 20, "y": 250}, "scale": {"x": 1, "y": 1}, "rotation": 0 }
+    },
+    {
+      "type": "BoxRendererComponent",
+      "properties": { "width": 15, "height": 100, "color": {"r": 255, "g": 255, "b": 255, "a": 255} }
+    }
+  ]
+}
+```
+
+The flow: iterate the object's components → for each, get its type name from `ComponentRegistry::GetTypeName()` and its properties from `Reflection::GetProperties()` → write each property to JSON based on its `PropertyType`.
+
+**Deserializing a GameObject:** `Serializer::DeserializeGameObject(json, obj)` reads the JSON and recreates the object. For each component entry, it reads the `"type"` string, calls `ComponentRegistry::Create(typeName, obj)` to instantiate it, then writes the property values back through the Reflection descriptors. `TransformComponent` is handled specially — since every GameObject already has one, deserialization writes into the existing instance rather than creating a duplicate.
+
+**The test:** If you delete `Serializer.cpp`, no component's code changes. Components don't know they can be serialized.
+
+---
+
 ## What's the difference between a System and a Scene's OnUpdate?
 
 Both are "external laws" that act on components. The difference is scope:

@@ -104,6 +104,7 @@
     Component.h            —   [M8] Component base class (pure atom)
     ComponentTypeID.h      —   [M10] Compile-time type ID generator
     ComponentRegistry.cpp / .h — [M12] Type name → factory map for serialization
+    Serializer.cpp / .h    —   [M12] External serialize/deserialize via Reflection properties
     GameObject.h           —   Molecule: bag of component atoms with O(1) type-indexed lookup
     Scene.h                —   Scene base class with Template Method
     SceneManager.cpp / .h  —   Scene lifecycle and swapping
@@ -436,7 +437,7 @@ Directory sort order (alphabetical = dependency order, top-down):
 
 * [x] Step 12.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
 * [x] Step 12.2: Create `ComponentRegistry` (type name → factory function map).
-* [ ] Step 12.3: Implement `Serialize()` / `Deserialize()` on all components.
+* [x] Step 12.3: Create external `Serializer` — generic serialize/deserialize driven by Reflection properties. Components unchanged.
 * [ ] Step 12.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
 * [ ] Step 12.5: Wire File → Save Scene / Load Scene in editor menu.
 * [ ] Step 12.6: Create `.linkproject` file format and File → New/Open Project.
