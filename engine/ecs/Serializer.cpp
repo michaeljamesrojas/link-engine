@@ -1,9 +1,12 @@
 #include "Serializer.h"
 #include "Component.h"
 #include "GameObject.h"
+#include "Scene.h"
 #include "ComponentRegistry.h"
 #include "../reflection/Reflection.h"
 #include "../shared/Math.h"
+
+#include <fstream>
 
 using json = nlohmann::json;
 
@@ -110,4 +113,51 @@ void Serializer::DeserializeGameObject(const json& j, GameObject* object)
         if (comp)
             DeserializeComponent(compJson, comp);
     }
+}
+
+json Serializer::SerializeScene(Scene* scene)
+{
+    json result;
+    result["gameObjects"] = json::array();
+
+    for (const auto& obj : scene->GetGameObjects())
+        result["gameObjects"].push_back(SerializeGameObject(obj.get()));
+
+    return result;
+}
+
+void Serializer::DeserializeScene(const json& j, Scene* scene)
+{
+    if (!j.contains("gameObjects"))
+        return;
+
+    for (const auto& objJson : j["gameObjects"]) {
+        auto obj = std::make_unique<GameObject>();
+        DeserializeGameObject(objJson, obj.get());
+        scene->AddGameObject(std::move(obj));
+    }
+}
+
+bool Serializer::SaveScene(Scene* scene, const std::string& filePath)
+{
+    std::ofstream file(filePath);
+    if (!file.is_open())
+        return false;
+
+    file << SerializeScene(scene).dump(2);
+    return true;
+}
+
+bool Serializer::LoadScene(Scene* scene, const std::string& filePath)
+{
+    std::ifstream file(filePath);
+    if (!file.is_open())
+        return false;
+
+    json j = json::parse(file, nullptr, false);
+    if (j.is_discarded())
+        return false;
+
+    DeserializeScene(j, scene);
+    return true;
 }

@@ -164,7 +164,11 @@ The flow: iterate the object's components → for each, get its type name from `
 
 **Deserializing a GameObject:** `Serializer::DeserializeGameObject(json, obj)` reads the JSON and recreates the object. For each component entry, it reads the `"type"` string, calls `ComponentRegistry::Create(typeName, obj)` to instantiate it, then writes the property values back through the Reflection descriptors. `TransformComponent` is handled specially — since every GameObject already has one, deserialization writes into the existing instance rather than creating a duplicate.
 
-**The test:** If you delete `Serializer.cpp`, no component's code changes. Components don't know they can be serialized.
+**Saving/loading a scene:** `Serializer::SaveScene(scene, filePath)` iterates the scene's GameObjects, serializes each one, and writes the resulting JSON array to a file. `Serializer::LoadScene(scene, filePath)` reads that file, creates new GameObjects, deserializes their components, and adds them to the scene. The Scene never includes `Serializer.h` — it's observed and populated from outside, same as how the Reflection system observes components.
+
+The Serializer is itself built atomically — each function does one thing at one level of abstraction: `SaveScene` calls `SerializeScene` then writes to disk. `SerializeScene` loops and calls `SerializeGameObject`. `SerializeGameObject` loops and calls `SerializeComponent`. Laws are atoms too.
+
+**The test:** If you delete `Serializer.cpp`, no component's code changes. No Scene code changes. Components and Scenes don't know they can be serialized.
 
 ---
 

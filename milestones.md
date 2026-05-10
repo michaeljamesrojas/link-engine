@@ -438,7 +438,7 @@ Directory sort order (alphabetical = dependency order, top-down):
 * [x] Step 12.1: Integrate `nlohmann/json` (header-only) into `third_party/`.
 * [x] Step 12.2: Create `ComponentRegistry` (type name → factory function map).
 * [x] Step 12.3: Create external `Serializer` — generic serialize/deserialize driven by Reflection properties. Components unchanged.
-* [ ] Step 12.4: Implement `Scene::SaveToFile()` and `Scene::LoadFromFile()`.
+* [x] Step 12.4: Add `Serializer::SaveScene()` / `LoadScene()` — scene-level serialize/deserialize + file I/O. Scene stays a pure atom (no serialization awareness).
 * [ ] Step 12.5: Wire File → Save Scene / Load Scene in editor menu.
 * [ ] Step 12.6: Create `.linkproject` file format and File → New/Open Project.
 * [ ] Step 12.7: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.

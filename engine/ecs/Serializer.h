@@ -1,9 +1,11 @@
 #pragma once
 
+#include <string>
 #include <json.hpp>
 
 class Component;
 class GameObject;
+class Scene;
 
 class Serializer {
 public:
@@ -12,4 +14,10 @@ public:
 
     static nlohmann::json SerializeGameObject(GameObject* object);
     static void DeserializeGameObject(const nlohmann::json& json, GameObject* object);
+
+    static nlohmann::json SerializeScene(Scene* scene);
+    static void DeserializeScene(const nlohmann::json& json, Scene* scene);
+
+    static bool SaveScene(Scene* scene, const std::string& filePath);
+    static bool LoadScene(Scene* scene, const std::string& filePath);
 };
