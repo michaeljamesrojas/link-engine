@@ -40,6 +40,7 @@ bool Application::InitializeSystems() {
     if (!Audio::Initialize()) return false;
     if (!Editor::Init()) return false;
     Reflection::Init();
+    if (!Renderer::CreateSceneTarget(800, 600)) return false;
     return true;
 }
 
@@ -70,10 +71,22 @@ void Application::UpdateSystems() {
 }
 
 void Application::RenderFrame() {
+    RenderSceneToTexture();
+    RenderEditorToScreen();
+    Renderer::Present();
+}
+
+void Application::RenderSceneToTexture() {
+    Renderer::BeginSceneTarget();
     Renderer::SetDrawColor(0, 0, 0, 255);
     Renderer::Clear();
     SceneManager::Render();
+    Renderer::EndSceneTarget();
+}
+
+void Application::RenderEditorToScreen() {
+    Renderer::SetDrawColor(30, 30, 30, 255);
+    Renderer::Clear();
     Editor::BeginFrame();
     Editor::EndFrame();
-    Renderer::Present();
 }

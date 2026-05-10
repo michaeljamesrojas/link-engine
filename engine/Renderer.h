@@ -17,10 +17,21 @@ public:
     static bool LoadFont(const char* path, int size);
     static void DrawText(const char* text, int x, int y, Color color = {255, 255, 255, 255});
 
+    // Render-to-texture for editor viewport
+    static bool CreateSceneTarget(int width, int height);
+    static void BeginSceneTarget();
+    static void EndSceneTarget();
+    static void* GetSceneTexture();
+    static int GetSceneTargetWidth() { return s_SceneWidth; }
+    static int GetSceneTargetHeight() { return s_SceneHeight; }
+
     // Raw handle for subsystems that need it (e.g., Editor/ImGui)
     static SDL_Renderer* GetSDLRenderer() { return s_Renderer; }
 
 private:
     static SDL_Renderer* s_Renderer;
     static TTF_Font* s_Font;
+    static SDL_Texture* s_SceneTarget;
+    static int s_SceneWidth;
+    static int s_SceneHeight;
 };

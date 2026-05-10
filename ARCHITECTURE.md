@@ -38,11 +38,10 @@ After construction, `main.cpp` calls `SceneManager::LoadScene<PongScene>()` to m
 - Runs `MovementSystem::Update()` — the system that finds every GameObject with a RigidBody + Transform and applies `position += velocity * deltaTime`. This is why the ball moves.
 - Calls the scene's `OnUpdate()` — this is where PongScene handles paddle input, wall bounces, paddle collisions, and scoring.
 
-**3. RenderFrame().** Handles the entire draw phase in order:
-- `Renderer::Clear()` fills the window with black.
-- `SceneManager::Render()` calls the active scene's `Render()`, which runs `RenderSystem::Render()` (draws all BoxRenderer + Transform objects) and then `OnRender()` (PongScene draws score text here).
-- `Editor::BeginFrame()` / `EndFrame()` draws all ImGui panels (Hierarchy, Inspector, Viewport) over the game.
-- `Renderer::Present()` flips the backbuffer to the screen. You see the frame.
+**3. RenderFrame().** Handles the entire draw phase in two stages:
+- `RenderSceneToTexture()` — switches the render target to an off-screen `SDL_Texture`, clears it to black, and renders the game scene into it (RenderSystem draws all BoxRenderer + Transform objects, PongScene draws score text). Then the render target is switched back to the backbuffer. The game scene now lives inside a texture.
+- `RenderEditorToScreen()` — clears the backbuffer to dark gray, then draws all ImGui panels (Hierarchy, Inspector, Viewport). The Viewport panel displays the scene texture via `ImGui::Image()`, scaled to fit with aspect ratio preserved and centered. The Viewport uses `NoScrollbar` to ensure `GetContentRegionAvail()` returns the actual visible panel size, not scrollable content size.
+- `Renderer::Present()` flips the backbuffer to the screen. You see the editor with the game scene inside the Viewport panel.
 
 ---
 

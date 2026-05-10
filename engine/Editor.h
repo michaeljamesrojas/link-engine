@@ -5,6 +5,7 @@
 class GameObject;
 class Scene;
 struct PropertyDescriptor;
+struct ImVec2;
 
 enum class EditorMode {
     Edit,
@@ -35,6 +36,9 @@ private:
     static void DrawAddComponentButton(GameObject* object);
     static void DrawPropertyWidget(PropertyDescriptor& prop);
     static void DrawViewportPanel();
+    static void DrawViewportImage();
+    static float FitScaleToRegion(const ImVec2& region, float width, float height);
+    static void CenterCursorForImage(const ImVec2& region, const ImVec2& imageSize);
     static std::string GenerateUniqueName(Scene* scene);
 
     static EditorMode s_Mode;

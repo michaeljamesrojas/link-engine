@@ -13,6 +13,8 @@ private:
     void PollEvents();
     void UpdateSystems();
     void RenderFrame();
+    void RenderSceneToTexture();
+    void RenderEditorToScreen();
 
     bool m_Running;
     const char* m_Title;

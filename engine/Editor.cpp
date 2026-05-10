@@ -312,7 +312,40 @@ std::string Editor::GenerateUniqueName(Scene* scene) {
 }
 
 void Editor::DrawViewportPanel() {
-    ImGui::Begin("Viewport");
-    ImGui::TextDisabled("(game viewport — render-to-texture coming soon)");
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    ImGui::Begin("Viewport", nullptr,
+        ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+
+    DrawViewportImage();
+
     ImGui::End();
+    ImGui::PopStyleVar();
+}
+
+void Editor::DrawViewportImage() {
+    void* texture = Renderer::GetSceneTexture();
+    if (!texture) return;
+
+    ImVec2 availableSize = ImGui::GetContentRegionAvail();
+    float sceneW = static_cast<float>(Renderer::GetSceneTargetWidth());
+    float sceneH = static_cast<float>(Renderer::GetSceneTargetHeight());
+
+    float scale = FitScaleToRegion(availableSize, sceneW, sceneH);
+    ImVec2 imageSize(sceneW * scale, sceneH * scale);
+
+    CenterCursorForImage(availableSize, imageSize);
+    ImGui::Image(reinterpret_cast<ImTextureID>(texture), imageSize);
+}
+
+float Editor::FitScaleToRegion(const ImVec2& region, float width, float height) {
+    float scaleX = region.x / width;
+    float scaleY = region.y / height;
+    return (scaleX < scaleY) ? scaleX : scaleY;
+}
+
+void Editor::CenterCursorForImage(const ImVec2& region, const ImVec2& imageSize) {
+    float offsetX = (region.x - imageSize.x) * 0.5f;
+    float offsetY = (region.y - imageSize.y) * 0.5f;
+    ImVec2 cursorPos = ImGui::GetCursorPos();
+    ImGui::SetCursorPos(ImVec2(cursorPos.x + offsetX, cursorPos.y + offsetY));
 }

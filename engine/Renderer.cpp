@@ -4,6 +4,9 @@
 
 SDL_Renderer* Renderer::s_Renderer = nullptr;
 TTF_Font* Renderer::s_Font = nullptr;
+SDL_Texture* Renderer::s_SceneTarget = nullptr;
+int Renderer::s_SceneWidth = 0;
+int Renderer::s_SceneHeight = 0;
 
 bool Renderer::Init() {
     s_Renderer = SDL_CreateRenderer(Window::GetSDLWindow(), -1, SDL_RENDERER_ACCELERATED);
@@ -21,6 +24,11 @@ bool Renderer::Init() {
 }
 
 void Renderer::Shutdown() {
+    if (s_SceneTarget) {
+        SDL_DestroyTexture(s_SceneTarget);
+        s_SceneTarget = nullptr;
+    }
+
     if (s_Font) {
         TTF_CloseFont(s_Font);
         s_Font = nullptr;
@@ -80,4 +88,32 @@ void Renderer::DrawText(const char* text, int x, int y, Color color) {
 
     SDL_DestroyTexture(texture);
     SDL_FreeSurface(surface);
+}
+
+bool Renderer::CreateSceneTarget(int width, int height) {
+    if (s_SceneTarget)
+        SDL_DestroyTexture(s_SceneTarget);
+
+    s_SceneTarget = SDL_CreateTexture(
+        s_Renderer, SDL_PIXELFORMAT_RGBA8888,
+        SDL_TEXTUREACCESS_TARGET, width, height
+    );
+
+    if (!s_SceneTarget) return false;
+
+    s_SceneWidth = width;
+    s_SceneHeight = height;
+    return true;
+}
+
+void Renderer::BeginSceneTarget() {
+    SDL_SetRenderTarget(s_Renderer, s_SceneTarget);
+}
+
+void Renderer::EndSceneTarget() {
+    SDL_SetRenderTarget(s_Renderer, nullptr);
+}
+
+void* Renderer::GetSceneTexture() {
+    return static_cast<void*>(s_SceneTarget);
 }
