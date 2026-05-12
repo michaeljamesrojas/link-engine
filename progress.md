@@ -287,3 +287,5 @@
   - **New Scene** clears the remembered path (fresh unsaved scene).
   - Added `CreateDefaultScene()`, `LoadDefaultScene()`, `UpdateDefaultScenePath()` private helpers to Editor.
   - Full round-trip: New Project → add objects → Save Project (silent) → close → Open Project → everything is back.
+- Action: Created `CMakeLists.txt` for cross-platform Linux builds. Uses `pkg-config` to find system-installed SDL2, SDL2_ttf, SDL2_mixer. Compiles all engine, ImGui, and tinyfiledialogs sources. Sets C++20 standard. Post-build step copies `assets/` directory next to the binary. Tested target: Ubuntu 24.04 with GCC.
+- Action: Created `README.md` with setup and build instructions for both Windows (Visual Studio) and Ubuntu 24.04 (CMake). Includes prerequisites, build commands, project structure overview, and tech stack summary.

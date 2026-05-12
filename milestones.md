@@ -75,7 +75,7 @@
 * [ ] Focus on understanding first, scale later
 * [ ] The engine must support **2D and 3D games**, **open world action-adventure** (Crimson Desert–style), **and MMOs** (BDO-style) — the architecture must be genre-flexible, not locked to one game type or dimension
 * [ ] Currently 2D (Vector2, flat transforms, SDL2). The 2D→3D transition should be a **data type swap** (Vector2→Vector3, float rotation→Quaternion), not a structural rewrite. The component/system architecture doesn't care about dimensionality.
-* [ ] The engine must be **cross-platform** (Windows, Linux, macOS). All library choices (SDL2, ImGui, nlohmann/json, tinyfiledialogs) are already cross-platform. The main blocker is the build system (`.vcxproj` → CMake). A dedicated cross-platform milestone (M13) will formalize this.
+* [ ] The engine must be **cross-platform** (Windows, Linux, macOS). All library choices (SDL2, ImGui, nlohmann/json, tinyfiledialogs) are already cross-platform. A `CMakeLists.txt` now exists for Linux builds (Ubuntu 24.04). The `.vcxproj` remains the primary Windows build. A dedicated cross-platform milestone (M13) will unify these into CMake as the single source of truth.
 * [ ] Current OOP component system is a stepping stone; it will evolve toward a **hybrid ECS** (data-oriented for performance-critical paths, OOP for convenience where it doesn't matter)
 * [ ] **ECS transition must be smooth, not a rewrite.** Current code should follow patterns that map cleanly onto ECS later:
   * Components = **data containers** (minimal logic, no cross-component calls in Update)
@@ -141,6 +141,8 @@
 /assets
   font.ttf, bounce.wav, score.wav
 main.cpp
+CMakeLists.txt                 — Cross-platform build (Linux/macOS via CMake)
+README.md                      — Setup & build instructions for Windows and Ubuntu
 
 Directory sort order (alphabetical = dependency order, top-down):
   app/ → ecs/ → platform/ → reflection/ → rendering/ → shared/
@@ -491,7 +493,7 @@ One scene active  →   Scene streaming basics     → Seamless open world (chun
 
 ## After Editor Foundation (M13+)
 
-* [ ] **M13 — Cross-Platform Build System:** Migrate from `.vcxproj` to CMake as the source of truth. Verify build on Windows (MSVC) and at least one other platform (Linux GCC/Clang or macOS). Audit code for platform-specific assumptions (paths, types). Set up CI (GitHub Actions) for multi-platform builds.
+* [ ] **M13 — Cross-Platform Build System:** Unify build under CMake as the single source of truth. A `CMakeLists.txt` already exists for Linux (pkg-config for SDL2). Extend it to support Windows (point to `third_party/` SDL2 binaries). Retire `.vcxproj`. Verify build on Windows (MSVC via CMake) and Linux (GCC/Clang). Audit code for platform-specific assumptions (paths, types). Set up CI (GitHub Actions) for multi-platform builds.
 * [ ] **M14 — Script Components:** `ScriptComponent` base class with `OnStart()`, `OnUpdate()`, `OnCollision()`. C++ scripts attachable via editor UI. Game logic moves from Scene subclasses to reusable script components.
 * [ ] **M15 — ECS Hybrid:** Migrate component storage from `vector<unique_ptr<Component>>` to contiguous typed arrays. Formalize System classes. Evaluate EnTT/Flecs integration. Keep OOP convenience API (`AddComponent`/`GetComponent`) as a wrapper. Support multiple components of the same type (storage swap from single-slot array to vector per type ID — trivial refactor, localized to `GameObject.h`).
 * [ ] **M16 — Asset Manager:** Texture loading, sprite rendering, asset browser panel in editor.
