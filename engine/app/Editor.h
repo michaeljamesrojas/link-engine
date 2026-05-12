@@ -32,9 +32,14 @@ private:
 
     static void NewProject();
     static void OpenProject();
+    static void SaveProject();
     static void NewScene();
     static void SaveScene();
+    static void SaveSceneAs();
     static void OpenScene();
+    static void CreateDefaultScene();
+    static void LoadDefaultScene();
+    static void UpdateDefaultScenePath();
     static void UpdateWindowTitle();
     static void DrawHierarchyPanel();
     static void DrawHierarchyToolbar();
@@ -51,4 +56,5 @@ private:
 
     static EditorMode s_Mode;
     static GameObject* s_SelectedObject;
+    static std::string s_CurrentScenePath;
 };

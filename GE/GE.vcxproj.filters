@@ -45,9 +45,6 @@
     <ClCompile Include="..\engine\shared\Time.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\game\PongScene.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\third_party\imgui\imgui.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -132,9 +129,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\engine\shared\PropertyDescriptor.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="..\game\PongScene.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\third_party\imgui\imgui.h">

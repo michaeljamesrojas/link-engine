@@ -130,8 +130,7 @@
     Math.h                 —   Vector2, FRect, Color, KeyCode, AABB collision
     Time.cpp / .h          —   Delta time calculation
     PropertyDescriptor.h   —   [M9] Property metadata types and PROPERTY() macro
-/game
-  PongScene.cpp / .h       — Pong game scene (game logic as external law over components)
+/game                        — (empty — game-specific scenes removed; games are now built through the editor)
 /third_party
   /SDL2-2.30.11
   /SDL2_ttf-2.22.0
@@ -444,7 +443,8 @@ Directory sort order (alphabetical = dependency order, top-down):
 * [x] Step 12.4: Add `Serializer::SaveScene()` / `LoadScene()` — scene-level serialize/deserialize + file I/O. Scene stays a pure atom (no serialization awareness).
 * [x] Step 12.5: Wire File → Save Scene / Load Scene in editor menu. Integrated `tinyfiledialogs` (cross-platform native file dialogs). New Scene clears all objects, Save/Open use native Windows file picker (`.json` filter). Added `Scene::Clear()` method.
 * [x] Step 12.6: Create `.linkproject` file format and File → New/Open Project. `Project` class holds name/directory/defaultScene. `Serializer` handles create/save/load. Editor menu: New Project (folder picker + name input), Open Project (`.linkproject` filter). Title bar shows project name. Scene dialogs default to `<project>/scenes/`.
-* [ ] Step 12.7: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
+* [x] Step 12.7a: Remove default PongScene, boot into empty editor scene. Implement seamless project workflow: New Project auto-creates `scenes/scene.json`, Save Project auto-saves scene silently, Open Project auto-loads default scene.
+* [ ] Step 12.7b: 🎯 **Rebuild Pong entirely through the editor** — place paddles, ball via UI, save, load, play.
 * [ ] Milestone Complete: Link Engine is a fully functional visual editor capable of creating games.
 
 ---

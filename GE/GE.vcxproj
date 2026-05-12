@@ -159,7 +159,6 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClCompile Include="..\engine\ecs\SceneManager.cpp" />
     <ClCompile Include="..\engine\shared\Time.cpp" />
     <ClCompile Include="..\engine\platform\Window.cpp" />
-    <ClCompile Include="..\game\PongScene.cpp" />
     <ClCompile Include="..\main.cpp" />
     <!-- Dear ImGui core -->
     <ClCompile Include="..\third_party\imgui\imgui.cpp" />
@@ -198,7 +197,6 @@ xcopy /y /d "D:\MICHAEL JAMES ROJAS PROJECTS\GE\third_party\SDL2_mixer-2.8.0\lib
     <ClInclude Include="..\engine\ecs\SceneManager.h" />
     <ClInclude Include="..\engine\shared\Time.h" />
     <ClInclude Include="..\engine\platform\Window.h" />
-    <ClInclude Include="..\game\PongScene.h" />
     <!-- Dear ImGui headers -->
     <ClInclude Include="..\third_party\imgui\imgui.h" />
     <ClInclude Include="..\third_party\imgui\imconfig.h" />

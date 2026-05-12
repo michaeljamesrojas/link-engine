@@ -21,7 +21,7 @@ The `Application` constructor calls `InitializeSystems()`, which boots every eng
 
 If any system fails to initialize, `InitializeSystems()` returns false and the application won't run.
 
-After construction, `main.cpp` calls `SceneManager::LoadScene<PongScene>()` to make Pong the active scene.
+After construction, `main.cpp` calls `SceneManager::ChangeScene()` with an empty `Scene`. The editor launches with a blank canvas — the user creates or opens a project via the File menu.
 
 ---
 
@@ -36,10 +36,10 @@ After construction, `main.cpp` calls `SceneManager::LoadScene<PongScene>()` to m
 **2. UpdateSystems().** `Input::Update()` snapshots the current keyboard state. `Time::Update()` calculates how many seconds passed since last frame (delta time). If the editor is in Play mode, `SceneManager::Update(deltaTime)` runs. This calls the active scene's `Update()` method, which does three things in order:
 - Removes any GameObjects that were marked dead (`.Destroy()` was called last frame).
 - Runs `MovementSystem::Update()` — the system that finds every GameObject with a RigidBody + Transform and applies `position += velocity * deltaTime`. This is why the ball moves.
-- Calls the scene's `OnUpdate()` — this is where PongScene handles paddle input, wall bounces, paddle collisions, and scoring.
+- Calls the scene's `OnUpdate()` — this is where game-specific logic runs (e.g., input handling, collisions, scoring). For an empty editor scene, this is a no-op.
 
 **3. RenderFrame().** Handles the entire draw phase in two stages:
-- `RenderSceneToTexture()` — switches the render target to an off-screen `SDL_Texture`, clears it to black, and renders the game scene into it (RenderSystem draws all BoxRenderer + Transform objects, PongScene draws score text). Then the render target is switched back to the backbuffer. The game scene now lives inside a texture.
+- `RenderSceneToTexture()` — switches the render target to an off-screen `SDL_Texture`, clears it to black, and renders the game scene into it (RenderSystem draws all BoxRenderer + Transform objects, scene's `OnRender()` draws any custom overlays). Then the render target is switched back to the backbuffer. The game scene now lives inside a texture.
 - `RenderEditorToScreen()` — clears the backbuffer to dark gray, then draws all ImGui panels (Hierarchy, Inspector, Viewport). The Viewport panel displays the scene texture via `ImGui::Image()`, scaled to fit with aspect ratio preserved and centered. The Viewport uses `NoScrollbar` to ensure `GetContentRegionAvail()` returns the actual visible panel size, not scrollable content size.
 - `Renderer::Present()` flips the backbuffer to the screen. You see the editor with the game scene inside the Viewport panel.
 
@@ -101,26 +101,13 @@ This is why editing is "live" — there's no apply button. The pointer goes stra
 
 ---
 
-## What happens when the ball hits a paddle?
+## What happens when a scene is changed?
 
-This is game logic in `PongScene::OnUpdate()`:
+`SceneManager::ChangeScene(std::make_unique<Scene>())`:
 
-1. The scene builds collision rectangles from each object's Transform position + BoxCollider dimensions. It reads the atoms' intrinsic data to construct the rects — the components themselves don't know they're being collided.
-2. It calls `Math::CheckCollision(ballRect, paddleRect)` — a simple AABB overlap test.
-3. If they overlap: snap the ball's position to the paddle's edge (prevents tunneling), reverse the ball's X velocity (bounce), and play the "bounce" sound.
-
-The ball doesn't know about paddles. The paddles don't know about the ball. PongScene is the "law of physics" that reads their positions and velocities and decides what happens.
-
----
-
-## What happens when a scene is loaded?
-
-`SceneManager::LoadScene<PongScene>()`:
-
-1. If there's a current scene, calls `OnExit()` on it and destroys it.
-2. Creates a new `PongScene` instance.
-3. Calls `OnEnter()` on it — this is where Pong creates its GameObjects (two paddles + ball), loads the font and audio, and stashes pointers to the components it needs for game logic.
-4. The scene is now active. Next frame, the game loop processes it.
+1. The new scene is stored as `s_NextScene`.
+2. On the next frame, `ProcessPendingSceneChange()` runs: if there's a current scene, it calls `OnExit()` and destroys it, then moves the new scene into `s_CurrentScene` and calls `OnEnter()`.
+3. The scene is now active. Next frame, the game loop processes it.
 
 ---
 
@@ -189,7 +176,16 @@ The `.linkproject` file format:
 
 **Opening a project:** `Serializer::LoadProject(filePath)` reads the `.linkproject` JSON, sets the Project state (name, directory, defaultScene).
 
-**Editor integration:** File → New Project uses a folder picker + name input dialog. File → Open Project uses a native file dialog with `.linkproject` filter. When a project is open, scene Save/Open dialogs default to `<project>/scenes/`. The window title bar shows "Link Engine - ProjectName".
+**Editor integration:** The editor tracks the current scene's file path in `Editor::s_CurrentScenePath` — this is editor state, not part of the Scene atom. The full project lifecycle:
+- **File → New Project** — folder picker + name dialog → creates `.linkproject`, `scenes/` directory, and an empty `scenes/scene.json` as the default scene. No extra dialogs.
+- **File → Open Project** — picks a `.linkproject` file → loads project state → auto-loads the `defaultScene` if it exists on disk.
+- **File → Save Project** — auto-saves the current scene silently (or prompts via Save Scene As if no path yet), computes the relative scene path, stores it as `defaultScene` in `.linkproject`, saves the project file.
+- **File → Save Scene** — saves silently if the scene has a known path, prompts if not.
+- **File → Save Scene As** — always prompts with a dialog.
+- **File → Open Scene** — picks a scene file, remembers the path.
+- **File → New Scene** — clears all objects and forgets the current scene path.
+
+When a project is open, scene dialogs default to `<project>/scenes/`. The window title bar shows "Link Engine - ProjectName".
 
 **The test:** If you delete `Project.h`, no component, no scene, and no serializer code changes (only `Editor.cpp` and `Serializer.cpp` reference it). The Project is a pure atom observed by external laws.
 
@@ -201,6 +197,6 @@ Both are "external laws" that act on components. The difference is scope:
 
 - **Systems** (RenderSystem, MovementSystem) are generic — they operate on ALL GameObjects in ANY scene. MovementSystem applies velocity to position for every RigidBody, regardless of whether it's Pong or Breakout or anything else. They're engine-level laws.
 
-- **OnUpdate** in a scene is game-specific law. PongScene's OnUpdate handles paddle input, collision response, and scoring — logic that only makes sense for Pong. A different game would have completely different OnUpdate logic but the same Systems.
+- **OnUpdate** in a scene is game-specific law. A game scene's OnUpdate could handle input, collision response, and scoring — logic that only makes sense for that game. A different game would have completely different OnUpdate logic but the same Systems. (Currently, games are built through the editor using the component system and saved as scene JSON files.)
 
 Think of it as: Systems are physics (gravity applies everywhere), OnUpdate is the rules of a specific sport.

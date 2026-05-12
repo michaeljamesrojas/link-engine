@@ -15,6 +15,7 @@
 
 EditorMode Editor::s_Mode = EditorMode::Edit;
 GameObject* Editor::s_SelectedObject = nullptr;
+std::string Editor::s_CurrentScenePath;
 
 bool Editor::Init() {
     IMGUI_CHECKVERSION();
@@ -116,10 +117,12 @@ void Editor::DrawFileMenu() {
 
     if (ImGui::MenuItem("New Project"))  NewProject();
     if (ImGui::MenuItem("Open Project")) OpenProject();
+    if (ImGui::MenuItem("Save Project", nullptr, false, Project::IsOpen())) SaveProject();
     ImGui::Separator();
-    if (ImGui::MenuItem("New Scene"))  NewScene();
-    if (ImGui::MenuItem("Open Scene")) OpenScene();
-    if (ImGui::MenuItem("Save Scene")) SaveScene();
+    if (ImGui::MenuItem("New Scene"))    NewScene();
+    if (ImGui::MenuItem("Open Scene"))  OpenScene();
+    if (ImGui::MenuItem("Save Scene"))  SaveScene();
+    if (ImGui::MenuItem("Save Scene As")) SaveSceneAs();
     ImGui::Separator();
     if (ImGui::MenuItem("Exit")) { /* TODO: application quit */ }
 
@@ -135,6 +138,7 @@ void Editor::NewProject() {
 
     Serializer::CreateProject(folder, name);
     NewScene();
+    CreateDefaultScene();
     UpdateWindowTitle();
 }
 
@@ -147,7 +151,14 @@ void Editor::OpenProject() {
 
     Serializer::LoadProject(path);
     NewScene();
+    LoadDefaultScene();
     UpdateWindowTitle();
+}
+
+void Editor::SaveProject() {
+    SaveScene();
+    UpdateDefaultScenePath();
+    Serializer::SaveProject();
 }
 
 void Editor::UpdateWindowTitle() {
@@ -159,15 +170,65 @@ void Editor::UpdateWindowTitle() {
     }
 }
 
+void Editor::CreateDefaultScene() {
+    Scene* scene = SceneManager::GetActiveScene();
+    if (!scene) return;
+
+    s_CurrentScenePath = Project::GetScenesDirectory() + "/scene.json";
+    Serializer::SaveScene(scene, s_CurrentScenePath);
+    UpdateDefaultScenePath();
+    Serializer::SaveProject();
+}
+
+void Editor::LoadDefaultScene() {
+    if (!Project::IsOpen()) return;
+
+    const std::string& defaultScene = Project::GetDefaultScene();
+    if (defaultScene.empty()) return;
+
+    std::string fullPath = Project::GetDirectory() + "/" + defaultScene;
+    if (!std::filesystem::exists(fullPath)) return;
+
+    Scene* scene = SceneManager::GetActiveScene();
+    if (!scene) return;
+
+    s_CurrentScenePath = fullPath;
+    scene->Clear();
+    Serializer::LoadScene(scene, s_CurrentScenePath);
+}
+
+void Editor::UpdateDefaultScenePath() {
+    if (!Project::IsOpen() || s_CurrentScenePath.empty()) return;
+
+    namespace fs = std::filesystem;
+    fs::path scenePath = fs::path(s_CurrentScenePath);
+    fs::path projectDir = fs::path(Project::GetDirectory());
+    fs::path relative = fs::relative(scenePath, projectDir);
+    Project::SetDefaultScene(relative.string());
+}
+
 void Editor::NewScene() {
     Scene* scene = SceneManager::GetActiveScene();
     if (!scene) return;
 
     s_SelectedObject = nullptr;
+    s_CurrentScenePath.clear();
     scene->Clear();
 }
 
 void Editor::SaveScene() {
+    Scene* scene = SceneManager::GetActiveScene();
+    if (!scene) return;
+
+    if (!s_CurrentScenePath.empty()) {
+        Serializer::SaveScene(scene, s_CurrentScenePath);
+        return;
+    }
+
+    SaveSceneAs();
+}
+
+void Editor::SaveSceneAs() {
     Scene* scene = SceneManager::GetActiveScene();
     if (!scene) return;
 
@@ -179,8 +240,10 @@ void Editor::SaveScene() {
     const char* path = tinyfd_saveFileDialog(
         "Save Scene", defaultPath.c_str(), 1, filters, "Scene Files (*.json)");
 
-    if (path)
-        Serializer::SaveScene(scene, path);
+    if (!path) return;
+
+    s_CurrentScenePath = path;
+    Serializer::SaveScene(scene, s_CurrentScenePath);
 }
 
 void Editor::OpenScene() {
@@ -198,8 +261,9 @@ void Editor::OpenScene() {
     if (!path) return;
 
     s_SelectedObject = nullptr;
+    s_CurrentScenePath = path;
     scene->Clear();
-    Serializer::LoadScene(scene, path);
+    Serializer::LoadScene(scene, s_CurrentScenePath);
 }
 
 void Editor::DrawPlayStopToggle() {
